@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:13:59Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s2
@@ -19,6 +19,12 @@ sources:
   - id: s11
     resource: /research/cow-orders-account-2026-10-06.md
     title: CoW orders from a dedicated orders account, 2026-10-06 — the order signer, ComposableCoW, the fallback-handler requirement, the watch-tower and router swaps
+  - id: s12
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+  - id: s13
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/test/foundry/unit/factories/ExecuteTreasuryRoleTransactions.t.sol"
+    title: Easy Track — the unit tests of ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # LIP-XX: Active Treasury Management Vault
@@ -64,7 +70,7 @@ Separate **custody**, **authority** and **change control** into three layers tha
 
 - Custody: Safes owned one of one by Aragon Voting (OD-73).
 - Authority: Zodiac Roles modifiers enabled as modules on those Safes, with each Safe as its modifiers' owner.
-- Change control: Easy Track motions through one universal factory. A motion is a list of raw writes that the factory makes as its motion roles. The policy of each motion role and the 72-hour objection window bound a motion (OD-102, OD-134).
+- Change control: Easy Track motions through the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`. A motion is a list of raw writes that the factory makes as its motion roles. The policy of each motion role and the 72-hour objection window bound a motion (OD-102, OD-134).
 
 Funding needs no new code: two new instances of Lido's top-up factory and registry pay the Asset Safe through the Finance application (OD-140, OD-146).
 
@@ -86,7 +92,7 @@ Each Roles modifier refuses every call that its policy does not list. Owners: [A
 
 #### Part 4: Governance — the new contracts **[Implemented in part]**
 
-Owners: [ADR 006](/adr/006-governance-through-easy-track-factories.md) and [ADR 013](/adr/013-one-easy-track-factory.md), whose proposed direction lists the motions at launch. The prototype builds the factory, and the fork suite builds the budget, onboarding, orders-token, orders-restore, restart, insurance-money, insurance-deposit, first-loss burn and fund motions from raw writes. The `motion` command builds a motion from a merged policy change, and its check fails a motion that writes anything else; the fork suite enacts one such motion.
+Owners: [ADR 006](/adr/006-governance-through-easy-track-factories.md) and [ADR 013](/adr/013-one-easy-track-factory.md), whose proposed direction lists the motions at launch. The Easy Track repository holds the treasury factory's code and its tests, and Clutch keeps no copy [s12][s13]. The fork suite deploys Easy Track's build of the factory, and builds the budget, onboarding, orders-token, orders-restore, restart, insurance-money, insurance-deposit, first-loss burn and fund motions from raw writes. The `motion` command builds a motion from a merged policy change, and its check fails a motion that writes anything else; the fork suite enacts one such motion.
 
 #### Part 5: Funding and insurance **[Implemented in part]**
 

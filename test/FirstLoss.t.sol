@@ -5,7 +5,7 @@ import {console2} from "forge-std/Test.sol";
 import {IRoles} from "../src/interfaces/IRoles.sol";
 import {ISafe} from "../src/interfaces/ISafe.sol";
 import {IERC20} from "../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {EnabledVault} from "./rehearsal/EnabledVault.sol";
@@ -134,7 +134,7 @@ contract FirstLossRehearsal is EnabledVault {
         address[3] memory callers = [Mainnet.COMMITTEE_SAFE, address(emergency), stranger];
         for (uint256 i = 0; i < callers.length; i++) {
             vm.prank(callers[i]);
-            vm.expectRevert(abi.encodeWithSelector(UniversalFactory.NotExecutor.selector, callers[i]));
+            vm.expectRevert(bytes("ONLY_EVM_SCRIPT_EXECUTOR"));
             uf.applyMotion(cd);
         }
     }
@@ -241,7 +241,7 @@ contract FirstLossRehearsal is EnabledVault {
         address queue = Mainnet.EARN_USD_DEPOSIT_QUEUE;
         uint256 assetBefore = IERC20(Mainnet.USDC).balanceOf(address(asset));
         uint256 firstLossBefore = IERC20(Mainnet.USDC).balanceOf(address(firstLoss));
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](4);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](4);
         ws[0] = _budget(Mainnet.USDC, address(firstLoss), uint128(amount));
         ws[1] = _money(Mainnet.USDC, amount);
         (ws[2], ws[3]) = _deposit(Mainnet.USDC, queue, amount);
@@ -268,7 +268,7 @@ contract FirstLossRehearsal is EnabledVault {
     function test_insurance_deposit_into_earn_eth() public enabled {
         uint256 amount = 5e18;
         deal(Mainnet.WSTETH, address(firstLoss), amount);
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](2);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](2);
         (ws[0], ws[1]) = _deposit(Mainnet.WSTETH, EARN_ETH_DEPOSIT_QUEUE, amount);
         _motion(ws);
         assertEq(IERC20(Mainnet.WSTETH).balanceOf(address(firstLoss)), 0, "the wstETH went into the queue");
@@ -287,7 +287,7 @@ contract FirstLossRehearsal is EnabledVault {
         address[3] memory tokens = [Mainnet.USDC, Mainnet.USDT, Mainnet.USDC];
         address[3] memory queues = [EARN_ETH_DEPOSIT_QUEUE, queue, stranger];
         for (uint256 i = 0; i < tokens.length; i++) {
-            UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](2);
+            IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](2);
             (ws[0], ws[1]) = _deposit(tokens[i], queues[i], 1e6);
             _enactmentFails(_calldata(ws));
         }
@@ -378,7 +378,7 @@ contract FirstLossRehearsal is EnabledVault {
         (,,, uint128 left,) = firstLossMod.allowances(_key(Mainnet.EARN_ETH_SHARE, payout));
         assertEq(left, 0, "no fund of first-loss shares");
 
-        UniversalFactory.Write[] memory refills = _fund(Mainnet.USDT, payout, 1e6);
+        IExecuteTreasuryRoleTransactions.Write[] memory refills = _fund(Mainnet.USDT, payout, 1e6);
         refills[2] = _fundGovern(abi.encodeCall(IRoles.setAllowance, (_key(Mainnet.USDT, payout), 1e6, 1e6, 1e6, 30 days, 0)));
         _enactmentFails(_calldata(refills));
         deal(Mainnet.USDT, address(firstLoss), 1e6);
@@ -445,18 +445,18 @@ contract FirstLossRehearsal is EnabledVault {
 
     /// @dev Insurance money in the first-loss Safe: one motion sets the budget and moves the money.
     function _insuranceMoney(address token, uint256 amount) internal {
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](2);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](2);
         ws[0] = _budget(token, address(firstLoss), uint128(amount));
         ws[1] = _money(token, amount);
         _motion(ws);
     }
 
     /// @dev The insurance-funding role's transfer of a token from the Asset Safe to the first-loss Safe.
-    function _money(address token, uint256 amount) internal view returns (UniversalFactory.Write memory) {
+    function _money(address token, uint256 amount) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(opMod, INSURANCE_FUNDING, token, abi.encodeCall(IERC20.transfer, (address(firstLoss), amount)));
     }
 
-    function _burn(address share, uint256 amount) internal view returns (UniversalFactory.Write memory) {
+    function _burn(address share, uint256 amount) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(firstLossMod, FIRST_LOSS_BURN, share, abi.encodeWithSignature("burn(uint256)", amount));
     }
 
@@ -464,7 +464,7 @@ contract FirstLossRehearsal is EnabledVault {
     function _deposit(address token, address queue, uint256 amount)
         internal
         view
-        returns (UniversalFactory.Write memory approve, UniversalFactory.Write memory deposit)
+        returns (IExecuteTreasuryRoleTransactions.Write memory approve, IExecuteTreasuryRoleTransactions.Write memory deposit)
     {
         approve = _w(firstLossMod, INSURANCE, token, abi.encodeCall(IERC20.approve, (queue, amount)));
         deposit = _w(
@@ -476,22 +476,22 @@ contract FirstLossRehearsal is EnabledVault {
     }
 
     /// @dev A write of the insurance-governance role: a call of the first-loss modifier on itself.
-    function _fundGovern(bytes memory write) internal view returns (UniversalFactory.Write memory) {
+    function _fundGovern(bytes memory write) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(firstLossMod, GOVERNANCE_OF_FUNDS, address(firstLossMod), write);
     }
 
     /// @dev The creation of a fund: the insurance role's transfer of the token, pinned to the payout address,
     ///      and the cap as a budget key that never refills.
-    function _fund(address token, address to, uint256 cap) internal view returns (UniversalFactory.Write[] memory ws) {
+    function _fund(address token, address to, uint256 cap) internal view returns (IExecuteTreasuryRoleTransactions.Write[] memory ws) {
         bytes32 key = _key(token, to);
-        ws = new UniversalFactory.Write[](3);
+        ws = new IExecuteTreasuryRoleTransactions.Write[](3);
         ws[0] = _fundGovern(abi.encodeCall(IRoles.scopeTarget, (INSURANCE, token)));
         ws[1] = _fundGovern(abi.encodeCall(IRoles.scopeFunction, (INSURANCE, token, IERC20.transfer.selector, _payoutTree(to, key), 0)));
         ws[2] = _fundGovern(abi.encodeCall(IRoles.setAllowance, (key, uint128(cap), 0, 0, 0, 0)));
     }
 
     /// @dev A payout: the insurance role's transfer from the first-loss Safe.
-    function _payout(address token, address to, uint256 amount) internal view returns (UniversalFactory.Write memory) {
+    function _payout(address token, address to, uint256 amount) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(firstLossMod, INSURANCE, token, abi.encodeCall(IERC20.transfer, (to, amount)));
     }
 

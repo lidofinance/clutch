@@ -27,7 +27,7 @@ blocks:
     title: Assets and venues
     says: "A launch list of assets and venues. It names four main stablecoins: USDC, USDT, USDS and DAI. The disclosure of an onboarding comes before its motion, by the period that the mandate sets."
     kept:
-      - "On chain: [[default-deny]]. A new target needs a [[motion]] of the universal factory, with a 72-hour objection window."
+      - "On chain: [[default-deny]]. A new target needs a [[motion]] of the treasury factory, with a 72-hour objection window."
       - "Before execution: the screening vendor checks every operator transaction and every new motion, once the guard is set."
       - "Detection: drift of the chain from the committed policy."
     tech: "INV-004 and INV-005 bound what a motion can add. INV-015 keeps the operator inside the launch scope."

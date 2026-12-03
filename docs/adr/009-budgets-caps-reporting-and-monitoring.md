@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:42:09Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -40,6 +40,9 @@ sources:
   - id: s13
     resource: "https://research.lido.fi/t/10868/3"
     title: Lido forum — TMC-6 operational rules, 2025-11-17; sUSDS and tokenized money market funds at most 15 percent of the whole treasury, and a two-month runway floor
+  - id: s15
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 009: Budgets, exposure caps, reporting and monitoring
@@ -100,7 +103,7 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 42. The policy provider publishes its reports to IPFS with a pin-only key of a separate Lido pinning project, which Lido can revoke. The key is an admin setting of Lido's account in the Zodiac UI. The forum post that cites a reading links both reports (OD-85).
 43. The Zodiac UI's signing flow refuses an operator transaction that would breach a cap at its post-transaction state by the provider's reading, and it shows each cap's headroom. It never refuses an emergency, recovery or DAO transaction. The gate is in the interface only: a signer can still execute through another Safe interface (OD-86, OD-110).
 44. This repository holds the mandate's rules as data: the rubrics, the assets by address, each cap with its base, and the vault's three Safes. Figures enter when the mandate is approved. Both readings use these rules. After the Snapshot vote, motion or vote that changes a rule, `@lidofinance/defi-tech` sends the new version to the provider, as it pushes the policy ([ADR 004](/adr/004-specifications-and-policy-as-data.md) decision 16). A change made in the Zodiac UI is drift, and an alert follows (OD-87, OD-110).
-45. Monitoring warns when few of Easy Track's open-motion slots are free. The universal factory can set several keys in one motion (OD-94, OD-102).
+45. Monitoring warns when few of Easy Track's open-motion slots are free. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, can set several keys in one motion [s15] (OD-94, OD-102).
 46. The vault keeps no liquidity buffer (OD-110).
 47. Each monthly report shows the TMC-6 ratio for the whole treasury: sUSDS and tokenized money market funds over the DAO's total treasury, the vault's sUSDS included (OD-111).
 48. The gates of decisions 21, 36 and 41 are the gates of a top-up motion. A fourth gate is the runway floor: no top-up takes the treasury's stablecoins below the runway floor of TMC-6. The motion's forum post states the vault's value, the headroom under the mandate size, the treasury share, and the treasury's stablecoin runway after the top-up. Monitoring alerts on a top-up motion that breaks the headroom or the runway floor, and on one that follows an objected one. The committee publishes the operating expenses that the runway reading uses; the repository holds no figure (OD-144, OD-146, OD-163, OD-167).
@@ -154,7 +157,7 @@ The phase-1 detector specification gives each detector an ID, a watched state, a
 - **Lido's reading as the record and the provider's as a check only:** not chosen (OD-84; decision 41).
 - **The provider pins on its own account, and Lido pins the same identifier:** not chosen (OD-85).
 - **A warning at signing with a typed confirmation:** not chosen (OD-86).
-- **A cap check on chain by the provider:** not possible. The committee's Safe has one guard slot, which the screening guard takes (OD-83), and the only new contract is the universal factory ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
+- **A cap check on chain by the provider:** not possible. The committee's Safe has one guard slot, which the screening guard takes (OD-83), and the only new contract is the treasury factory ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
 - **Separate rule sets for the two readings:** not chosen (OD-87). One rule set makes the cross-check test data and prices, and review catches a rule error once (decision 44).
 - **Controls without a matrix:** not chosen (OD-39). Rules without a control could stay invisible.
 - **Raise Easy Track's open-motion limit to its maximum of 24:** not chosen (OD-94). Every committee shares the setting.

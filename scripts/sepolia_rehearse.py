@@ -62,7 +62,7 @@ def steps(env):
 
     def caps():
         motion("caps")
-        check(call(stand["universalFactory"], "policyVersion()(uint256)") == "1", "The caps motion left another policy version")
+        check(call(stand["treasuryFactory"], "policyVersion()(uint256)") == "1", "The caps motion left another policy version")
         run(["bun", "-e", DIFF], "diff", recipe)
 
     def motions():
@@ -72,7 +72,7 @@ def steps(env):
         check(call(stand["assetSafe"], "isModuleEnabled(address)(bool)", stand["operatorModifier"]) == "false", "emergency-stop left the operator enabled")
         motion("restart")
         check(call(stand["assetSafe"], "isModuleEnabled(address)(bool)", stand["operatorModifier"]) == "true", "restart left the operator disabled")
-        check(call(stand["universalFactory"], "policyVersion()(uint256)") == "4", "The motions left another policy version")
+        check(call(stand["treasuryFactory"], "policyVersion()(uint256)") == "4", "The motions left another policy version")
         run(["bun", "-e", DIFF], "diff-motions", recipe)
 
     return caps, motions

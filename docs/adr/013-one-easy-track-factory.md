@@ -1,7 +1,7 @@
 ---
 type: Decision
 title: "ADR 013: One Easy Track factory for the vault's permissions; Aragon votes after launch only for break-glass actions"
-description: One universal Easy Track factory carries every Clutch motion as a list of raw writes, holds the motion roles and makes each motion's writes in one call; after the enabling vote, Aragon votes remain only for role holders, a top-up registry's limits and break-glass actions.
+description: One Easy Track factory, ExecuteTreasuryRoleTransactions, carries every Clutch motion as a list of raw writes, holds the motion roles and makes each motion's writes in one call; after the enabling vote, Aragon votes remain only for role holders, a top-up registry's limits and break-glass actions.
 tags: [governance, easy-track, factory, raw-writes]
 status: draft
 review_status: human-reviewed
@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T14:04:23Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -26,6 +26,18 @@ sources:
   - id: s3
     resource: /research/raw-factory-prototype-2026-11-12.md
     title: Research note — the typed factory's size, gas and checks, and the raw factory's measures, 2026-11-12
+  - id: s4
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the treasury factory
+  - id: s5
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/test/foundry/unit/factories/ExecuteTreasuryRoleTransactions.t.sol
+    title: Easy Track — the treasury factory's unit tests at 408ce09
+  - id: s6
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/test/foundry/scenario/payouts/ExecuteTreasuryRoleTransactionsFreshFactory.t.sol
+    title: Easy Track — the treasury factory's mainnet-fork scenario tests at 408ce09
+  - id: s7
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/script/DeployExecuteTreasuryRoleTransactions.s.sol
+    title: Easy Track — the treasury factory's deploy script at 408ce09
 ---
 
 # ADR 013: One Easy Track factory for the vault's permissions; Aragon votes after launch only for break-glass actions
@@ -46,25 +58,27 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 2. Easy Track motions carry versions, so that two motions cannot overwrite each other's changes (OD-100).
 3. After the enabling vote, no administrative action needs an Aragon vote. An Easy Track motion is the most that an action needs. Removing complexity is the aim: fewer moving parts is the best outcome (OD-101).
 4. These actions stay Aragon votes: a change of a top-up registry's limit, period or recipients ([ADR 014](/adr/014-funding-by-top-up-motions.md) decision 13); the replacement of a role holder, such as the committee's Safe in the operator role; an owner action on a vault Safe, such as a module, the Safe version or the owners; a new or changed factory; a removal on the safety modifier or on the orders modifier, whose motion roles hold no revoke; and the unpause of Easy Track, which only Aragon Voting can do (OD-101, OD-125, OD-138, OD-146).
-5. One universal Easy Track factory carries every Clutch motion (OD-102). Funding is no motion of this factory: Lido's own top-up factories pay the Asset Safe ([ADR 014](/adr/014-funding-by-top-up-motions.md) decision 13) (OD-140).
+5. One Easy Track factory carries every Clutch motion (OD-102). It is the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s4]. Funding is no motion of this factory: Lido's own top-up factories pay the Asset Safe ([ADR 014](/adr/014-funding-by-top-up-motions.md) decision 13) (OD-140).
 6. The factory's Easy Track registration is its address book: one call, the factory's own `applyMotion`. Nothing else is callable (OD-102, OD-118).
 7. Replaced by decision 11 (OD-134).
 8. The factory cannot be upgraded. A motion grants no delegatecall but the order signer's, and the guards against administrative targets and selectors stay ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decisions 9 and 10) (OD-102, OD-103).
 9. A motion sets the budget of a new spender under a derived key: `k:`, then the spender, then the token's first ten bytes. The governance role's policy accepts only the launch keys and the keys that start with `k:`, so the policy holds no spare keys (OD-102, OD-134).
 10. The factory keeps one policy version and one counter. A motion that writes on one of the four modifiers states the policy version. The factory checks it at creation and again at enactment, so the motion fails if another such motion was enacted in between, and the enactment raises the version. A motion that only acts, such as a burn, a payout or a restart, states the counter alone. The emergency Safe can raise the counter, which makes every open motion fail (OD-100, OD-102, OD-118, OD-135).
 11. A motion is a list of raw writes, which may also widen a permission. Each write names one of the four modifiers, a role, a target and the call's data, and the factory makes it as that role through that modifier. The factory builds no permission, checks no write's content and keeps no ceiling. The policy of each motion role on its modifier is the bound on what a write can do, and the objection window is the only bound on where funds go (OD-102, OD-134).
-12. A motion, and no emergency body ([ADR 005](/adr/005-account-graph-and-roles.md) decision 26), restarts the operator after the emergency switch. A restart role on the safety modifier, held by the universal factory, may only enable the operator modifier on the Asset Safe (OD-104, OD-118).
+12. A motion, and no emergency body ([ADR 005](/adr/005-account-graph-and-roles.md) decision 26), restarts the operator after the emergency switch. A restart role on the safety modifier, held by the treasury factory, may only enable the operator modifier on the Asset Safe (OD-104, OD-118).
 13. Lapsed (OD-134): the factory keeps no ceiling.
 14. The policy chains no second Roles modifier whose bounds only a vote changes. The policy of each motion role and the objection window give the bound (OD-112, OD-134).
 15. Lapsed (OD-134): the factory keeps no ceiling, so no motion introduces a token.
 16. A motion created after an emergency revoke may enact, and so bring the revoked permission back after its objection window. The policy version counts only the factory's own motions, not the emergency role's revokes; the counter fails the motions that were open when the emergency Safe raised it (OD-114).
 17. Lapsed (OD-134): the factory has no shape, so it needs no companion contract.
-18. The universal factory holds the motion roles. A motion's script makes one call, the factory's `applyMotion`. That call checks the motion again and makes its writes in order, all in the enactment's one transaction. A write that its modifier refuses fails the whole motion (OD-118).
+18. The treasury factory holds the motion roles. A motion's script makes one call, the factory's `applyMotion`. That call checks the motion again and makes its writes in order, all in the enactment's one transaction. A write that its modifier refuses fails the whole motion (OD-118).
 19. The repository holds the pending motion: the pull request that changes the policy commits the motion's file and its base policy, and CI checks that the motion turns the base policy into the committed artifact. Monitoring checks every open motion of the factory: its calldata is the pending motion's, and the chain holds the base policy. A failure pages the emergency Safe, which raises the counter (OD-136, OD-137).
 
 ## Proposed direction
 
 The rest of this section is agent-drafted. EM accepted it with this record (decision log, 2026-11-19).
+
+- **Where the factory lives.** The Easy Track repository holds the treasury factory's code, its tests, its deploy script and its deployment records. It is the source of truth, and Clutch keeps no copy of the code or the tests [s4][s5][s6][s7]. Clutch pins the Easy Track repository as the git submodule `lib/easy-track` and builds the factory there with Easy Track's own compiler settings (`just factory`). The pinned commit is on Easy Track's branch `feat/treasury-management`, which Easy Track has not merged [s4]. The fork suite and the stand scripts deploy that build. Easy Track's tests check the factory's own logic; Clutch's tests check the vault's policy under the factory's motions.
 
 - **A motion's calldata.** It holds the counter and the policy version that the motion read, and the list of writes, at most 64. `decodeEVMScriptCallData` returns them as they are, so a reviewer reads the writes from the motion itself. A failed enactment reverts as a whole; the motion stays open until the committee's Safe or Aragon Voting cancels it [s2].
 - **The factory's checks.** The creator is the committee's Safe. The counter is current. The motion has at least one write and at most 64. Each write names one of the four modifiers. If a write's target is one of the four modifiers, the policy version is current. The factory checks nothing else.
@@ -118,7 +132,7 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
 - The objection window is the bound on where funds go. A motion that nobody objects to can give the operator a permission with no receiver pin and no budget, or set any budget [s3].
 - A captured committee, with no objection, can therefore move the vault's funds, not only lose up to its budgets in each period. The disclosure rule, the decoded motion, the comparison of its trees with the policy's source, and the 72 hours are the defence ([threat model](/specs/threat-model.md)).
 - The guards in each motion role's policy stay: no membership, no administrative target, no delegatecall but the order signer's, no refill period below 30 days, exits only for the emergency role, and no transfer of the first-loss shares. The compiler checks them.
-- The factory is small: the external audit covers it and CoW's order signer ([ADR 007](/adr/007-swapping-through-an-orders-account.md) decision 40). The permission trees of each motion are not audited code; they come from the policy's source, which the compiler's tests and the fork tests check.
+- The factory is small [s4]: the external audit covers it and CoW's order signer ([ADR 007](/adr/007-swapping-through-an-orders-account.md) decision 40). The permission trees of each motion are not audited code; they come from the policy's source, which the compiler's tests and the fork tests check.
 - A new protocol form needs no changed factory and no vote: its motion carries its permissions.
 - Easy Track's executor, which every Easy Track factory of the DAO shares, holds no Clutch role. Another factory reaches the vault only if Aragon Voting registers it for `applyMotion`, which runs the counter and policy-version checks again, though not the trusted-caller check.
 - A vote that replaces the factory deploys the new factory, registers it, and moves every motion role to it. The new factory starts its counter and its policy version at zero, and the old factory's open motions end with its removal from Easy Track.
@@ -134,8 +148,8 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
 - The `motion` command and its check: the compiler's tests in `policy/constellation/compiler/motion.test.ts`, and `test_replay_the_example_motion`, which enacts a motion that the command built, of 11 writes, through the live Easy Track in 2,657,231 gas; the operator then lends within the new budget, and the emergency role exits and sets the new approval to zero. The check's evaluation of a role's conditions agrees with the deployed modifiers on 65 writes of the motion roles, 19 accepted and 46 refused (`test_guard_cases_for_the_motion_check`, `just round-trip`); one more case holds the limit of a malformed tree. The fork suite replays the repository's pending motion whenever it holds one (`test_replay_a_motion_file`). Twelve mutants of the two commands, and ten of the evaluation, each fail a test.
 - The round-trip check (INV-016): after the example motion enacts on the fork, the state that the check rebuilds from the modifiers' events equals the motion's head policy (`test_roundtrip_events_after_the_example_motion`, `just round-trip`). After an emergency revoke, the check reports the revoke and nothing else. After a fund's creation, with a cap that never refills, the deployed modifier stores the largest value for a maximum refill of zero and the block's time for a timestamp of zero, and the check rebuilds the fund's policy from the events (`test_roundtrip_events_after_a_fund_is_created`). The check fails on logs that do not hold a modifier's setup, so a range of blocks that starts after the deployment does not pass.
 - The two detectors (decision 19): on the fork's real logs of the modifiers and of the live Easy Track, they pass the pending motion while it is open, skip a cancelled motion, alert on an open motion that the repository does not hold, alert on the pending motion after an emergency revoke, ask for the record of the pending motion after its enactment, alert on an enacted motion without a record, and refuse to settle when another motion enacted the pending motion's writes and one more action (`test_watch_events_with_the_example_motion_open`, `test_watch_events_with_a_widening_motion_open`, `test_watch_events_with_the_example_motion_open_after_a_revoke`, `test_watch_events_after_another_motion_enacts_the_pending_writes`, `just round-trip`). Eighteen mutants of the detectors each fail a compiler test.
-- INV-032 to INV-035 in the [invariants](/specs/invariants.md). The factory's fork tests run against the live Easy Track, in `test/UniversalFactory.t.sol`, `test/OrdersAccount.t.sol` and `test/FirstLoss.t.sol`.
-- The factory is 3,371 bytes, under EIP-170's 24,576. One motion that adds a token to the orders account makes 16 writes and enacts in 7,790,415 gas (`test_factory_orders_token_motion`). One that restores the orders account makes 9 writes in 3,622,403 gas (`test_factory_orders_restore_after_an_emergency_stop`). One that onboards an ERC-4626 lending vault makes 10 writes in 2,553,752 gas (`test_uf_motion_onboards_an_erc4626_lending_vault`). One that takes a token out of the order lists makes 4 writes in 3,323,904 gas (`test_factory_orders_token_retirement`). All are under EIP-7825's cap.
+- INV-032 to INV-035 in the [invariants](/specs/invariants.md). Easy Track's unit tests and mainnet-fork scenario tests check the factory's own checks [s5][s6]. Clutch's fork tests run the factory's motions against the live Easy Track and the vault's policy, in `test/FactoryMotions.t.sol`, `test/OrdersAccount.t.sol` and `test/FirstLoss.t.sol`.
+- Easy Track's build of the factory is 7,079 bytes, under EIP-170's 24,576. The gas figures below were measured on 2026-11-12 with Clutch's former copy of the factory, which made the same calls; they are not measured again on Easy Track's build. One motion that adds a token to the orders account makes 16 writes and enacts in 7,790,415 gas (`test_factory_orders_token_motion`). One that restores the orders account makes 9 writes in 3,622,403 gas (`test_factory_orders_restore_after_an_emergency_stop`). One that onboards an ERC-4626 lending vault makes 10 writes in 2,553,752 gas (`test_uf_motion_onboards_an_erc4626_lending_vault`). One that takes a token out of the order lists makes 4 writes in 3,323,904 gas (`test_factory_orders_token_retirement`). All are under EIP-7825's cap.
 - The launch protocols' motions: after the owner of the modifiers takes a protocol out, its motion enacts through the live Easy Track, the operator uses the protocol within the policy, and the emergency role exits. Lido staking takes 1,062,300 gas, WETH 322,367, Sky 3,919,219, earnUSD 2,840,258 and earnETH 2,834,882 (`test/LaunchOnboarding.t.sol`). After each motion, and after the retirement, the round-trip check finds the motion's head policy on chain (`just round-trip`). The retirement's policy equals a compile of the constellation with the token in the retired list; the agent compared the two once, at this change. Nineteen mutants of the builder each fail a compiler test.
 - The zeroing ([ADR 005](/adr/005-account-graph-and-roles.md) decision 34): a spender that the policy's source adds for a token without an approval compiles to two writes, the operator's approval and the emergency role's zeroing, and to nothing that needs a vote; the agent ran this once, at this change. The compiler refuses a policy whose operator can approve a token that the emergency role cannot set to zero, and the example onboarding without its zeroing fails that rule (`the example onboarding keeps the rule that the emergency role can zero every operator approval`). Nine mutants of the rule each fail a compiler test.
 

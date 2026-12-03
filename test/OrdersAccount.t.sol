@@ -8,7 +8,7 @@ import {Vm} from "forge-std/Vm.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {EnabledVault} from "./rehearsal/EnabledVault.sol";
 import {VoteBuilder} from "./rehearsal/VoteBuilder.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 
 /// @dev CoW Protocol's `GPv2Order.Data`.
 struct Order {
@@ -117,9 +117,9 @@ interface IComposableCoW {
 ///      recovery orders, settled with the vote's relayer approvals; and the emergency revoke, after which
 ///      recovery still works. Each order settles through CoW's settlement contract, with this test as a solver
 ///      that the allow-list's manager adds, and the settlement paying the buy side from its own balance. The
-///      universal factory's governance and approvals roles (decision 41; INV-040) are tested here too, up to a
+///      treasury factory's governance and approvals roles (decision 41; INV-040) are tested here too, up to a
 ///      motion's writes that add a token, with its exit on the Asset Safe through the exit-governance role (decision
-///      45), run by hand, and then the universal factory's motion that writes them through the live Easy Track.
+///      45), run by hand, and then the treasury factory's motion that writes them through the live Easy Track.
 ///      Run: RPC=<archive RPC> forge test --match-contract OrdersAccountRehearsal
 contract OrdersAccountRehearsal is EnabledVault {
     /// @dev The artifact's condition trees on the orders modifier that a motion writes again or for a new token.
@@ -377,7 +377,7 @@ contract OrdersAccountRehearsal is EnabledVault {
     }
 
     // ---------------------------------------------------------------------
-    // The universal factory's orders token (ADR 007, decisions 41, 44 and 45; ADR 013)
+    // The treasury factory's orders token (ADR 007, decisions 41, 44 and 45; ADR 013)
     // ---------------------------------------------------------------------
 
     /// @dev One motion adds a token to the orders account (ADR 007, decisions 41, 44 and 45): its place in the
@@ -388,8 +388,8 @@ contract OrdersAccountRehearsal is EnabledVault {
     ///      Safe, a TWAP order in it is created, and a recovery order sells it and pays the Agent.
     function test_factory_orders_token_motion() public enabled {
         address token = Mainnet.WBTC;
-        UniversalFactory.Write[] memory onOrders = _tokenWrites(_trees(), token);
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](onOrders.length + 3);
+        IExecuteTreasuryRoleTransactions.Write[] memory onOrders = _tokenWrites(_trees(), token);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](onOrders.length + 3);
         for (uint256 i = 0; i < onOrders.length; i++) ws[i] = onOrders[i];
         // the Asset Safe: the operator's transfer of the token, in the launch tokens' form, under a new key
         bytes32 key = _key(token, address(orders));
@@ -460,7 +460,7 @@ contract OrdersAccountRehearsal is EnabledVault {
         // one motion writes again what the emergency role revoked, and raises the relayer approval again
         Trees memory t = _trees();
         address cow = Mainnet.COMPOSABLE_COW;
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](9);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](9);
         ws[0] = _ordersGovern(abi.encodeCall(IRoles.scopeTarget, (OPERATOR, signer)));
         ws[1] = _ordersGovern(abi.encodeCall(IRoles.scopeFunction, (OPERATOR, signer, SIGN_ORDER, t.sign, OPTION_DELEGATECALL)));
         ws[2] = _ordersGovern(abi.encodeCall(IRoles.allowFunction, (OPERATOR, signer, UNSIGN_ORDER, OPTION_DELEGATECALL)));
@@ -519,7 +519,7 @@ contract OrdersAccountRehearsal is EnabledVault {
         _ordersOk(Mainnet.COMMITTEE_SAFE, OPERATOR, signer, _sign(open, LIFE, 0), DELEGATECALL);
 
         bytes memory cd = vm.parseJsonBytes(vm.readFile(RETIREMENT), ".calldata");
-        (,, UniversalFactory.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
+        (,, IExecuteTreasuryRoleTransactions.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
         assertEq(ws.length, 4, "the retirement's four writes");
         uint256 id = _create(cd);
         _afterWindow();
@@ -658,12 +658,12 @@ contract OrdersAccountRehearsal is EnabledVault {
 
 
     // ---------------------------------------------------------------------
-    // INV-040: the universal factory's governance and approvals roles (ADR 007, decision 41)
+    // INV-040: the treasury factory's governance and approvals roles (ADR 007, decision 41)
     // ---------------------------------------------------------------------
 
     /// @dev The governance role writes under the operator, emergency and approvals keys, never under its own or
     ///      another, and refuses the vault's accounts as the administered target. It holds no membership setter, no
-    ///      `allowTarget`, no revoke and no `setAllowance`, and only the universal factory holds it.
+    ///      `allowTarget`, no revoke and no `setAllowance`, and only the treasury factory holds it.
     function test_orders_governance_writes_only_its_keys_and_targets() public enabled {
         Trees memory t = _trees();
         address token = Mainnet.WBTC;
@@ -694,7 +694,7 @@ contract OrdersAccountRehearsal is EnabledVault {
 
         bytes memory write = abi.encodeCall(IRoles.scopeTarget, (OPERATOR, token));
         (bool ok,) = _orders(stranger, GOVERNANCE, address(ordersMod), write, CALL);
-        assertFalse(ok, "only the universal factory holds the governance role");
+        assertFalse(ok, "only the treasury factory holds the governance role");
         (ok,) = _orders(Mainnet.COMMITTEE_SAFE, GOVERNANCE, address(ordersMod), write, CALL);
         assertFalse(ok, "the committee's Safe does not hold it");
         (ok,) = _orders(Mainnet.ET_EXECUTOR, GOVERNANCE, address(ordersMod), write, CALL);
@@ -801,7 +801,7 @@ contract OrdersAccountRehearsal is EnabledVault {
         (bool ok,) = _orders(
             Mainnet.COMMITTEE_SAFE, APPROVALS, Mainnet.USDC, abi.encodeCall(IERC20.approve, (Mainnet.COW_VAULT_RELAYER, 1)), CALL
         );
-        assertFalse(ok, "only the universal factory holds the approvals role");
+        assertFalse(ok, "only the treasury factory holds the approvals role");
 
         address token = Mainnet.WBTC;
         _refused(APPROVALS, token, abi.encodeCall(IERC20.approve, (Mainnet.COW_VAULT_RELAYER, 1)), CALL);
@@ -949,7 +949,7 @@ contract OrdersAccountRehearsal is EnabledVault {
         assertEq(bytes4(ret), CONDITION_VIOLATION, "the policy refuses it");
     }
 
-    /// @dev A write of the governance role on the orders modifier, as the universal factory makes it.
+    /// @dev A write of the governance role on the orders modifier, as the treasury factory makes it.
     function _governOk(bytes memory write) internal {
         _ordersOk(address(uf), GOVERNANCE, address(ordersMod), write, CALL);
     }
@@ -997,13 +997,13 @@ contract OrdersAccountRehearsal is EnabledVault {
         if (j == tokens.length) next[j] = token;
     }
 
-    /// @dev The approvals role's approval of CoW's vault relayer, as the universal factory makes it.
+    /// @dev The approvals role's approval of CoW's vault relayer, as the treasury factory makes it.
     function _approvalsOk(address token, uint256 amount) internal {
         _ordersOk(address(uf), APPROVALS, token, abi.encodeCall(IERC20.approve, (Mainnet.COW_VAULT_RELAYER, amount)), CALL);
     }
 
     /// @dev A write of the governance role on the orders modifier: a call of the modifier on itself.
-    function _ordersGovern(bytes memory write) internal view returns (UniversalFactory.Write memory) {
+    function _ordersGovern(bytes memory write) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(ordersMod, GOVERNANCE, address(ordersMod), write);
     }
 
@@ -1011,10 +1011,10 @@ contract OrdersAccountRehearsal is EnabledVault {
     ///      41 and 45): through the orders modifier's governance and approvals roles, and the exit-governance role.
     ///      Each list gains the token where the SDK sorts it, so every tree stays in the compiler's form; the
     ///      compiler's tests check that rule against the SDK.
-    function _tokenWrites(Trees memory t, address token) internal view returns (UniversalFactory.Write[] memory ws) {
+    function _tokenWrites(Trees memory t, address token) internal view returns (IExecuteTreasuryRoleTransactions.Write[] memory ws) {
         address signer = Mainnet.ORDER_SIGNER;
         address cow = Mainnet.COMPOSABLE_COW;
-        ws = new UniversalFactory.Write[](13);
+        ws = new IExecuteTreasuryRoleTransactions.Write[](13);
         // the operator's lists: the sell side and the buy side of signer orders and of both TWAP shapes
         IRoles.ConditionFlat[] memory sign = t.sign;
         sign = _withToken(sign, _child(sign, _child(sign, 0, 0), 0), token);
@@ -1048,9 +1048,9 @@ contract OrdersAccountRehearsal is EnabledVault {
         );
     }
 
-    /// @dev The same writes, run by hand as the universal factory, one by one.
+    /// @dev The same writes, run by hand as the treasury factory, one by one.
     function _addToken(Trees memory t, address token) internal {
-        UniversalFactory.Write[] memory ws = _tokenWrites(t, token);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = _tokenWrites(t, token);
         for (uint256 i = 0; i < ws.length; i++) {
             vm.prank(address(uf));
             (bool ok, bytes memory ret) = ws[i].modifier_.call(
@@ -1072,7 +1072,7 @@ contract OrdersAccountRehearsal is EnabledVault {
         }
     }
 
-    /// @dev A write of the exit-governance role on the safety modifier, as the universal factory makes it.
+    /// @dev A write of the exit-governance role on the safety modifier, as the treasury factory makes it.
     function _exitOk(bytes memory write) internal {
         vm.prank(address(uf));
         (bool ok, bytes memory ret) = address(safetyMod).call(

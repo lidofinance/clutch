@@ -209,7 +209,7 @@ test("the compiler refuses a grant or a budget for the emergency role", () => {
   }
 });
 
-// ADR 013, decision 12: the restart role, which the universal factory holds,
+// ADR 013, decision 12: the restart role, which the treasury factory holds,
 // may only enable the operator modifier on the Asset Safe.
 const ENABLE_MODULE = id("enableModule(address)").slice(0, 10) as `0x${string}`;
 const restartFunction = (modifiers: typeof artifact.modifiers) =>
@@ -217,7 +217,7 @@ const restartFunction = (modifiers: typeof artifact.modifiers) =>
 
 test("the restart role holds only enableModule, pinned to the operator modifier", () => {
   const restart = role("restart");
-  expect(restart.members.map((m: { address: string }) => m.address)).toEqual([manifest.universalFactory]);
+  expect(restart.members.map((m: { address: string }) => m.address)).toEqual([manifest.treasuryFactory]);
   expect(restart.targets.map((t) => t.address)).toEqual([manifest.assetSafe]);
   expect(restart.targets[0].functions.map((f) => f.selector)).toEqual([ENABLE_MODULE]);
   const pinned = restart.targets[0].functions[0].conditions.filter((n) => n.operator === EQUAL_TO).map((n) => n.compValue.toLowerCase());
@@ -265,7 +265,7 @@ test("a budget motion may set a launch key or a derived key, and no other", () =
 test("the insurance-funding role transfers only to the first-loss Safe", () => {
   const TRANSFER = id("transfer(address,uint256)").slice(0, 10) as `0x${string}`;
   const funding = role("insurance-funding");
-  expect(funding.members.map((m: { address: string }) => m.address)).toEqual([manifest.universalFactory]);
+  expect(funding.members.map((m: { address: string }) => m.address)).toEqual([manifest.treasuryFactory]);
   expect(funding.targets.length).toBeGreaterThan(0);
   for (const target of funding.targets) {
     expect(target.functions.map((f) => f.selector)).toEqual([TRANSFER]);
@@ -306,13 +306,13 @@ test("the rehearsal artifact passes the checks, the orders account included", ()
   expect(() => checkProtected(REHEARSAL.modifiers, REHEARSAL.manifest)).not.toThrow();
 });
 
-// ADR 013, decision 18: the universal factory holds every motion role, and no other role. The kit, which has no
-// universal factory, names its mock script executor in the factory's place.
-test("the universal factory holds every motion role, and no other", () => {
+// ADR 013, decision 18: the treasury factory holds every motion role, and no other role. The kit, which has no
+// treasury factory, names its mock script executor in the factory's place.
+test("the treasury factory holds every motion role, and no other", () => {
   const MOTION_ROLES = ["governance", "restart", "insurance-funding", "exit-governance", "approvals", "first-loss-burn", "insurance", "insurance-governance"];
   const artifacts: [typeof REHEARSAL, string][] = [
-    [artifact as typeof REHEARSAL, (artifact.manifest as Record<string, string>).universalFactory],
-    [REHEARSAL, (REHEARSAL.manifest as Record<string, string>).universalFactory],
+    [artifact as typeof REHEARSAL, (artifact.manifest as Record<string, string>).treasuryFactory],
+    [REHEARSAL, (REHEARSAL.manifest as Record<string, string>).treasuryFactory],
   ];
   for (const [a, factory] of artifacts) {
     let held = 0;
@@ -432,7 +432,7 @@ test("every signer order signs no fee", () => {
   }
 });
 
-// ADR 007, decision 41 (INV-040): the orders modifier's governance and approvals roles, both held by the universal
+// ADR 007, decision 41 (INV-040): the orders modifier's governance and approvals roles, both held by the treasury
 // factory. Governance writes under the operator and emergency keys, and under the approvals key only the relayer
 // approval; the one delegatecall that it grants is the order signer's; it holds no membership setter and refuses
 // the vault's accounts as the administered target. The approvals role approves only CoW's vault relayer.
@@ -455,9 +455,9 @@ const ordersGrant = (modifiers: typeof REHEARSAL.modifiers, signature: string) =
 const branchesOf = (c: Flat[]) => (c[0].operator === OR ? kids(c, 0) : [0]).map((b) => ({ b, params: kids(c, b) }));
 const SCOPE_FUNCTION = GRANTS[2];
 const ALLOW_FUNCTION = GRANTS[1];
-const factory = REHEARSAL.manifest.universalFactory as string;
+const factory = REHEARSAL.manifest.treasuryFactory as string;
 
-test("the universal factory holds the orders modifier's governance role, on the modifier alone, with three grants", () => {
+test("the treasury factory holds the orders modifier's governance role, on the modifier alone, with three grants", () => {
   const governance = ordersRole("governance");
   expect(governance.members.map((m: { address: string }) => m.address)).toEqual([factory]);
   expect(governance.targets.map((t) => t.address)).toEqual([REHEARSAL.manifest.ordersModifier]);
@@ -682,7 +682,7 @@ test("adding a token inserts one sorted leaf in each list, in the SDK's form", a
   }
 });
 
-// ADR 006, decision 13 (OD-49; INV-025): the exit-governance role on the safety modifier, held by the universal
+// ADR 006, decision 13 (OD-49; INV-025): the exit-governance role on the safety modifier, held by the treasury
 // factory, writes only the emergency role's exits, each tree pinned to the emergency role's own, as plain calls,
 // and never on a vault account. The kit compiles the safety modifier, so these checks read the kit's artifact.
 const exitRole = () => artifact.modifiers.find((m) => m.ref === "safety_modifier")!.roles.find((r) => r.name === "exit-governance")!;
@@ -692,9 +692,9 @@ const emergencyOnSafety = () => artifact.modifiers.find((m) => m.ref === "safety
 const encodeTree = (conditions: Flat[]) =>
   AbiCoder.defaultAbiCoder().encode(["(uint8,uint8,uint8,bytes)[]"], [conditions.map((n) => [n.parent, n.paramType, n.operator, n.compValue])]);
 
-test("the universal factory holds the exit-governance role, on the safety modifier alone, writing only under the emergency key", () => {
+test("the treasury factory holds the exit-governance role, on the safety modifier alone, writing only under the emergency key", () => {
   const exit = exitRole();
-  expect(exit.members.map((m: { address: string }) => m.address)).toEqual([manifest.universalFactory]);
+  expect(exit.members.map((m: { address: string }) => m.address)).toEqual([manifest.treasuryFactory]);
   expect(exit.targets.map((t) => t.address)).toEqual([manifest.safetyModifier]);
   expect(exit.targets[0].functions.map((f) => f.signature).sort()).toEqual([...GRANTS].sort());
   for (const signature of GRANTS) {
@@ -1067,7 +1067,7 @@ const routerSwap = (executor: ReturnType<typeof node>, beneficiary: ReturnType<t
 const heldBySafe = (a: Artifact) =>
   a.modifiers.flatMap((m) =>
     m.roles
-      .filter((r) => r.members.some((member: { address: string }) => member.address !== (a.manifest as Record<string, any>).universalFactory))
+      .filter((r) => r.members.some((member: { address: string }) => member.address !== (a.manifest as Record<string, any>).treasuryFactory))
       .map((r) => ({ m, r })),
   );
 
@@ -1133,7 +1133,7 @@ test("the compiler refuses a router swap with a free executor for the operator, 
   expect(() => checkFreeParameters(withSwap("operator", node(0, 1, 0)), manifest)).toThrow(/leaves parameter 0, 3, 4 free/);
   expect(() => checkFreeParameters(withSwap("operator", node(0, 1, EQUAL_TO, word32(ROUTER))), manifest)).toThrow(/leaves parameter 3, 4 free/);
   expect(() => checkProtected(withSwap("operator", node(0, 1, 0)), manifest)).toThrow(/leaves parameter 0, 3, 4 free/);
-  // the universal factory's roles write policy; other checks bound them
+  // the treasury factory's roles write policy; other checks bound them
   expect(() => checkFreeParameters(withSwap("governance", node(0, 1, 0)), manifest)).not.toThrow();
 });
 
@@ -1167,10 +1167,10 @@ test("the compiler refuses a whole target, an unconditioned deposit, a call with
   expect(() => checkFreeParameters(nonzero, manifest)).toThrow(/approve\(address,uint256\) leaves parameter 0 free/);
 });
 
-test("only the committee's Safe, the emergency Safe and the universal factory hold a role", () => {
+test("only the committee's Safe, the emergency Safe and the treasury factory hold a role", () => {
   for (const a of [artifact, REHEARSAL_ARTIFACT]) {
     const m = a.manifest as Record<string, any>;
-    const holders = [m.operatorSafe, m.emergencySafe, m.universalFactory];
+    const holders = [m.operatorSafe, m.emergencySafe, m.treasuryFactory];
     for (const r of a.modifiers.flatMap((mod) => mod.roles)) {
       expect(r.members.length).toBeGreaterThan(0);
       for (const member of r.members) expect(holders).toContain(member.address);
@@ -1181,7 +1181,7 @@ test("only the committee's Safe, the emergency Safe and the universal factory ho
   key.flatMap((m) => m.roles).find((r) => r.name === "operator")!.members.push({ address: "0x065f395147fc72747c7f48f67f039d4235884148", name: null });
   expect(() => checkMembers(key, manifest)).toThrow(/may not hold a role/);
   expect(() => checkProtected(key, manifest)).toThrow(/may not hold a role/);
-  expect(() => checkMembers(artifact.modifiers, { ...manifest, operatorSafe: undefined, emergencySafe: undefined, universalFactory: undefined })).toThrow(/names no account/);
+  expect(() => checkMembers(artifact.modifiers, { ...manifest, operatorSafe: undefined, emergencySafe: undefined, treasuryFactory: undefined })).toThrow(/names no account/);
 });
 
 test("a compile refuses a node that names an unwrapper", () => {

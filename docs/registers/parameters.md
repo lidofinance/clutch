@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:42:09Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -25,6 +25,9 @@ sources:
   - id: s6
     resource: /research/dai-usds-conversion-2026-10-05.md
     title: DAI and the DAI–USDS converter, 2026-10-05
+  - id: s7
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # Parameters
@@ -41,7 +44,7 @@ A row holds a value that someone can set or read. A decision without a value liv
 | Easy Track objection period | 72 hours, 259,200 seconds, global | Read [s2] | — |
 | Easy Track objection threshold | 0.5 percent of LDO, 50 basis points | Read [s2] | — |
 | Easy Track motion slots | 20 open motions, shared by every committee; the warning threshold is not set | EM (OD-94, OD-102) [s1]; the detector specification sets the threshold | [ADR 009](/adr/009-budgets-caps-reporting-and-monitoring.md) |
-| Universal factory limits | at most 64 writes in one motion | Proposed: the factory's constant | [ADR 013](/adr/013-one-easy-track-factory.md) |
+| Treasury factory limits | at most 64 writes in one motion | Proposed: the constant `MAX_WRITES` of the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s7] | [ADR 013](/adr/013-one-easy-track-factory.md) |
 | Budget keys for new spenders | set by the motion for each new spender: `k:`, then the spender, then the token's first ten bytes; the governance role's policy accepts a launch key or a key that starts with `k:`; a launch key is its label as `bytes32`; the policy holds no spare keys | EM (OD-102, OD-134) [s1]; the key form is the prototype's | ADR 013, ADR 009 |
 | Budget per key | not in this repository | Computed by attested computation on 2026-09-22 and again on 2026-10-02 with the literal yield-bearing base; enters when the mandate is approved (OD-56) | ADR 009 |
 | Orders budgets | one budget key per listed token on transfers into the orders account; figures not in this repository | EM (OD-43) [s1]: budgets; one key per token is the agent's proposal; figures by attested computation | [ADR 007](/adr/007-swapping-through-an-orders-account.md), ADR 009 |

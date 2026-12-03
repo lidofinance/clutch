@@ -12,7 +12,7 @@ superseded_by:
   note: "In part: since OD-134, a raw motion adds a token and restores the orders account, so the orders operation and its companion contract are gone. The executor's memory cost and the one call per motion stand."
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-12T13:38:25Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -54,6 +54,8 @@ sources:
 ---
 
 # A token for the orders account by motion, 2026-11-08
+
+Note, 2026-12-03: this record used Clutch's former `UniversalFactory`. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)); see [ADR 013](/adr/013-one-easy-track-factory.md).
 
 This work builds the universal factory's operation that adds a token to the orders account by one motion (ADR 007, decisions 41, 44 and 45) [s1], through the motion roles built earlier on 2026-11-08 [s3]. It runs the operation through the live Easy Track on the fork of block 26249900. It found two limits. The factory and the shape do not fit one contract (OD-117, ADR 013 decision 17). A motion's script of many calls does not fit one transaction (OD-118, ADR 013 decision 18) [s12]. Nothing is deployed.
 

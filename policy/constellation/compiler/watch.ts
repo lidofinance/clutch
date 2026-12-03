@@ -3,7 +3,7 @@
  * The detectors of the vault (ADR 013, decision 19; ADR 009, decisions 7 and 49):
  *
  *   - the drift detector: the modifiers hold the policy that the repository says they hold;
- *   - the motion detector: every open motion of the universal factory is the repository's pending motion;
+ *   - the motion detector: every open motion of the treasury factory is the repository's pending motion;
  *   - the orders detector (`orders.ts`): no open order and no fill of the orders account lies far below the market.
  *
  *   bun compiler/watch.ts check --events <file>                          a fork's logs
@@ -104,7 +104,7 @@ export type Watch = {
  * chain's state alone does not show it: another motion can make the same permission writes and one more action.
  */
 export function watch(head: Artifact, pending: Pending | null, recorded: Map<string, string>, logs: Log[], easyTrack = EASY_TRACK): Watch {
-  const all = motionsOf(logs, easyTrack, head.manifest.universalFactory as string);
+  const all = motionsOf(logs, easyTrack, head.manifest.treasuryFactory as string);
   const enacted = all.filter((m) => m.status === "enacted");
   const own = pending ? enacted.find((m) => m.calldata === lower(pending.calldata) && !recorded.has(m.id)) : undefined;
   const expected: "base" | "head" = pending && !own ? "base" : "head";

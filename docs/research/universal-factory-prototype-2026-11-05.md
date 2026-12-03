@@ -12,7 +12,7 @@ superseded_by:
   note: "In part: since OD-134, the factory takes raw writes, so the shapes, the versions for each scope, the ceilings and the introductions of this note are gone. The address book, the counter, the restart role and the rehearsal stand."
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-12T13:38:25Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -48,6 +48,8 @@ sources:
 ---
 
 # The universal factory's prototype on a fork, 2026-11-05
+
+Note, 2026-12-03: this record used Clutch's former `UniversalFactory`. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)); see [ADR 013](/adr/013-one-easy-track-factory.md).
 
 The prototype built the core of the universal factory, the restart and insurance-funding roles, and step 1 of the rehearsal's rebuild [s1][s5]. ADR 013 asks for its measures before any fallback to option B. Everything runs against the live Aragon Voting, Easy Track, executor and Finance on a fork of block 26249900. Nothing is deployed.
 

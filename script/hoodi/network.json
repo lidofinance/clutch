@@ -1,0 +1,57 @@
+{
+  "chainId": 560048,
+  "observedBlock": 4134286,
+  "contracts": {
+    "safe15": {
+      "address": "0xFf51A5898e281Db6DfC7855790607438dF2ca44b",
+      "codeHash": "0xdda019cbd7c867a533a2a86e5c53434fdc50b13122b5a5ddb4a8df61b31c20f2"
+    },
+    "safeProxyFactory": {
+      "address": "0x14F2982D601c9458F93bd70B218933A6f8165e7b",
+      "codeHash": "0x967dae4cda22b0c9ef7f31b010bdc1ceb0af9904b0c3dc060b5302e4c18a4529"
+    },
+    "moduleProxyFactory": {
+      "address": "0x000000000000aDdB49795b0f9bA5BC298cDda236",
+      "codeHash": "0x01623cbcf010a1c326230f1b2d5f48a66b440232ee49096102bc84967dc5f21e"
+    },
+    "singletonFactory": {
+      "address": "0xce0042B868300000d44A59004Da54A005ffdcf9f",
+      "codeHash": "0xc4d5542b53a8b779595a20a8ddd60e58a6c49d3c3decc2df83ced1c69c8ca807"
+    },
+    "integrity": {
+      "address": "0x6a6Af4b16458Bc39817e4019fB02BD3b26d41049",
+      "codeHash": "0xee8ec55ea4ac609a3fc768eccf3f0479631454fe0a802e4a4b8132102d10d495",
+      "initCodeHash": "0xc4e3b66cc587b3f0f21f7bef570e4db62ae6aa74b3b660e6c66da72b8ffe9956",
+      "salt": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "packer": {
+      "address": "0x869718C939652084BC491fBC5ce0D3C1d5B309F0",
+      "codeHash": "0xc28f5fb0c8857669286d01e3df89f310d5ddfbf98205ad46d2f7d28767a76c82",
+      "initCodeHash": "0x0f6751157852e49cbb402a08ced3908f31b391134540a831742b895c21a6f634",
+      "salt": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "roles": {
+      "address": "0xF2964CE6161ce0e75964Fe7927cE114cb0B283D5",
+      "codeHash": "0x471d8b3b419f1eb955230c0326c8812176df49bf3c7b414a563fda5a3c6c10b6",
+      "initCodeHash": "0x749042d915cad108a3a7c2cc5e76cf218fc7b0e0cf2a9090aeeee2b9b6998a4d",
+      "salt": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "easyTrack": {
+      "address": "0x284D91a7D47850d21A6DEaaC6E538AC7E5E6fc2a",
+      "codeHash": "0x259f78479580c14d110b0213f68c3840b22b88ec0415d62cdfb777e0e79fc033"
+    },
+    "evmScriptExecutor": {
+      "address": "0x79a20FD0FA36453B2F45eAbab19bfef43575Ba9E",
+      "codeHash": "0x1c570058d0824c03683897d9eede3cab34dfdce0795e0267137cd7e045d12c66"
+    },
+    "voting": {
+      "address": "0x49B3512c44891bef83F8967d075121Bd1b07a01B",
+      "codeHash": "0xb1582c8f428eda5fdaada274a1336e2d01b21f585686ed50fe97d1d2adc7d4c4"
+    }
+  },
+  "sources": {
+    "roles": "Sepolia transactions of deploy(initCode, salt) on the singleton factory; <name>.hex is the initCode: integrity 0x8f703f70ff40553cc0d478e6d437959048f919aa4b261419d983aea5c2f3ba0a, packer 0xba3eac244749001f061d1416d5ec5883cb3b729768c92bbb9021be22145e2627, roles 0xd909a175377e71eb406a984b69133204224a5edea1491ae4fcf6a51f7baad66e",
+    "safe": "https://github.com/safe-global/safe-deployments/tree/main/src/assets",
+    "lido": "https://docs.lido.fi/deployed-contracts/hoodi/"
+  }
+}

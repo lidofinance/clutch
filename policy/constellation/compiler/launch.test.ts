@@ -156,7 +156,7 @@ test("the committed onboarding motions equal a fresh build", () => {
   expect(Object.keys(file.protocols)).toEqual(["lido", "weth", "sky", "earnUsd", "earnEth"]);
   for (const p of LAUNCH_PROTOCOLS) {
     const motion = decodeMotion(file.protocols[p.key].calldata);
-    expect(motion.epoch).toBe(0n);
+    expect(motion.counter).toBe(0n);
     expect(motion.policyVersion).toBe(0n);
     expect(motion.writes.length).toBe(file.protocols[p.key].writes.length);
   }
@@ -257,6 +257,6 @@ test("the committed retirement motion equals a fresh build", () => {
   expect(readFileSync(RETIRE_FILE, "utf8")).toBe(retireFile());
   const file = JSON.parse(retireFile());
   expect(decodeMotion(file.calldata).writes.length).toBe(4);
-  expect(file.epoch).toBe("0");
+  expect(file.counter).toBe("0");
   expect(file.policyVersion).toBe("0");
 });

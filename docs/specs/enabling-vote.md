@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:13:10Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -36,7 +36,7 @@ sources:
     title: The enabling vote rehearsed on a mainnet fork, 2026-10-15 and 2026-10-22 — the vote of approved hashes under EIP-7825
   - id: s10
     resource: /adr/013-one-easy-track-factory.md
-    title: ADR 013 — the universal factory, its address book, its counter and policy version, and the votes that remain after launch
+    title: ADR 013 — the treasury factory, its address book, its counter and policy version, and the votes that remain after launch
   - id: s11
     resource: /adr/014-funding-by-top-up-motions.md
     title: ADR 014 — the initial funding, top-up motions, insurance and the flows back to the treasury
@@ -46,6 +46,12 @@ sources:
   - id: s13
     resource: "urn:clutch:restricted:mandate-text-2026-11-19"
     title: The mandate's authorization text as of 2026-11-19; outside the repository until the mandate is published
+  - id: s14
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+  - id: s15
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/script/DeployExecuteTreasuryRoleTransactions.s.sol"
+    title: Easy Track — DeployExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # The enabling vote
@@ -59,8 +65,8 @@ Aragon Voting stores the whole script when a vote starts. With the Safe batches 
 - **Snapshots.** The mandate, with its figures and the owed text below. Its Snapshot sets the class of the emergency Safe's fifth signer, and the acceptor names the person before the vote (OD-58, OD-65) [s1][s2].
 - **Figures.** An attested computation sets every budget, every fixed approval ceiling, each top-up registry's limit, and the initial funding's tokens and amounts [s6][s10][s11].
 - **Decisions.** Every OD is decided [s1].
-- **Deployments.** They need no authority. Clutch's script creates the Asset Safe, the orders account and the first-loss Safe with Aragon Voting as their only owner, and the emergency Safe with its signers, all on Safe v1.5.0 (OD-17, OD-126). It deploys the four Roles modifiers as minimal proxies through the Zodiac module proxy factory, and the universal factory with the committee's Safe as its trusted caller. Through Lido's deployed registry factories, it deploys the two funding registries, with Aragon Voting as their admin and the Asset Safe as their only recipient, and their two top-up factories, with the committee's Safe as trusted caller. It sets each registry's limit and its period of three months, and gives up its roles (OD-140 to OD-143). The factory's constructor fixes that caller, Easy Track's executor, the emergency Safe, Aragon Voting and the four modifiers; it holds no other state than its counter and its policy version (OD-80, OD-102, OD-135) [s2][s10].
-- **Checks.** The fork tests of the order signer and of CoW's fallback handler on Safe v1.5.0 behind a Roles modifier, which pass at block 26249900, run again at a recent block ([research note](/research/orders-account-fork-tests-2026-11-07.md)) [s4]. The external audit of the universal factory and the order signer (OD-96). The check of Safe's releases, advisories and bug-bounty records [s7]. The policy compiled for mainnet from the reviewed constellation. The policy's source against the mandate's protocols and the committee's named pipeline. The Safe batches, published as a file with each batch's Safe, nonce and MultiSend data. `just batches-check <file>` computes each batch's hash again, as Safe v1.5.0 does, and fails unless the batches carry the compiled policy and the vault's setup, and nothing else. A reviewer compares each `approveHash` item of the vote with the hashes that the command prints. The full rehearsal below, at a recent block [s9][s10].
+- **Deployments.** They need no authority. Clutch's script creates the Asset Safe, the orders account and the first-loss Safe with Aragon Voting as their only owner, and the emergency Safe with its signers, all on Safe v1.5.0 (OD-17, OD-126). It deploys the four Roles modifiers as minimal proxies through the Zodiac module proxy factory. Through Lido's deployed registry factories, it deploys the two funding registries, with Aragon Voting as their admin and the Asset Safe as their only recipient, and their two top-up factories, with the committee's Safe as trusted caller. It sets each registry's limit and its period of three months, and gives up its roles (OD-140 to OD-143). Easy Track's deploy script deploys the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, with the committee's Safe as its trusted caller. The Easy Track repository holds the factory's code, tests, deploy script and deployment records, and Clutch keeps no copy [s14][s15]. The factory's constructor fixes the trusted caller, Easy Track's executor, the emergency Safe, Aragon Voting and the four modifiers; it holds no other state than its counter and its policy version (OD-80, OD-102, OD-135) [s2][s10].
+- **Checks.** The fork tests of the order signer and of CoW's fallback handler on Safe v1.5.0 behind a Roles modifier, which pass at block 26249900, run again at a recent block ([research note](/research/orders-account-fork-tests-2026-11-07.md)) [s4]. The external audit of the treasury factory and the order signer (OD-96). The check of Safe's releases, advisories and bug-bounty records [s7]. The policy compiled for mainnet from the reviewed constellation. The policy's source against the mandate's protocols and the committee's named pipeline. The Safe batches, published as a file with each batch's Safe, nonce and MultiSend data. `just batches-check <file>` computes each batch's hash again, as Safe v1.5.0 does, and fails unless the batches carry the compiled policy and the vault's setup, and nothing else. A reviewer compares each `approveHash` item of the vote with the hashes that the command prints. The full rehearsal below, at a recent block [s9][s10].
 
 ## The mandate's owed text
 
@@ -83,7 +89,7 @@ Aragon Voting runs the Easy Track and payment items itself. It holds Easy Track'
 
 ### Easy Track
 
-- Register the universal factory in Easy Track. Its permissions are its address book: one call, the factory's own `applyMotion` (OD-102, OD-118) [s10]. It is the only factory of Clutch's own code.
+- Register the treasury factory in Easy Track, with the factory's `addressBook()` as its permissions: one call, the factory's own `applyMotion` (OD-102, OD-118) [s10][s14]. It is the only factory of new code, and that code lives in the Easy Track repository [s14].
 - Register the two top-up factories, which are Lido's own code in new instances: one for stETH, and one for the DAO's stablecoin list, which holds DAI, USDC, USDT and sUSDS. Each may call its registry's `updateSpentAmount` and Finance's `newImmediatePayment`, and nothing else (OD-141, OD-142) [s11].
 
 ### The initial funding
@@ -96,9 +102,9 @@ Aragon Voting runs the Easy Track and payment items itself. It holds Easy Track'
 
 Each Safe's changes form one or more batches. The vote approves the hash of each batch on its Safe, and anyone sends the batch after the vote with that approval as Voting's signature (OD-92). The batches of one Safe run in nonce order [s9].
 
-- **The Asset Safe.** Enable the operator modifier and the safety modifier, and apply the compiled policy on both: every permission, and every budget key of the launch tokens. A spender that joins later gets its key with its motion (ADR 013 decision 9). The operator's permissions include a transfer of each listed token to the Aragon Agent (OD-108). Grant `operator` to the committee's Safe; `governance` and `insurance-funding` on the operator modifier, and `exit-governance` and `restart` on the safety modifier, to the universal factory; and `emergency`, with the switch, to the emergency Safe [s2][s6][s10][s11].
-- **The orders account.** Set CoW's fallback handler, and ComposableCoW as the verifier of CoW's settlement domain. Enable the orders modifier and apply its policy: the operator's orders on the launch lists and its transfers back to the Asset Safe or the Aragon Agent, and the emergency role's recovery orders, transfers and cancels. Grant `operator` to the committee's Safe, `emergency` to the emergency Safe, and the governance and approvals roles to the universal factory (OD-103, OD-118). Approve CoW's vault relayer for every listed token, the recovery tokens included [s4].
-- **The first-loss Safe.** Enable the first-loss modifier and apply its policy. Grant `first-loss` to the committee's Safe, and `first-loss-burn` and the insurance roles to the universal factory (OD-107, OD-118) [s5][s11].
+- **The Asset Safe.** Enable the operator modifier and the safety modifier, and apply the compiled policy on both: every permission, and every budget key of the launch tokens. A spender that joins later gets its key with its motion (ADR 013 decision 9). The operator's permissions include a transfer of each listed token to the Aragon Agent (OD-108). Grant `operator` to the committee's Safe; `governance` and `insurance-funding` on the operator modifier, and `exit-governance` and `restart` on the safety modifier, to the treasury factory; and `emergency`, with the switch, to the emergency Safe [s2][s6][s10][s11].
+- **The orders account.** Set CoW's fallback handler, and ComposableCoW as the verifier of CoW's settlement domain. Enable the orders modifier and apply its policy: the operator's orders on the launch lists and its transfers back to the Asset Safe or the Aragon Agent, and the emergency role's recovery orders, transfers and cancels. Grant `operator` to the committee's Safe, `emergency` to the emergency Safe, and the governance and approvals roles to the treasury factory (OD-103, OD-118). Approve CoW's vault relayer for every listed token, the recovery tokens included [s4].
+- **The first-loss Safe.** Enable the first-loss modifier and apply its policy. Grant `first-loss` to the committee's Safe, and `first-loss-burn` and the insurance roles to the treasury factory (OD-107, OD-118) [s5][s11].
 
 ### Order
 
@@ -109,17 +115,17 @@ The vote's items run when it executes, about five days after it starts: the regi
 - Anyone sends the Safe batches that the vote approved (OD-92) [s9].
 - The committee's Safe creates a top-up motion when the vault needs more funding, within the gates of a top-up (OD-140, OD-144) [s11].
 - The Growth Committee's Safe moves the first-loss shares to the first-loss Safe [s5].
-- Lido Lend joins by an onboarding motion of the universal factory, and an insurance fund for it by another motion, after a Snapshot approves the insurance framework (OD-102, OD-107, OD-167) [s10][s11].
+- Lido Lend joins by an onboarding motion of the treasury factory, and an insurance fund for it by another motion, after a Snapshot approves the insurance framework (OD-102, OD-107, OD-167) [s10][s11].
 - The owners of the committee's Safe set the screening guard on it when the vault's volume passes the mandate's threshold, and the Zodiac UI requests the vendor's approval from that moment (OD-83, OD-121, OD-160) [s7].
 - Each Safe's own owners rotate its signers. A change of the committee's members needs no Snapshot each time (OD-109). The acceptor names the fifth signer of the emergency Safe (OD-65) [s2].
 
 ## What still needs a vote after launch
 
-[ADR 013](/adr/013-one-easy-track-factory.md) decision 4 lists the actions that stay Aragon votes: a change of a top-up registry's limit, period or recipients, the replacement of a role holder, an owner action on a vault Safe, a new or changed factory, and an Easy Track unpause (OD-101, OD-125) [s10]. Each is a direct Voting item of about five days, without Dual Governance, because Aragon Voting owns the vault's Safes and pays through Finance (OD-73) [s1][s12]. Motions of the universal factory cover the rest. The emergency Safe and the committee's Safe return funds to the Aragon Agent without a motion (OD-108) [s11].
+[ADR 013](/adr/013-one-easy-track-factory.md) decision 4 lists the actions that stay Aragon votes: a change of a top-up registry's limit, period or recipients, the replacement of a role holder, an owner action on a vault Safe, a new or changed factory, and an Easy Track unpause (OD-101, OD-125) [s10]. Each is a direct Voting item of about five days, without Dual Governance, because Aragon Voting owns the vault's Safes and pays through Finance (OD-73) [s1][s12]. Motions of the treasury factory cover the rest. The emergency Safe and the committee's Safe return funds to the Aragon Agent without a motion (OD-108) [s11].
 
 ## The full rehearsal
 
-The fork suite rehearses the vote with the universal factory and the two top-up factories, the initial funding and a later top-up (`test/EnablingVoteRehearsal.t.sol`, `test/TopUps.t.sol`). Before the vote starts, the full vote is rehearsed at a recent block [s9][s10][s11]:
+The fork suite rehearses the vote with the treasury factory and the two top-up factories, the initial funding and a later top-up (`test/EnablingVoteRehearsal.t.sol`, `test/TopUps.t.sol`). Before the vote starts, the full vote is rehearsed at a recent block [s9][s10][s11]:
 
 1. **Policy still owed.** The onboarding motion of Lido Lend's lender vault, against the deployed vault (OD-132, OD-133); the fork suite runs it against a stand-in.
 2. **Deployment.** The script deploys the three Safes, the emergency Safe, the four modifiers and the factory.

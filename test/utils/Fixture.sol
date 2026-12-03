@@ -189,8 +189,8 @@ abstract contract ClutchFixture is Test {
         assertEq(vm.parseJsonAddress(m, ".safetyModifier"), a.rolesSafety, "manifest: safety modifier");
         assertEq(vm.parseJsonAddress(m, ".operatorSafe"), a.operator, "manifest: operator Safe");
         assertEq(vm.parseJsonAddress(m, ".emergencySafe"), a.emergency, "manifest: emergency Safe");
-        // The kit has no universal factory: its mock script executor stands in as the motion roles' holder.
-        assertEq(vm.parseJsonAddress(m, ".universalFactory"), a.governance, "manifest: motion roles' holder");
+        // The kit has no treasury factory: its mock script executor stands in as the motion roles' holder.
+        assertEq(vm.parseJsonAddress(m, ".treasuryFactory"), a.governance, "manifest: motion roles' holder");
         assertEq(vm.parseJsonAddress(m, ".firstLossSafe"), firstLossSafe, "manifest: first-loss Safe");
         assertEq(vm.parseJsonAddress(m, ".ordersAccount"), ordersAccount, "manifest: orders account");
 

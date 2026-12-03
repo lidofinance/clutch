@@ -6,7 +6,7 @@ groups:
     summary: "What the committee does on a normal day. The policy checks every operator transaction before it runs, and so does the [[guard]] once it is set."
   - id: governance
     title: Changing what the operator may do
-    summary: "A permission changes by a [[motion]] of the [[universal factory]], after the [[objection window]]. After the enabling vote, no administrative action needs an Aragon vote. A screening rule changes by review. A relaxation that loosens a limit of the mandate waits for a motion."
+    summary: "A permission changes by a [[motion]] of the [[treasury factory]], after the [[objection window]]. After the enabling vote, no administrative action needs an Aragon vote. A screening rule changes by review. A relaxation that loosens a limit of the mandate waits for a motion."
   - id: funding
     title: Funding, insurance and returns
     summary: "Money comes from the DAO treasury. The enabling vote pays the initial funding, and [[top-up motion|top-up motions]] follow, within a limit for each three months. Insurance money moves from the Asset Safe by motion, after a Snapshot approves the insurance framework. The committee returns stablecoin reserves to the treasury as a routine."
@@ -146,7 +146,7 @@ flows:
     group: governance
     title: Onboarding a new protocol by motion
     label: specified
-    summary: "How the committee adds a protocol without a DAO vote: a motion of the universal factory, which carries the new permissions as [[raw write|raw writes]]."
+    summary: "How the committee adds a protocol without a DAO vote: a motion of the treasury factory, which carries the new permissions as [[raw write|raw writes]]."
     trigger: "The committee wants a new target, for example Lido Lend after its launch."
     time: "At least 72 hours, then enactment."
     steps:
@@ -188,8 +188,8 @@ flows:
       "INV-004", "INV-005", "INV-025", "INV-033", "INV-034", "OD-38", "OD-49", "OD-103", "lip:part-4",
       "test:test_D1_substituted_script_rejected_at_enactment", "runbook:Raise the motion counter",
       "test:test_uf_motion_onboards_an_erc4626_lending_vault",
-      "test:test_uf_policy_version_orders_permission_writes_and_spares_actions",
-      "test:test_uf_counter_fails_every_open_motion", "test:test_replay_the_example_motion", "ADR-013#d19"]
+      "test:test_MOT_policy_version_fails_the_second_of_two_policy_motions",
+      "test:test_MOT_emergency_counter_raise_fails_an_open_motion", "test:test_replay_the_example_motion", "ADR-013#d19"]
 
   - id: budget
     group: governance
@@ -207,7 +207,7 @@ flows:
         nodes: [committee, screening, easytrack]
         edges: [motions, screen]
       - who: "Easy Track"
-        text: "After the objection window, the universal factory sets the budget through the governance role. The refill period stays at 30 days or more."
+        text: "After the objection window, the treasury factory sets the budget through the governance role. The refill period stays at 30 days or more."
         nodes: [easytrack, operator-modifier, dao]
         edges: [gov-role, object]
         check: "INV-012: the 30-day floor is tested on the modifier. Nothing on chain bounds the amount: the objection window does."
@@ -239,7 +239,7 @@ flows:
         nodes: [dao, easytrack]
         edges: [object]
       - who: "Easy Track"
-        text: "In the motion's one call, the universal factory makes the writes: the token goes into the order lists through the orders modifier's governance role, with its emergency transfer, its recovery orders and the operator's return of it to the Aragon Agent. It approves CoW's vault relayer through the approvals role, and writes the token's exit from the Asset Safe through the exit-governance role (ADR 007, decision 45)."
+        text: "In the motion's one call, the treasury factory makes the writes: the token goes into the order lists through the orders modifier's governance role, with its emergency transfer, its recovery orders and the operator's return of it to the Aragon Agent. It approves CoW's vault relayer through the approvals role, and writes the token's exit from the Asset Safe through the exit-governance role (ADR 007, decision 45)."
         nodes: [easytrack, orders]
         check: "INV-040: the governance role grants delegatecall only to the order signer and pins whole the trees that do not depend on the token; the approvals role approves only CoW's vault relayer. The motion runs through the live Easy Track, under EIP-7825's gas cap (OD-118)."
       - who: "Operator"
@@ -383,7 +383,7 @@ flows:
         edges: [screen, motions, first-loss-shares]
         check: "INV-021: only an enacted motion can burn the shares, and no role can transfer or approve them. A burn motion runs on a fork through the live Easy Track."
       - who: "Easy Track, after 72 hours"
-        text: "If LDO holders do not object, anyone enacts the motion. The universal factory calls `burn` on the share token through the first-loss burn role."
+        text: "If LDO holders do not object, anyone enacts the motion. The treasury factory calls `burn` on the share token through the first-loss burn role."
         nodes: [easytrack, first-loss, protocols]
         edges: [first-loss-shares]
       - who: "Monitoring"
@@ -423,7 +423,7 @@ flows:
         nodes: [dao, easytrack]
         edges: [object]
       - who: "Easy Track"
-        text: "The universal factory moves the tokens from the Asset Safe to the first-loss Safe through the insurance-funding role, within the budget key of the token. For Lido Earn, the insurance role then deposits them into the vault's queue, with the first-loss Safe as the depositor."
+        text: "The treasury factory moves the tokens from the Asset Safe to the first-loss Safe through the insurance-funding role, within the budget key of the token. For Lido Earn, the insurance role then deposits them into the vault's queue, with the first-loss Safe as the depositor."
         nodes: [easytrack, operator-modifier, asset-safe, first-loss, protocols]
         edges: [own-op, insure, first-loss-shares]
         check: "INV-039: insurance money reaches the first-loss Safe only by motion, from the Asset Safe, within its budget. On a fork, one motion sets the budget, moves USDC and deposits it into earnUSD's queue."
@@ -657,7 +657,7 @@ flows:
         nodes: [dao, easytrack]
         edges: [object]
       - who: "Restart role"
-        text: "After the window, the universal factory's restart role on the safety modifier enables the operator modifier on the Asset Safe."
+        text: "After the window, the treasury factory's restart role on the safety modifier enables the operator modifier on the Asset Safe."
         nodes: [easytrack, safety-modifier, asset-safe, operator-modifier]
         edges: [own-sf, own-op]
         check: "INV-035: the restart role may only call `enableModule` with the operator modifier as its argument. Tested on a fork, with the motion through the live Easy Track."
@@ -729,7 +729,7 @@ flows:
         text: "The owners can start the guard's removal. It takes 10 days, and monitoring sees it."
         nodes: [committee, screening, monitoring]
       - who: "LDO holders"
-        text: "The DAO can also give the operator role to another Safe by vote, with a new universal factory that has that Safe as its trusted caller."
+        text: "The DAO can also give the operator role to another Safe by vote, with a new treasury factory that has that Safe as its trusted caller."
         nodes: [dao, asset-safe]
         edges: [own]
     sources: ["ADR-010#d4", "ADR-010#d10", "ADR-010#d22", "ADR-010#d26", "ADR-010#proposed-direction",
@@ -771,7 +771,7 @@ flows:
       "ADR-006#d14", "ADR-005#d25", "ADR-005#d26", "ADR-005#context", "ADR-013#d10", "ADR-013#d19",
       "ADR-013#proposed-direction", "INV-033", "test:test_D1_objection_rejection",
       "test:test_D4_the_switch_freezes_queued_motions_until_a_restart_motion", "runbook:Pause Easy Track",
-      "runbook:Raise the motion counter", "test:test_uf_counter_fails_every_open_motion"]
+      "runbook:Raise the motion counter", "test:test_MOT_emergency_counter_raise_fails_an_open_motion"]
 
   # --- Building, deploying and changing ------------------------------------------------------------
   - id: policy-change
@@ -796,7 +796,7 @@ flows:
         nodes: [policy]
         check: "The workspace is planned (OD-35)."
       - who: "The DAO or a motion"
-        text: "The change reaches the chain only through the enabling vote, a DAO vote or a motion of the universal factory. The pull request that changes the policy also commits its motion, which Clutch's own `motion` command builds and CI checks."
+        text: "The change reaches the chain only through the enabling vote, a DAO vote or a motion of the treasury factory. The pull request that changes the policy also commits its motion, which Clutch's own `motion` command builds and CI checks."
         nodes: [dao, easytrack, operator-modifier, safety-modifier, asset-safe]
         edges: [own, own-op, own-sf, gov-role]
       - who: "Monitoring"
@@ -822,7 +822,7 @@ flows:
         text: "The specifications, the control matrix, the screening rule list and the runbook drafts."
         nodes: [policy, monitoring, screening, orders]
       - who: "Phase 2: build"
-        text: "Lido Lend's onboarding against the deployed vault, and reporting. The universal factory, the `motion` command, its check, the round-trip check, the launch protocols' motions, a token's retirement and the command for the Safe batches' hashes are built."
+        text: "Lido Lend's onboarding against the deployed vault, and reporting. Easy Track's treasury factory is built in the Easy Track repository. The `motion` command, its check, the round-trip check, the launch protocols' motions, a token's retirement and the command for the Safe batches' hashes are built."
         nodes: [policy, orders, first-loss, easytrack, reporting, monitoring]
       - who: "Phase 3: assurance"
         text: "An external audit, Lido's review of the guard change, and fork drills that initiate within 6 hours."
@@ -833,7 +833,8 @@ flows:
       - who: "Phase 5: operation"
         text: "Monthly reports, fortnightly cap readings, budget motions after events, drills, and top-ups by motion. The guard is set when the vault's volume in a quarter passes the mandate's threshold."
         nodes: [committee, reporting, monitoring]
-    sources: ["ADR-007#d40", "doc:ROADMAP.md#roadmap", "doc:ROADMAP.md#standing-gates", "OD-160", "OD-161", "OD-140", "OD-146"]
+    sources: ["ADR-007#d40", "doc:ROADMAP.md#roadmap", "doc:ROADMAP.md#standing-gates", "OD-160", "OD-161", "OD-140", "OD-146",
+      "doc:docs/specs/invariants.md#invariants"]
 
   - id: enabling-vote
     group: deployment
@@ -854,7 +855,7 @@ flows:
         text: "Safe's releases, advisories and bug-bounty records are checked again shortly before the vote."
         nodes: [asset-safe, committee, emergency-safe]
       - who: "LDO holders"
-        text: "The vote registers the universal factory and the two top-up factories, and pays the vault's initial funding from the treasury to the Asset Safe, through Finance. Aragon Voting runs these items itself, without Dual Governance. For the vault's Safes, it approves the hash of each Safe batch. The factory starts with its counter and its policy version at zero."
+        text: "The vote registers the treasury factory and the two top-up factories, and pays the vault's initial funding from the treasury to the Asset Safe, through Finance. Aragon Voting runs these items itself, without Dual Governance. For the vault's Safes, it approves the hash of each Safe batch. The factory starts with its counter and its policy version at zero."
         nodes: [dao, asset-safe, operator-modifier, safety-modifier, orders, first-loss, easytrack, funding]
         edges: [own, own-op, own-sf, treasury, top-up]
       - who: "Anyone"

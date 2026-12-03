@@ -8,7 +8,7 @@ import {IERC20} from "../src/interfaces/Tokens.sol";
 import {MockAragonAgent} from "../src/mocks/MockAragonAgent.sol";
 import {MockAragonVoting} from "../src/mocks/MockAragonVoting.sol";
 import {SepoliaEasyTrack} from "../src/mocks/SepoliaStand.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {SafeExec} from "../src/exec/SafeExec.sol";
 import {CoWOrder, IOrderSigner, ICoWFallback, IComposableCoW} from "../script/sepolia/CoWInterfaces.sol";
 
@@ -186,7 +186,7 @@ contract SepoliaCurrentStandTest is SepoliaCurrentStandFixture {
 
     function test_governance_executor_restricts_keys_membership_and_administrative_targets() public {
         address weth = token("weth");
-        address executor = a("universalFactory");
+        address executor = a("treasuryFactory");
         bytes memory revoke = abi.encodeCall(IRoles.revokeFunction, (assetOperator, weth, IERC20.transfer.selector));
         exec(executor, operator, bytes32("governance"), address(operator), revoke, 0);
         permissionDenied(committee, operator, assetOperator, weth, abi.encodeCall(IERC20.transfer, (orders, 0)), 0, CONDITION_VIOLATION);
@@ -216,12 +216,12 @@ contract SepoliaCurrentStandTest is SepoliaCurrentStandFixture {
         deal(token("usdc"), address(settlement), 1000e6);
         SepoliaEasyTrack et = SepoliaEasyTrack(a("easyTrack"));
         uint256 burnId = et.motionsCount();
-        UniversalFactory uf = UniversalFactory(a("universalFactory"));
-        UniversalFactory.Write[] memory writes = new UniversalFactory.Write[](1);
-        writes[0] = UniversalFactory.Write(
+        IExecuteTreasuryRoleTransactions uf = IExecuteTreasuryRoleTransactions(a("treasuryFactory"));
+        IExecuteTreasuryRoleTransactions.Write[] memory writes = new IExecuteTreasuryRoleTransactions.Write[](1);
+        writes[0] = IExecuteTreasuryRoleTransactions.Write(
             address(firstLossRoles), "first-loss-burn", a("usdShare"), abi.encodeWithSignature("burn(uint256)", 1 ether)
         );
-        bytes memory burnInput = abi.encode(uf.epoch(), uf.policyVersion(), writes);
+        bytes memory burnInput = abi.encode(uf.counter(), uf.policyVersion(), writes);
         committeeCall(address(et), abi.encodeCall(et.createMotion, (address(uf), burnInput)));
         CoWOrder.Data memory o = order();
         exec(committee, ordersRoles, ordersOperator, d("orderSigner"),

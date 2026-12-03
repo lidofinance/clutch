@@ -5,7 +5,7 @@ import {console2} from "forge-std/Test.sol";
 import {ISafe} from "../../src/interfaces/ISafe.sol";
 import {IRoles} from "../../src/interfaces/IRoles.sol";
 import {IERC20} from "../../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./Mainnet.sol";
 import {VoteBuilder} from "./VoteBuilder.sol";
 import {
@@ -22,8 +22,8 @@ import {
 
 /// @title EnabledVault — the enabling vote of the enabling-vote spec, run against the live
 ///        Aragon Voting, Easy Track, Finance and treasury on a mainnet fork, and the motion
-///        helpers of the universal factory.
-/// @dev The vote registers the universal factory with its address book and the two top-up
+///        helpers of the treasury factory.
+/// @dev The vote registers the treasury factory with its address book and the two top-up
 ///      factories, pays the initial funding from the treasury to the Asset Safe, and approves
 ///      the hash of each Safe batch. Later funding comes by top-up motions. Figures marked
 ///      STANDIN are test values, not production figures.
@@ -138,7 +138,7 @@ abstract contract EnabledVault is RehearsalBase {
         assertTrue(done, "executeVote must fit in one transaction");
     }
 
-    /// @dev The registration of the universal factory and of the two top-up factories, the two payments of the
+    /// @dev The registration of the treasury factory and of the two top-up factories, the two payments of the
     ///      initial funding, then one approved hash per Safe batch; `direct` carries the batches themselves instead.
     function _voteItems(bool direct) internal view returns (VoteBuilder.Item[] memory items) {
         uint256 first = 5;
@@ -146,7 +146,7 @@ abstract contract EnabledVault is RehearsalBase {
         items[0] = VoteBuilder.Item(
             Mainnet.EASY_TRACK,
             abi.encodeCall(IEasyTrack.addEVMScriptFactory, (address(uf), uf.addressBook())),
-            "Easy Track: register the universal factory with its address book"
+            "Easy Track: register the treasury factory with its address book"
         );
         items[1] = _registerTopUp(stethTopUp, stethRegistry, "Easy Track: register the stETH top-up factory");
         items[2] = _registerTopUp(stableTopUp, stableRegistry, "Easy Track: register the stablecoin top-up factory");
@@ -190,7 +190,7 @@ abstract contract EnabledVault is RehearsalBase {
         assertTrue(orders.isModuleEnabled(address(ordersMod)), "orders modifier");
         assertTrue(firstLoss.isModuleEnabled(address(firstLossMod)), "first-loss modifier");
         IEasyTrack et = IEasyTrack(Mainnet.EASY_TRACK);
-        assertTrue(et.isEVMScriptFactory(address(uf)), "the universal factory");
+        assertTrue(et.isEVMScriptFactory(address(uf)), "the treasury factory");
         assertEq(et.evmScriptFactoryPermissions(address(uf)), uf.addressBook(), "its permissions are its address book");
         assertTrue(et.isEVMScriptFactory(stethTopUp) && et.isEVMScriptFactory(stableTopUp), "the two top-up factories");
         bytes32 domain = ISettlement(Mainnet.COW_SETTLEMENT).domainSeparator();
@@ -363,7 +363,7 @@ abstract contract EnabledVault is RehearsalBase {
     }
 
     /// @dev ADR 008: the first-loss modifier with the artifact's policy and its two roles. The burn role's
-    ///      member is the universal factory, which holds every motion role (ADR 013, decision 18).
+    ///      member is the treasury factory, which holds every motion role (ADR 013, decision 18).
     function _firstLossCalls() internal view returns (VoteBuilder.Item[] memory c) {
         VoteBuilder.Item[] memory policy = _policyCalls(address(firstLossMod), address(0));
         c = new VoteBuilder.Item[](1 + policy.length);
@@ -462,20 +462,20 @@ abstract contract EnabledVault is RehearsalBase {
     }
 
     // ---------------------------------------------------------------------
-    // Motions of the universal factory
+    // Motions of the treasury factory
     // ---------------------------------------------------------------------
 
     /// @dev One raw write: `role` on `modifier_` calls `to` with `data`.
     function _w(IRoles modifier_, bytes32 role, address to, bytes memory data)
         internal
         pure
-        returns (UniversalFactory.Write memory)
+        returns (IExecuteTreasuryRoleTransactions.Write memory)
     {
-        return UniversalFactory.Write(address(modifier_), role, to, data);
+        return IExecuteTreasuryRoleTransactions.Write(address(modifier_), role, to, data);
     }
 
     /// @dev A write of the governance role on the operator modifier: a call of the modifier on itself.
-    function _govern(bytes memory write) internal view returns (UniversalFactory.Write memory) {
+    function _govern(bytes memory write) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(opMod, GOVERNANCE, address(opMod), write);
     }
 
@@ -486,23 +486,23 @@ abstract contract EnabledVault is RehearsalBase {
     }
 
     /// @dev A budget under `key`: `perMonth` now, and again every 30 days.
-    function _budgetKey(bytes32 key, uint128 perMonth) internal view returns (UniversalFactory.Write memory) {
+    function _budgetKey(bytes32 key, uint128 perMonth) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _govern(abi.encodeCall(IRoles.setAllowance, (key, perMonth, perMonth, perMonth, MONTH, 0)));
     }
 
     /// @dev A budget for a new spender of a token, under its derived key.
-    function _budget(address token, address spender, uint128 perMonth) internal view returns (UniversalFactory.Write memory) {
+    function _budget(address token, address spender, uint128 perMonth) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _budgetKey(_key(token, spender), perMonth);
     }
 
-    function _one(UniversalFactory.Write memory w) internal pure returns (UniversalFactory.Write[] memory ws) {
-        ws = new UniversalFactory.Write[](1);
+    function _one(IExecuteTreasuryRoleTransactions.Write memory w) internal pure returns (IExecuteTreasuryRoleTransactions.Write[] memory ws) {
+        ws = new IExecuteTreasuryRoleTransactions.Write[](1);
         ws[0] = w;
     }
 
     /// @dev A motion's calldata: the counter and the policy version that the motion saw, and its writes.
-    function _calldata(UniversalFactory.Write[] memory ws) internal view returns (bytes memory) {
-        return abi.encode(uf.epoch(), uf.policyVersion(), ws);
+    function _calldata(IExecuteTreasuryRoleTransactions.Write[] memory ws) internal view returns (bytes memory) {
+        return abi.encode(uf.counter(), uf.policyVersion(), ws);
     }
 
     function _create(bytes memory cd) internal returns (uint256 id) {
@@ -536,7 +536,7 @@ abstract contract EnabledVault is RehearsalBase {
 
     /// @dev Creates a motion, waits out its objection window and enacts it, under EIP-7825's cap on a
     ///      transaction's gas. Returns the enactment's gas.
-    function _motion(UniversalFactory.Write[] memory ws) internal returns (uint256 gasUsed) {
+    function _motion(IExecuteTreasuryRoleTransactions.Write[] memory ws) internal returns (uint256 gasUsed) {
         bytes memory cd = _calldata(ws);
         uint256 id = _create(cd);
         _afterWindow();
@@ -548,7 +548,7 @@ abstract contract EnabledVault is RehearsalBase {
     }
 
     /// @dev A motion that Easy Track refuses at creation, with `reason`.
-    function _refusedAtCreation(UniversalFactory.Write[] memory ws, bytes memory reason) internal {
+    function _refusedAtCreation(IExecuteTreasuryRoleTransactions.Write[] memory ws, bytes memory reason) internal {
         bytes memory cd = _calldata(ws);
         vm.prank(Mainnet.COMMITTEE_SAFE);
         vm.expectRevert(reason);
