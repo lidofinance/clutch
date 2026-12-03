@@ -41,7 +41,7 @@
     - "Nobody: the switch is final"
     - "The committee's Safe, at once"
   answer: 1
-  why: "No emergency body restores what it stopped. The committee's Safe creates a restart motion, and after 72 hours without an objection the universal factory's restart role enables the operator modifier again. Motions from before the stop fail, because the emergency Safe raised the factory's motion counter."
+  why: "No emergency body restores what it stopped. The committee's Safe creates a restart motion, and after 72 hours without an objection the treasury factory's restart role enables the operator modifier again. Motions from before the stop fail, because the emergency Safe raised the factory's motion counter."
   sources: ["ADR-005#d26", "ADR-013#d10", "ADR-013#d12", "INV-035"]
 
 - id: vendor-offline
@@ -56,15 +56,16 @@
   sources: ["ADR-010#d4", "ADR-010#proposed-direction", OD-83]
 
 - id: new-code
-  question: "Which of these is new code that Lido writes for Clutch?"
+  question: "Which of these is the only new contract that Clutch needs?"
   options:
     - "The Safe v1.5.0 singleton"
-    - "The universal Easy Track factory"
+    - "Easy Track's treasury factory"
     - "The Zodiac Roles mastercopy"
     - "The CoW order signer"
   answer: 1
-  why: "The universal Easy Track factory is the only new code, and Lido writes it. Safe, the Roles mastercopy and the CoW order signer are deployed code that Clutch reuses. The order signer has no known audit, so the external audit covers it as new code, with the factory."
-  sources: ["ADR-006#d1", "ADR-013#d5", "ADR-013#consequences", "ADR-007#proposed-direction", "ADR-007#d40"]
+  why: "Easy Track's treasury factory, `ExecuteTreasuryRoleTransactions`, is the only new contract. It lives in the Easy Track repository, and Clutch keeps no copy. Safe, the Roles mastercopy and the CoW order signer are deployed code that Clutch reuses. The order signer has no known audit, so the external audit covers it as new code, with the factory."
+  sources: ["ADR-006#d1", "ADR-013#d5", "ADR-013#consequences", "ADR-007#proposed-direction", "ADR-007#d40",
+    "doc:docs/specs/invariants.md#invariants"]
 
 - id: limit-order-loss
   question: "The operator places a limit order far below the market price. What limits the loss?"

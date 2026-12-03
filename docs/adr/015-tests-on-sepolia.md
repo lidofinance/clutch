@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T14:04:23Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:04Z
@@ -95,6 +95,9 @@ sources:
   - id: s26
     resource: urn:clutch:source:compiler-role-key-scheme
     title: policy/constellation/compiler/compile.ts — the `roleKeyScheme` branch of the stop-only check, the zeroing rule and the keys that a motion may write
+  - id: s27
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 015: Tests on Sepolia
@@ -105,7 +108,7 @@ sources:
 - The owner guard enforces decision 16. It refuses a hosted call without `CLUTCH_OWNER_PUSH=1`, in CI, outside `main` and with local changes [s2].
 - Agents never use the Zodiac API key and never deploy [s3].
 - A Sepolia test stand exists on the `testnet/sepolia` branch. Pull request #44 carries it and is not merged [s14].
-- The stand has three vault Safes, four Roles modifiers and 14 roles. The universal factory holds the nine motion roles. The orders modifier's governance role has the key `orders-governance`; the decision log records why [s4][s13]. One controller owns the 1/1 Committee and Emergency Safes and controls the test governance contracts [s4].
+- The stand has three vault Safes, four Roles modifiers and 14 roles. One factory holds the nine motion roles. The runs that this page records used the old UniversalFactory at `0x07F2B0ede13A13c808D4ae0Aa0977748630c564F` on Sepolia [s4]. The stand switches to the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s27], as the [Sepolia stand](/specs/sepolia-stand.md) page describes. The orders modifier's governance role has the key `orders-governance`; the decision log records why [s4][s13]. One controller owns the 1/1 Committee and Emergency Safes and controls the test governance contracts [s4].
 - `sepolia.just` keeps public Sepolia transactions for a human. Its guard requires `CLUTCH_SEPOLIA=1` and refuses CI and a raw private key. Foundry asks for the keystore password [s5].
 - The hosted API refuses the governance `Nor` conditions in the SDK's `permissions` format with HTTP 400. It accepts the same roles in the legacy `targets` format [s7].
 - The SDK's `push` sends each role as `permissions` [s8]. The repository has no other supported route for the legacy payload.
@@ -175,7 +178,7 @@ OD-152 B requires these updates before mainnet deployment. The current rules sta
 | Area | Required update |
 |---|---|
 | ADR 005, ADR 006 and ADR 007 | Record the four keys and replace literal-key requirements. Preserve account ownership, separate emergency powers and DAO restart [s19][s20][s21]. |
-| The motion roles of the universal factory | The governance role on the operator modifier writes only under `asset-operator`. The exit-governance role writes only under `asset-emergency`. The governance role on the orders modifier writes only under `orders-operator`, `orders-emergency` and `approvals`; its own key becomes `orders-governance`. Keep membership setters, delegatecall expansion and administrative targets outside these roles [s19]. |
+| The motion roles of the treasury factory | The governance role on the operator modifier writes only under `asset-operator`. The exit-governance role writes only under `asset-emergency`. The governance role on the orders modifier writes only under `orders-operator`, `orders-emergency` and `approvals`; its own key becomes `orders-governance`. Keep membership setters, delegatecall expansion and administrative targets outside these roles [s19]. |
 | Emergency powers | The Asset emergency role's revoke names `asset-operator`, and the Orders emergency role's revoke names `orders-operator` [s20][s21]. |
 | Invariants | Replace INV-018's single-key rule with the account-to-key mapping. Update the key references of INV-025, INV-027 and INV-040. Preserve INV-004's governance restrictions and INV-009's emergency stop. Map the revised rules to named tests [s18]. |
 | Compiler and policy | The shared compiler already takes the four keys for a manifest with `roleKeyScheme: account`: the stop-only check, the zeroing rule and the keys that a motion may write. Move the mainnet constellation, its manifests and the committed artifacts to that scheme together, and then remove the shared-key branch. The launch-onboarding file, the example motions and the motion, round-trip and detector commands read role names from the artifact or name them; update each [s22][s26]. |

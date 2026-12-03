@@ -343,7 +343,7 @@ export function launchFile(): string {
       calldata: motion.calldata,
     };
   }
-  return JSON.stringify({ format: LAUNCH_FORMAT, network: LAUNCH_NETWORK, policy: { ref: head.ref, sha256: head.sha256 }, epoch: "0", policyVersion: "0", protocols }, null, 2) + "\n";
+  return JSON.stringify({ format: LAUNCH_FORMAT, network: LAUNCH_NETWORK, policy: { ref: head.ref, sha256: head.sha256 }, counter: "0", policyVersion: "0", protocols }, null, 2) + "\n";
 }
 
 /** The motion file of the example retirement, from the committed artifact, at a new factory. */

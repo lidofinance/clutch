@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-16T20:11:16Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -49,6 +49,12 @@ sources:
   - id: s13
     resource: urn:clutch:evidence:2026-11-10:sepolia-coverage-review
     title: Coverage review of 2026-11-10 — no Sepolia recipe in CI; fork inputs in the git-ignored cache
+  - id: s14
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the treasury factory
+  - id: s15
+    resource: urn:clutch:evidence:2026-12-03:sepolia-factory-switch-rehearsal
+    title: Switch to the treasury factory rehearsed on a local Anvil fork of Sepolia; eight motions and the emergency stop and restart passed
 ---
 
 # Sepolia stand
@@ -78,9 +84,9 @@ Test Agent is the recovery recipient, not an owner [s1].
 
 ## Roles
 
-The four modifiers hold 14 roles. The universal factory holds the nine motion roles [s4][s6].
+The four modifiers hold 14 roles. The factory that the mock Easy Track registers holds the nine motion roles [s4][s6]. Today that is Clutch's former `UniversalFactory`. After the switch below, it is the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s14].
 
-| Modifier | Committee | Emergency | Universal factory |
+| Modifier | Committee | Emergency | Registered factory |
 |---|---|---|---|
 | operator | `asset-operator` | — | `governance`, `insurance-funding` |
 | safety | — | `asset-emergency` | `restart`, `exit-governance` |
@@ -92,7 +98,7 @@ The orders modifier's governance role has the key `orders-governance`. The [deci
 
 ## Addresses
 
-The manifest fixture holds the current addresses [s11].
+The manifest fixture holds the addresses after the switch to the treasury factory [s11]. The stand's own `cache/sepolia/manifest.json` names the former factory until the switch.
 
 | Name | Address |
 |---|---|
@@ -110,13 +116,26 @@ The manifest fixture holds the current addresses [s11].
 | Test Agent | `0x23fD73dBaA3A5EcE6d388f8f7C0022a869826061` |
 | Mock Easy Track | `0x0b72857f6Ee18185d709a14479C8d0a02957c619` |
 | Easy Track executor | `0x61e0EdCDd74035C36AA218D964899CC74c201f25` |
-| Universal factory | `0x07F2B0ede13A13c808D4ae0Aa0977748630c564F` |
+| Former factory (`UniversalFactory`), registered until the switch | `0x07F2B0ede13A13c808D4ae0Aa0977748630c564F` |
+| Treasury factory (Easy Track's `ExecuteTreasuryRoleTransactions`), not registered yet | `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` |
 | Burn factory (retired) | `0xf1C2Ccd3c37f86A3a0742543d325d5a4Ed78175a` |
 | Objection token | `0xf5f05f6BAE35E6471e29b44913F2f4bDCc181b44` |
 | USD share, redemption queue, claim asset | `0xF8956fe3a1AFA82Cca47Bf4bC18Cf0c947f14DE3`, `0xab0C036cC97Bb6139431c4559Ff3139DFA90560B`, `0x68532fC13E23EfC5205d223ba022f18bA3C93e9e` |
 | ETH share, redemption queue, claim asset | `0x86c6E0D5723eD67f5537e71A92a857b6a3Aa9290`, `0x22d549e6697042958678b6Ae44eE955a726ceef5`, `0xCd28060f257faF58aE14563fb8d199821e3D27ee` |
 | USD and ETH deposit queues | `0x29f21a3132aF2F4Ed7Ec65d7f621a12562a5d617`, `0x7796bC1bd8A828D05557Bae0AdD3F0626C71217e` |
 | WETH (18 decimals), test USDC (6 decimals) | `0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14`, `0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238` |
+
+## Switch to the treasury factory
+
+The stand still runs Clutch's former `UniversalFactory`. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, is deployed at `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` with the stand's inputs, and its code equals Easy Track's build at the pinned commit [s14]. It is not registered on the mock Easy Track and holds no role.
+Only the stand controller can switch the stand, because it owns the mock Easy Track and test Voting, and test Voting owns the Safes.
+
+1. Rehearse on a local Anvil fork of Sepolia: start Anvil with `--auto-impersonate`, set `SEPOLIA_RPC=http://127.0.0.1:<port>` and `SEPOLIA_SIGNER=--unlocked`, and run steps 2 to 4 there.
+2. Run `CLUTCH_SEPOLIA=1 just --justfile sepolia.just switch-factory 0x07F2B0ede13A13c808D4ae0Aa0977748630c564F 0x939829A7661a7caEAcBFC393B58FE92872DB95e4`. The script refuses a new factory whose inputs differ from the manifest. It assigns the nine motion roles to the new factory and removes them from the old one, then calls `addEVMScriptFactory` for the new factory and `removeEVMScriptFactory` for the old one.
+3. In `cache/sepolia/manifest.json`, remove the key `universalFactory` and add `"treasuryFactory": "0x939829A7661a7caEAcBFC393B58FE92872DB95e4"`. The recipes and the tests read `treasuryFactory`.
+4. Create and enact a motion with `motion <name>` and `enact <id>`, then run `test-current`. Until the switch, `test-current` fails: the suites call `counter()` and expect Easy Track's revert strings, which the former factory does not have.
+
+On 2026-12-03, an agent rehearsed steps 2 and 4 on a local fork: the switch, eight motions, the emergency stop and the restart motion passed through the new factory. Nothing was sent to Sepolia [s15].
 
 ## Flow
 
@@ -131,12 +150,13 @@ Foundry asks for the keystore password [s5].
 |---|---|---|
 | `check` | Runs the offline tests of the Sepolia scripts and policy code | No |
 | `rehearse` | Builds a fresh stand on a local Anvil fork and runs deploy, compile, apply, fund, every motion, the comparison of the chain with the artifact and the drills. It stops Anvil after the run | No |
-| `deploy` | Checks the chain ID and the code hash of each pinned dependency, then deploys the stand, the deposit queues and the universal factory in one script. It writes `cache/sepolia/manifest.json`, and refuses to run when that file exists | Yes |
+| `deploy` | Checks the chain ID and the code hash of each pinned dependency, then deploys the stand, the deposit queues and the treasury factory from its build in `lib/easy-track` (`just factory`) in one script. It writes `cache/sepolia/manifest.json`, and refuses to run when that file exists | Yes |
 | `compile` | Compiles the policy for the manifest into `cache/sepolia/policy.json` | No |
 | `apply` | Compiles the policy, then applies the artifact through test Voting | Yes |
 | `fund` | Wraps Sepolia ETH and sends the WETH to the Asset Safe. Sends test shares to the First-loss Safe | Yes |
 | `motion <name>`, `enact <id>` | `motion` creates one motion from the Committee Safe and saves its input under the motion id. `enact` enacts the motion after the motion duration | Yes |
 | `emergency-stop` | The Emergency Safe disables the operator modifier on the Asset Safe | Yes |
+| `switch-factory <old> <new>` | Moves the nine motion roles and the mock Easy Track registration from the old factory to the new one, after it checks the new factory's inputs against the manifest | Yes |
 | `constellation <workspace>` | Compares the chain with the artifact, then writes the local SDK payload | No |
 | `test-current` | Runs the stand suites on a pinned fork of the current stand | No |
 | `constellation-resolve`, `constellation-publish` | Hosted calls to the Sepolia workspace, for the stand owner only | No transaction |
@@ -206,7 +226,7 @@ Review the transactions of a Zodiac draft before you deploy the draft.
 | TWAP | Two settled parts; schedules, interval edges, proofs, replay, removal, forbidden handlers | `test_twap_*`, `test_TWAP_*` |
 | First-loss | Redeem, synthetic settlement, claim to Agent, duplicate claims, forbidden routes | `test_first_loss_*`, `test_FL_*` |
 | Burn motions | Trusted caller, window, objection, cancellation, removed factory, failed burn | `test_burn_motion_*`, `test_ET_*` |
-| Motion roles | One universal-factory motion for each motion role; counter, policy version, creator and cancellation | `test_MOT_*` |
+| Motion roles | One treasury-factory motion for each motion role; counter, policy version, creator and cancellation | `test_MOT_*` |
 | Governance | Target and function changes, key restrictions, delegatecall, allowance bounds, stale owner restore | `test_governance_executor_*`, `test_GOV_*` |
 | Emergency | Asset switch, Orders revokes, cancellations, recovery to Agent, sweeps, zero approvals, restart | `test_emergency_*`, `test_EM_*` |
 | Scripts | Configuration drift, submission retry, guards and result integrity | `check` |

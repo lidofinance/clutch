@@ -12,7 +12,7 @@
   controlled_by: "Seven signers, at 4 of 7. A change of the committee's members needs no Snapshot: monitoring alerts on every change of the Safe's owners or threshold."
   can:
     - "Hold the operator role: change positions in approved protocols, within budgets."
-    - "Create every Clutch [[motion]] as the [[trusted caller]] of the [[universal factory]], and cancel its own motions."
+    - "Create every Clutch [[motion]] as the [[trusted caller]] of the [[treasury factory]], and cancel its own motions."
     - "Hold the operator role on the [[orders account]]: place CoW market, [[limit order|limit]] and [[TWAP]] orders that pay the Asset Safe."
     - "Return any vault token to the Aragon Agent, with no motion and no vote. This is the routine return: the committee builds stablecoin reserves in the vault and returns them when the DAO's stablecoin runway falls below the level that the mandate sets."
     - "Execute the first-loss terms on the Earn team's written instruction: create a motion that burns the [[first-loss shares]], or redeem them to the Asset Safe through its first-loss role."
@@ -27,7 +27,7 @@
     - "Enable a module on its Safe while the guard is set: a module's transaction would not be screened (INV-010)."
     - "Relax a screening rule without a review. A relaxation that loosens a limit of the mandate waits for an Easy Track motion, or for a Snapshot where no on-chain value changes. Any other relaxation gets a notice on the forum."
     - "Act alone in an emergency: it holds two of the [[Emergency Safe]]'s five seats."
-    - "Lose the operator role without a DAO vote. Easy Track fixes a factory's trusted caller, so a move to another Safe also needs a new universal factory."
+    - "Lose the operator role without a DAO vote. Easy Track fixes a factory's trusted caller, so a move to another Safe also needs a new treasury factory."
   numbers: ["Safe v1.3.0", "4 of 7", "guard removal: 10-day timelock"]
   address: "0xa02FC823cCE0D016bD7e17ac684c9abAb2d6D647"
   sources: ["ADR-005#d21", "ADR-005#d24", "ADR-008#d21", "ADR-008#d23", "ADR-005#d31", "ADR-005#d33",
@@ -69,9 +69,9 @@
   controlled_by: "LDO holders."
   can:
     - "Do anything on the vault's Safes as their only owner: replace the policy, change or remove a role or its members, turn a [[module]] on or off, move any asset."
-    - "Register, change or remove the [[universal factory]]. Only Aragon Voting adds or removes an Easy Track factory (INV-032)."
+    - "Register, change or remove the [[treasury factory]]. Only Aragon Voting adds or removes an Easy Track factory (INV-032)."
     - "Pay the vault's initial funding in the [[enabling vote]], from the Aragon Agent to the Asset Safe, through Finance."
-    - "Raise the universal factory's [[motion counter]], as its owner."
+    - "Raise the treasury factory's [[motion counter]]. The factory names Aragon Voting and the emergency Safe at deployment as the only callers that can raise it."
     - "Grant the operator a [[delegatecall]] other than the order signer's. Only a DAO vote can do this."
     - "Hold Easy Track's admin, pause, unpause and cancel roles itself. A vote item that unpauses Easy Track or cancels a queued motion runs when the vote runs."
   cannot:
@@ -213,7 +213,7 @@
   name: Easy Track
   status: existing
   label: existing
-  what: "Lido's optimistic governance. A [[motion]] enacts after its [[objection window]] unless LDO holders object. Clutch adds one factory of its own to it, the [[universal factory]], and two new instances of Lido's top-up factory for [[top-up motion|top-up motions]]. It changes none of its settings."
+  what: "Lido's optimistic governance. A [[motion]] enacts after its [[objection window]] unless LDO holders object. Clutch registers one new factory in it, Easy Track's [[treasury factory]], and two new instances of Lido's top-up factory for [[top-up motion|top-up motions]]. It changes none of its settings."
   controlled_by: "The DAO sets its settings and its factory list. The Emergency Brakes multisig can pause it. Only the DAO can unpause it."
   can:
     - "Run a motion from a registered factory, with the global objection window."
@@ -223,7 +223,7 @@
     - "Act as the timelock for every structural increase of exposure: a new target or a higher budget waits for the objection window."
   cannot:
     - "Shorten a motion's window."
-    - "Put its motions in order. Two motions can both pass their checks at creation, so the universal factory keeps a [[policy version]] for the motions that write permissions or budgets."
+    - "Put its motions in order. Two motions can both pass their checks at creation, so the treasury factory keeps a [[policy version]] for the motions that write permissions or budgets."
     - "Expire a motion. A motion stays open until it enacts or is cancelled, so the [[motion counter]] makes a stale motion fail."
     - "Reach the Aragon Agent."
     - "Hold more than 20 open motions at once. Every committee shares the limit, and a stale motion holds a slot until it is cancelled."
@@ -239,10 +239,10 @@
   name: Easy Track script executor
   status: existing
   label: existing
-  what: "The contract that runs an enacted motion's script. Every Easy Track factory of the DAO shares it, so it holds no Clutch role: the roles that Clutch's motions use sit with the [[universal factory]]."
+  what: "The contract that runs an enacted motion's script. Every Easy Track factory of the DAO shares it, so it holds no Clutch role: the roles that Clutch's motions use sit with the [[treasury factory]]."
   controlled_by: "Easy Track. Only an enacted motion makes it act."
   can:
-    - "Make an enacted Clutch motion's one call: the universal factory's `applyMotion`."
+    - "Make an enacted Clutch motion's one call: the treasury factory's `applyMotion`."
     - "Make the payments of an enacted [[top-up motion]]: Finance's `newImmediatePayment` to the Asset Safe, and the registry's count of the amount."
   cannot:
     - "Write a Clutch permission itself (INV-032)."
@@ -254,13 +254,13 @@
     "test:test_uf_the_factory_holds_the_motion_roles",
     "doc:docs/research/chain-reads-2026-09-30.md#easy-track"]
 
-- id: universal-factory
+- id: treasury-factory
   node: easytrack
-  name: The universal factory
+  name: The treasury factory
   status: new
-  label: specified
-  what: "One new Easy Track factory that carries every Clutch [[motion]] but a top-up, and holds the roles that motions use. Its Easy Track registration is its address book: one call, its own `applyMotion`. A motion is a list of [[raw write|raw writes]], and the factory checks no write's content: the policy of each motion role decides what passes, and the [[objection window]] is the bound on where funds go."
-  controlled_by: "Nobody can upgrade it. The committee's Safe is its [[trusted caller]], fixed at deployment. Aragon Voting registers it in Easy Track, and can raise its [[motion counter]] as its owner. A changed factory is a new registration, by vote."
+  label: built
+  what: "Easy Track's `ExecuteTreasuryRoleTransactions` factory. It carries every Clutch [[motion]] but a top-up, and holds the roles that motions use. Its code, its tests, its deploy script and its deployment records live in the Easy Track repository, and Clutch keeps no copy. Clutch builds it from its `lib/easy-track` submodule with Easy Track's own compiler, and its fork suite and stand scripts deploy that build. Its Easy Track registration is its address book: one call, its own `applyMotion`. A motion is a list of [[raw write|raw writes]], and the factory checks no write's content: the policy of each motion role decides what passes, and the [[objection window]] is the bound on where funds go."
+  controlled_by: "Nobody can upgrade it. The committee's Safe is its [[trusted caller]], fixed at deployment. Aragon Voting registers it in Easy Track, and can raise its [[motion counter]], as can the emergency Safe; the factory has no owner. A changed factory is a new registration, by vote."
   can:
     - "Check an enacted motion again in `applyMotion`, and then make its writes, in order, through its roles: governance and insurance funding on the operator modifier, exit governance and restart on the safety modifier, governance and approvals on the orders modifier, and the first-loss burn and insurance roles on the first-loss modifier."
     - "Fit a motion that adds a token under EIP-7825's gas cap, as one call: Easy Track's executor copies a script into memory three times for each call that the script makes."
@@ -280,7 +280,7 @@
     - "Use its roles outside an enacted motion. Only Easy Track's executor calls `applyMotion` (INV-032)."
     - "Enact a motion if the [[motion counter]] changed since its creation, or a permission motion if the policy version changed (INV-033)."
     - "Remove a permission at once. An emergency removal is the emergency Safe's revoke."
-  numbers: ["3,371 of EIP-170's 24,576 bytes", "at most 64 writes in one motion", "a motion that adds a token: 16 writes, 7,790,415 of EIP-7825's 16,777,216 gas", "a motion that restores the orders account: 9 writes, 3,622,403 gas", "a motion that onboards an ERC-4626 vault: 10 writes, 2,553,752 gas", "external audit in phase 3"]
+  numbers: ["7,079 of EIP-170's 24,576 bytes", "at most 64 writes in one motion", "a motion that adds a token: 16 writes, 7,790,415 of EIP-7825's 16,777,216 gas", "a motion that restores the orders account: 9 writes, 3,622,403 gas", "a motion that onboards an ERC-4626 vault: 10 writes, 2,553,752 gas", "gas: measured with Clutch's former copy, which made the same calls", "audit: Easy Track's, not done yet", "Hoodi: deployed, holds its roles, not registered in Easy Track"]
   sources: ["ADR-013#d3", "ADR-013#d5", "ADR-013#d6", "ADR-013#d8", "ADR-013#d9",
     "ADR-013#d10", "ADR-013#d11", "ADR-013#d16", "ADR-013#proposed-direction", "ADR-013#consequences",
     "ADR-007#d41", "ADR-006#d9", "ADR-006#d10", "ADR-006#d14", "ADR-011#d13", "OD-09", "OD-70", "OD-134", "OD-135",
@@ -290,10 +290,10 @@
     "doc:docs/research/raw-factory-prototype-2026-11-12.md#the-switch-made-on-2026-11-12",
     "test:test_uf_motion_can_widen_without_a_receiver_or_a_budget",
     "test:test_uf_motion_onboards_an_erc4626_lending_vault",
-    "test:test_uf_refuses_another_modifier_and_an_empty_or_oversized_motion",
-    "test:test_uf_policy_version_orders_permission_writes_and_spares_actions",
+    "test:test_MOT_policy_version_fails_the_second_of_two_policy_motions",
     "test:test_uf_restore_motion_brings_back_a_revoked_target", "OD-119",
-    "test:test_factory_orders_restore_after_an_emergency_stop", "ADR-013#confirmation"]
+    "test:test_factory_orders_restore_after_an_emergency_stop", "ADR-013#confirmation",
+    "doc:docs/specs/invariants.md#invariants", "doc:Justfile", "doc:docs/specs/hoodi-stand.md#deployment"]
 
 # --- Emergency Safe -----------------------------------------------------------------------------
 - id: emergency-safe
@@ -306,7 +306,7 @@
   can:
     - "Hold the emergency role, on the safety modifier and on the orders account: revoke the operator, zero approvals, exit positions, cancel orders, place [[recovery order|recovery orders]] and send assets to the Aragon Agent."
     - "Use the [[switch]]: for a defect in the permission layer, when its signers judge that a cap breach needs it, or when the committee is compromised or silent. No fixed trigger binds them."
-    - "Raise the universal factory's [[motion counter]] at every stop, and whenever an open motion must not enact."
+    - "Raise the treasury factory's [[motion counter]] at every stop, and whenever an open motion must not enact."
     - "Make every emergency removal of an operator permission, at once. A forum post follows. A routine removal is a motion."
     - "Overrule a silent or compromised committee: the two Emergency Brakes members and the fifth signer form a quorum."
   cannot:
@@ -372,7 +372,7 @@
     - "Carry the operator role, the governance role, the operator's [[budget key|budget keys]], and the insurance-funding role, which may only transfer the vault's tokens to the first-loss Safe."
   cannot:
     - "Be replaced without a DAO vote. The safety policy names its address, so the vote also rewrites the safety policy."
-    - "Give a role to a key that one person holds. On each of the four modifiers, only the committee's Safe, the emergency Safe and the universal factory hold a role (INV-041)."
+    - "Give a role to a key that one person holds. On each of the four modifiers, only the committee's Safe, the emergency Safe and the treasury factory hold a role (INV-041)."
     - "Take a batch of calls in one role call. No modifier has a transaction unwrapper, so one condition tree checks each call (INV-043)."
   numbers: ["budget period: 30 days"]
   address: "To be deployed"
@@ -406,7 +406,7 @@
   label: built
   role: operator
   what: "The permissions of the committee's Safe on the operator modifier. Every receiver, owner and beneficiary is pinned to the Asset Safe, and a transfer goes only to the orders account or back to the Aragon Agent. The operator can change positions, but no asset leaves the DAO."
-  controlled_by: "Held by the committee's Safe. The enabling vote writes it. Motions of the [[universal factory]] widen and narrow it, and a DAO vote can change it in any way."
+  controlled_by: "Held by the committee's Safe. The enabling vote writes it. Motions of the [[treasury factory]] widen and narrow it, and a DAO vote can change it in any way."
   can:
     - "Stake ETH, and wrap and unwrap stETH and WETH."
     - "Deposit into and redeem from earnETH, earnUSD and sUSDS."
@@ -433,7 +433,7 @@
   label: built
   role: governance
   what: "The permissions that an enacted Easy Track [[motion]] uses on the operator modifier, to change what the operator may do."
-  controlled_by: "Held by the universal factory, so only an enacted motion uses it."
+  controlled_by: "Held by the treasury factory, so only an enacted motion uses it."
   can:
     - "Write operator permissions for a target that a motion names, under the `operator` key only. The condition tree of each permission comes with the motion."
     - "Set the operator's budgets, with a refill period of at least 30 days. A budget's key is a launch key, or the derived key of a new spender, which starts with `k:`."
@@ -520,7 +520,7 @@
   status: new
   label: built
   what: "The permissions that an enacted Easy Track motion uses on the safety modifier. The motion that onboards a protocol, or adds a token to the orders account's lists, also adds its emergency exit through this role."
-  controlled_by: "Held by the universal factory, so only an enacted motion uses it. The DAO creates it at the enabling vote."
+  controlled_by: "Held by the treasury factory, so only an enacted motion uses it. The DAO creates it at the enabling vote."
   can:
     - "Write an exit for the emergency role, each tree pinned whole: redeem, withdraw and claim with the receiver and owner pinned to the Asset Safe; cancel, a redeem queue's redeem and unwrap; a transfer pinned to the Aragon Agent, or to the Agent or the orders account for a token that a recovery order sells; or an approval set to zero."
   cannot:
@@ -536,7 +536,7 @@
   status: new
   label: built
   what: "The permission that a restart motion uses on the safety modifier. After the [[switch]], it lets a motion enable the operator modifier again."
-  controlled_by: "Held only by the universal factory, so only an enacted motion uses it. The committee's Safe creates the restart motion."
+  controlled_by: "Held only by the treasury factory, so only an enacted motion uses it. The committee's Safe creates the restart motion."
   can:
     - "Call `enableModule` on the Asset Safe, with the operator modifier as its pinned argument."
   cannot:
@@ -577,7 +577,7 @@
     - "Run offline from a frozen lockfile with pinned versions."
   cannot:
     - "Compile an entry that only the hosted app can compile, such as an action or a DeFi Kit preset. It refuses one."
-    - "Compile a role member other than the two Safes and the universal factory, a transaction unwrapper, or a call of a Safe's role that leaves a route parameter free, such as the executor of a swap."
+    - "Compile a role member other than the two Safes and the treasury factory, a transaction unwrapper, or a call of a Safe's role that leaves a route parameter free, such as the executor of a swap."
   sources: ["ADR-004#d13", "doc:policy/constellation/PROVENANCE.md#build", "ADR-005#d35", "ADR-005#d36", "ADR-005#d37"]
 
 - id: artifact
@@ -588,7 +588,7 @@
   what: "The [[artifact]] of the compiled policy: the committed JSON file that reviewers approve."
   controlled_by: "Reviewers approve it in each policy pull request. CI checks that it equals a fresh compile."
   can:
-    - "Feed the fork tests, and later the enabling vote, the motions of the universal factory and the [[drift detector]]."
+    - "Feed the fork tests, and later the enabling vote, the motions of the treasury factory and the [[drift detector]]."
   cannot:
     - "Describe mainnet yet. The committed artifact is for the fork tests: stand-in holders and dry-run amounts."
   numbers: ["format `clutch.policy-artifact/1`"]
@@ -632,7 +632,7 @@
   cannot:
     - "Change the policy or the mandate's rules. A change made in the UI is [[drift]]."
     - "Give signers, a vote or a motion a transaction, unless Clutch's compiler makes the same calls from the same commit."
-    - "Build a motion. It does not know the universal factory's format, so Clutch's own `motion` command builds each motion."
+    - "Build a motion. It does not know the treasury factory's format, so Clutch's own `motion` command builds each motion."
     - "Set a Safe's version, guard or fallback handler."
     - "Be used by CI or by an agent. Neither holds the key."
     - "Stop a signer who uses another Safe interface. Its refusal at signing is a gate in its own interface."
@@ -758,7 +758,7 @@
   name: First-loss Safe
   status: instance
   label: built
-  what: "A new Safe that holds the DAO's [[first-loss shares]] and the vault's insurance funds. Its one modifier carries the committee's first-loss role and the universal factory's roles, so the committee executes the first-loss terms without a DAO vote."
+  what: "A new Safe that holds the DAO's [[first-loss shares]] and the vault's insurance funds. Its one modifier carries the committee's first-loss role and the treasury factory's roles, so the committee executes the first-loss terms without a DAO vote."
   controlled_by: "Aragon Voting, its only owner. It has no guard and no fallback handler."
   can:
     - "Receive the first-loss shares from the Growth Committee Safe, once, after the enabling vote."
@@ -802,7 +802,7 @@
   status: new
   label: built
   what: "The role on the first-loss Safe that burns the DAO's [[first-loss shares]]. Only an enacted Easy Track motion uses it, so every burn waits for the [[objection window]]."
-  controlled_by: "Held by the universal factory. The committee's Safe creates each burn motion on the factory, on the Earn team's written instruction. The DAO can change or remove the role by vote."
+  controlled_by: "Held by the treasury factory. The committee's Safe creates each burn motion on the factory, on the Earn team's written instruction. The DAO can change or remove the role by vote."
   can:
     - "Burn the DAO's earnETH or earnUSD shares after a loss of at least 1% that the curators confirm. Below that, a Snapshot exception comes first."
   cannot:
@@ -820,7 +820,7 @@
   status: new
   label: built
   what: "Insurance that the vault builds in at launch, for Lido Earn's earnETH and earnUSD only, and for Lido Lend. It stays unused at first: no insurance money moves before a Snapshot approves the insurance framework and raises the mandate size for it. The first-loss Safe holds every fund. A fund for Lido Lend has a fixed payout address, which the Lend team names and which is outside Lido Lend's contracts."
-  controlled_by: "The insurance roles of the universal factory, so every action is a motion that the committee's Safe creates. One Snapshot approves the framework for all funds first."
+  controlled_by: "The insurance roles of the treasury factory, so every action is a motion that the committee's Safe creates. One Snapshot approves the framework for all funds first."
   can:
     - "Create a fund by motion, with the framework's checklist: the product, the share token or the payout address, the cap, the loss trigger with an independent confirming party, the incident-update deadline and the end of the terms."
     - "Take money from the Asset Safe by motion, through the insurance-funding role on the operator modifier, pinned to the first-loss Safe and within the budget key of its token."
@@ -905,7 +905,7 @@
   what: "Lido's lending product, a separate deployment that is a fork of Morpho Blue, with a lender vault for each market. It is not deployed on mainnet yet. The vault onboards it after launch, by one motion. Its insurance is built in at launch and stays unused before the Snapshot that approves the insurance framework."
   controlled_by: "Its own governance."
   can:
-    - "Join the vault through one motion of the universal factory, once Lido Lend's lender vault exists. The motion's raw writes name the vault, pin the receiver and the owner to the Asset Safe, set the budget, and add the emergency exits."
+    - "Join the vault through one motion of the treasury factory, once Lido Lend's lender vault exists. The motion's raw writes name the vault, pin the receiver and the owner to the Asset Safe, set the budget, and add the emergency exits."
     - "Return only the asset that the vault lent: WETH and USDC, and USDT if a market lends it."
     - "Hold any part of the vault: no cap holds a Lido product. Its budget key, which its onboarding motion sets, bounds each month's deposits."
   cannot:
@@ -948,7 +948,7 @@
   name: The orders account's modifier
   status: instance
   label: built
-  what: "One Roles modifier on the orders account, from the same mastercopy as the Asset Safe's. It carries the operator and emergency roles, and two roles of the universal factory: governance and approvals."
+  what: "One Roles modifier on the orders account, from the same mastercopy as the Asset Safe's. It carries the operator and emergency roles, and two roles of the treasury factory: governance and approvals."
   controlled_by: "Its owner, the orders account, so in the end the DAO."
   can:
     - "Let the operator sign orders through the order signer and create TWAP orders. The receiver is the Asset Safe."
@@ -979,7 +979,7 @@
     - "Withdraw a pre-signature with `unsignOrder`."
   cannot:
     - "Pin a receiver or amounts. The permission must pin them."
-    - "Show an audit. None was found, so it counts as new code: the external audit covers it with the universal factory."
+    - "Show an audit. None was found, so it counts as new code: the external audit covers it with the treasury factory."
   address: "0x23dA9AdE38E4477b23770DeD512fD37b12381FAB"
   sources: ["ADR-007#d40", "ADR-007#d18", "ADR-007#d29", "ADR-007#proposed-direction",
     "ADR-013#consequences", "doc:docs/research/cow-orders-account-2026-10-06.md#the-cow-order-signer"]
@@ -1055,7 +1055,7 @@
     - "Alert on any change of the first-loss Safe's balance, owners or modules, and page on every burn motion and every action of the first-loss role."
     - "Page at high severity on every emergency swap."
     - "Record the changes of the screening rules that the vendor reports."
-    - "Run the two detectors of the policy: the chain against the policy that the repository says it holds, and every open motion of the universal factory against the repository's pending motion. Page the emergency Safe on a failure. Alert on a failed enactment, a raise of the motion counter, a restart motion, a budget set to more than twice its last value and few free motion slots. Flag repeated budget motions, and grade emergency actions."
+    - "Run the two detectors of the policy: the chain against the policy that the repository says it holds, and every open motion of the treasury factory against the repository's pending motion. Page the emergency Safe on a failure. Alert on a failed enactment, a raise of the motion counter, a restart motion, a budget set to more than twice its last value and few free motion slots. Flag repeated budget motions, and grade emergency actions."
     - "Publish the cap reading of each [[fortnightly snapshot]] to IPFS, and page the emergency Safe on a cap breach in either reading."
     - "Compare Lido's published readings with the policy provider's at each snapshot, and flag a top-up motion that starts while they differ by more than the band."
     - "Alert on a top-up motion that breaks the headroom under the mandate size or the runway floor, and on one that follows an objected one."

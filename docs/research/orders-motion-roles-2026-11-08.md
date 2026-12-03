@@ -12,7 +12,7 @@ superseded_by:
   note: "In part: since OD-134, the motion carries the signer and TWAP trees, and no shape of the factory builds them. The roles, their pins and the sorting rule stand."
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-12T13:38:25Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -51,6 +51,8 @@ sources:
 ---
 
 # The orders account's motion roles and the exit-governance role on a fork, 2026-11-08
+
+Note, 2026-12-03: this record used Clutch's former `UniversalFactory`. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)); see [ADR 013](/adr/013-one-easy-track-factory.md).
 
 This work builds the orders modifier's governance and approvals roles (ADR 007, decision 41) [s1], which the research note of 2026-11-07 left unbuilt [s2], and the exit-governance role that ADR 006 decision 13 put on the safety modifier [s8]. It extends the compiler, and tests the three roles on the fork of block 26249900 that the enabling vote sets up. The universal factory holds the three roles ([ADR 013](/adr/013-one-easy-track-factory.md) decision 18). EM accepted the pinned design and asked for the exit-governance role on 2026-11-08 (ADR 007, decisions 44 and 45) [s10]. Nothing is deployed.
 

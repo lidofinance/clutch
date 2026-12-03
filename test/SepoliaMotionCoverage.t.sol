@@ -6,12 +6,12 @@ import {ISafe} from "../src/interfaces/ISafe.sol";
 import {IRoles} from "../src/interfaces/IRoles.sol";
 import {IERC20, IWETH} from "../src/interfaces/Tokens.sol";
 import {IComposableCoW} from "../script/sepolia/CoWInterfaces.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {MockAragonVoting} from "../src/mocks/MockAragonVoting.sol";
 import {MockEVMScriptExecutor} from "../src/mocks/MockEVMScriptExecutor.sol";
 import {SepoliaDepositQueue, SepoliaEasyTrack} from "../src/mocks/SepoliaStand.sol";
 
-/// @dev One universal-factory motion for each motion role of the stand, on a fork of the stand.
+/// @dev One treasury-factory motion for each motion role of the stand, on a fork of the stand.
 contract SepoliaMotionCoverageTest is SepoliaStandFixture {
     bytes32 internal constant GOVERNANCE = "governance";
     bytes32 internal constant ORDERS_GOVERNANCE = "orders-governance";
@@ -23,7 +23,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
     bytes32 internal constant INSURANCE = "insurance";
     bytes32 internal constant INSURANCE_GOVERNANCE = "insurance-governance";
 
-    UniversalFactory internal uf;
+    IExecuteTreasuryRoleTransactions internal uf;
     SepoliaEasyTrack internal et;
     SepoliaDepositQueue internal ethDeposits;
     address internal weth;
@@ -36,7 +36,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
         super.setUp();
         et = SepoliaEasyTrack(a("easyTrack"));
         weth = token("weth");
-        uf = UniversalFactory(a("universalFactory"));
+        uf = IExecuteTreasuryRoleTransactions(a("treasuryFactory"));
         ethDeposits = SepoliaDepositQueue(a("ethDepositQueue"));
     }
 
@@ -45,29 +45,29 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
     function write(IRoles modifier_, bytes32 role, address to, bytes memory data)
         internal
         pure
-        returns (UniversalFactory.Write memory)
+        returns (IExecuteTreasuryRoleTransactions.Write memory)
     {
-        return UniversalFactory.Write(address(modifier_), role, to, data);
+        return IExecuteTreasuryRoleTransactions.Write(address(modifier_), role, to, data);
     }
 
-    function one(UniversalFactory.Write memory w) internal pure returns (UniversalFactory.Write[] memory writes) {
-        writes = new UniversalFactory.Write[](1);
+    function one(IExecuteTreasuryRoleTransactions.Write memory w) internal pure returns (IExecuteTreasuryRoleTransactions.Write[] memory writes) {
+        writes = new IExecuteTreasuryRoleTransactions.Write[](1);
         writes[0] = w;
     }
 
-    function create(UniversalFactory.Write[] memory writes) internal returns (uint256 id, bytes memory input) {
-        input = abi.encode(uf.epoch(), uf.policyVersion(), writes);
+    function create(IExecuteTreasuryRoleTransactions.Write[] memory writes) internal returns (uint256 id, bytes memory input) {
+        input = abi.encode(uf.counter(), uf.policyVersion(), writes);
         id = et.motionsCount();
         committeeCall(address(et), abi.encodeCall(et.createMotion, (address(uf), input)));
         vm.warp(block.timestamp + et.motionDuration());
     }
 
-    function enact(UniversalFactory.Write[] memory writes) internal {
+    function enact(IExecuteTreasuryRoleTransactions.Write[] memory writes) internal {
         (uint256 id, bytes memory input) = create(writes);
         et.enactMotion(id, input);
     }
 
-    function enactRefused(UniversalFactory.Write[] memory writes) internal {
+    function enactRefused(IExecuteTreasuryRoleTransactions.Write[] memory writes) internal {
         (uint256 id, bytes memory input) = create(writes);
         vm.expectPartialRevert(MockEVMScriptExecutor.CallFailed.selector);
         et.enactMotion(id, input);
@@ -131,7 +131,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
         assertEq(balance, 1 ether);
         deal(weth, asset, 2 ether);
         uint256 before = IERC20(weth).balanceOf(firstLoss);
-        UniversalFactory.Write[] memory fund =
+        IExecuteTreasuryRoleTransactions.Write[] memory fund =
             one(write(operator, INSURANCE_FUNDING, weth, abi.encodeCall(IERC20.transfer, (firstLoss, 1 ether))));
         enact(fund);
         assertEq(IERC20(weth).balanceOf(firstLoss), before + 1 ether);
@@ -236,7 +236,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
     function test_MOT_insurance_motion_deposits_into_the_queue() public {
         deal(weth, firstLoss, 1 ether);
         uint256 before = ethDeposits.requested(firstLoss);
-        UniversalFactory.Write[] memory writes = new UniversalFactory.Write[](2);
+        IExecuteTreasuryRoleTransactions.Write[] memory writes = new IExecuteTreasuryRoleTransactions.Write[](2);
         writes[0] = write(firstLossRoles, INSURANCE, weth, abi.encodeCall(IERC20.approve, (address(ethDeposits), 1 ether)));
         writes[1] = write(
             firstLossRoles,
@@ -292,14 +292,13 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
 
     function test_MOT_emergency_counter_raise_fails_an_open_motion() public {
         (uint256 id, bytes memory input) = create(one(write(safety, RESTART, asset, abi.encodeCall(ISafe.enableModule, (address(operator))))));
-        uint256 epoch = uf.epoch();
-        emergencyCall(address(uf), abi.encodeCall(UniversalFactory.raiseCounter, ()));
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, epoch, epoch + 1));
+        emergencyCall(address(uf), abi.encodeCall(IExecuteTreasuryRoleTransactions.raiseCounter, ()));
+        vm.expectRevert(bytes("STALE_COUNTER"));
         et.enactMotion(id, input);
     }
 
     function test_MOT_policy_version_fails_the_second_of_two_policy_motions() public {
-        UniversalFactory.Write[] memory writes = one(
+        IExecuteTreasuryRoleTransactions.Write[] memory writes = one(
             write(
                 operator,
                 GOVERNANCE,
@@ -311,7 +310,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
         (uint256 first, bytes memory input) = create(writes);
         (uint256 second,) = create(writes);
         et.enactMotion(first, input);
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.StalePolicyVersion.selector, version, version + 1));
+        vm.expectRevert(bytes("STALE_POLICY_VERSION"));
         et.enactMotion(second, input);
     }
 
@@ -322,7 +321,7 @@ contract SepoliaMotionCoverageTest is SepoliaStandFixture {
             one(write(safety, RESTART, asset, abi.encodeCall(ISafe.enableModule, (address(operator)))))
         );
         vm.prank(controller);
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.NotTrustedCaller.selector, controller));
+        vm.expectRevert(bytes("CALLER_IS_FORBIDDEN"));
         et.createMotion(address(uf), input);
         (uint256 id,) = create(one(write(safety, RESTART, asset, abi.encodeCall(ISafe.enableModule, (address(operator))))));
         uint256[] memory ids = new uint256[](1);

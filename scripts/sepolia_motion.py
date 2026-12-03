@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Print the input of one universal-factory motion on the stand. Reads the chain only.
+"""Print the input of one treasury-factory motion on the stand. Reads the chain only.
 
 Each motion uses one motion role. Where a role can only change the policy, its write repeats a target that the
 policy already scopes, so the chain still matches the artifact.
@@ -58,10 +58,10 @@ def main():
     m = json.loads(open(MANIFEST).read())
     command, name = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     if command == "input":
-        uf = m["universalFactory"]
+        uf = m["treasuryFactory"]
         items = ",".join(f"({mod},{cast('format-bytes32-string', role)},{to},{data})" for mod, role, to, data in writes(name, m))
         print(cast("abi-encode", "f(uint256,uint256,(address,bytes32,address,bytes)[])",
-                   call(uf, "epoch()(uint256)"), call(uf, "policyVersion()(uint256)"), f"[{items}]"))
+                   call(uf, "counter()(uint256)"), call(uf, "policyVersion()(uint256)"), f"[{items}]"))
     elif command == "stop":
         # The Emergency Safe's asset-emergency role disables the operator modifier on the Asset Safe.
         modules = cast("call", m["assetSafe"], "getModulesPaginated(address,uint256)(address[],address)", SENTINEL, "100").splitlines()[0].strip("[]").split(", ")

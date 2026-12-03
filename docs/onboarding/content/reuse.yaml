@@ -64,7 +64,7 @@
 - name: CoW Protocol, its order signer and ComposableCoW
   column: reused
   what: "The exchange that settles every vault order; the deployed order signer for market and limit orders; ComposableCoW, its TWAP handler and CoW's fallback handler for TWAP orders."
-  why: "Ackee audited ComposableCoW and the fallback handler, and Gnosis reviewed ComposableCoW. The TWAP handler's audit scope is not checked, so Lido reviews it in phase 3. The 40-line order signer has no known audit, so it counts as new code, and the external audit covers it with the universal factory."
+  why: "Ackee audited ComposableCoW and the fallback handler, and Gnosis reviewed ComposableCoW. The TWAP handler's audit scope is not checked, so Lido reviews it in phase 3. The 40-line order signer has no known audit, so it counts as new code, and the external audit covers it with the treasury factory."
   owner: "CoW Protocol"
   sources: ["ADR-007#d40", "ADR-007#d17", "ADR-007#d18", "ADR-007#proposed-direction",
     "ADR-013#consequences",
@@ -139,13 +139,14 @@
   owner: "`@lidofinance/defi-tech`"
   sources: ["ADR-004#d11", "ADR-004#d13", "ADR-004#d14", OD-33]
 
-- name: The universal factory
+- name: The treasury factory
   column: new
-  what: "One Easy Track factory for every Clutch [[motion]] but a top-up. It makes a motion's [[raw write|raw writes]] and checks none of their content. It is the only new code, and it is small: 3,371 bytes."
+  what: "Easy Track's `ExecuteTreasuryRoleTransactions` factory, for every Clutch [[motion]] but a top-up. It makes a motion's [[raw write|raw writes]] and checks none of their content. It is the only new contract, and it is small: 7,079 bytes. Its code, its tests, its deploy script and its deployment records live in the Easy Track repository, and Clutch keeps no copy."
   why: "One factory and one calldata format are fewer moving parts to audit and to watch."
-  owner: "`@lidofinance/defi-tech`; an external audit in phase 3, with the order signer"
+  owner: "The Easy Track repository; an external audit in phase 3, with the order signer"
   sources: ["ADR-006#d1", "ADR-013#d3", "ADR-013#d5", "ADR-013#d6", "ADR-013#d10", "ADR-013#d11",
-    "ADR-013#consequences", "ADR-013#confirmation", "ADR-007#d41", "INV-032", "lip:part-4"]
+    "ADR-013#consequences", "ADR-013#confirmation", "ADR-007#d41", "INV-032", "lip:part-4",
+    "doc:docs/specs/invariants.md#invariants", "doc:docs/specs/hoodi-stand.md#flow"]
 
 - name: The enabling-vote script
   column: new
@@ -163,7 +164,7 @@
 
 - name: The vault's detectors
   column: new
-  what: "New detectors on Lido's monitoring platform: [[drift]], approvals, budgets, the universal factory's motions and its motion counter, Safe changes, orders and fills, transfers to the Aragon Agent, the first-loss Safe, the cap reading and missing reports, the comparison of the two readings, rule changes made in the Zodiac UI, and late approvals of the screening vendor."
+  what: "New detectors on Lido's monitoring platform: [[drift]], approvals, budgets, the treasury factory's motions and its motion counter, Safe changes, orders and fills, transfers to the Aragon Agent, the first-loss Safe, the cap reading and missing reports, the comparison of the two readings, rule changes made in the Zodiac UI, and late approvals of the screening vendor."
   why: "Caps are detective: monitoring sees a breach and pages the emergency Safe."
   owner: "`@lidofinance/defi-tech` writes the specification"
   sources: ["ADR-009#d1", "ADR-009#d17", "ADR-009#d25", "ADR-009#d34", "ADR-009#d41",
@@ -194,9 +195,10 @@
 - name: The dry-run harness and the fork tests
   column: new
   what: "Deployment and policy scripts, mocks of the DAO path, and fork tests that apply the artifact to real Safe and Roles contracts."
-  why: "Every invariant maps to a test. Nothing is deployed yet, so the fork is where the design proves itself."
+  why: "Every invariant maps to a test. Nothing is deployed on mainnet yet, so the fork is where the design proves itself."
   owner: "`@lidofinance/defi-tech`"
-  sources: ["ADR-004#d3", "ADR-004#d4", "ADR-004#d7", "ADR-004#d15", "doc:test/README.md#what-is-real-and-what-is-mocked"]
+  sources: ["ADR-004#d3", "ADR-004#d4", "ADR-004#d7", "ADR-004#d15", "doc:test/README.md#what-is-real-and-what-is-mocked",
+    "doc:README.md#status"]
 
 - name: The docs validator, the CI jobs and this guide
   column: new

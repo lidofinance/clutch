@@ -7,7 +7,7 @@ import {IRoles} from "../src/interfaces/IRoles.sol";
 import {IERC20} from "../src/interfaces/Tokens.sol";
 import {MockAragonAgent} from "../src/mocks/MockAragonAgent.sol";
 import {SepoliaShares, SepoliaRedeemQueue, SepoliaEasyTrack} from "../src/mocks/SepoliaStand.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {
     CoWOrder,
     ICoWSettlement,
@@ -229,12 +229,12 @@ contract SepoliaStandTest is SepoliaStandFixture {
             SepoliaEasyTrack et = SepoliaEasyTrack(a("easyTrack"));
             uint256 sharesBefore = share.balanceOf(firstLoss);
             uint256 motionId = et.motionsCount();
-            UniversalFactory uf = UniversalFactory(a("universalFactory"));
-            UniversalFactory.Write[] memory writes = new UniversalFactory.Write[](1);
-            writes[0] = UniversalFactory.Write(
+            IExecuteTreasuryRoleTransactions uf = IExecuteTreasuryRoleTransactions(a("treasuryFactory"));
+            IExecuteTreasuryRoleTransactions.Write[] memory writes = new IExecuteTreasuryRoleTransactions.Write[](1);
+            writes[0] = IExecuteTreasuryRoleTransactions.Write(
                 address(firstLossRoles), "first-loss-burn", address(share), abi.encodeWithSignature("burn(uint256)", 2 ether)
             );
-            bytes memory input = abi.encode(uf.epoch(), uf.policyVersion(), writes);
+            bytes memory input = abi.encode(uf.counter(), uf.policyVersion(), writes);
             committeeCall(address(et), abi.encodeCall(et.createMotion, (address(uf), input)));
             vm.expectRevert("ET: objection period not passed");
             et.enactMotion(motionId, input);

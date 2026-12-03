@@ -12,11 +12,12 @@ browser := "uv run --quiet --with pyyaml==6.0.2 --with playwright==1.63.0 --with
 default:
 	@{{just_executable()}} --list --justfile {{justfile()}}
 
-# Install what the checks need: forge-std, the policy's packages and a headless Chromium
+# Install what the checks need: forge-std, Easy Track, the policy's packages and a headless Chromium
 setup:
 	git submodule update --init --depth 1
 	cd policy/constellation && bun install --frozen-lockfile --ignore-scripts
 	uv run --quiet --with playwright==1.63.0 python -m playwright install --only-shell chromium
+	{{just_executable()}} --justfile {{justfile()}} factory
 	forge build
 	@echo "Ready. The fork suite also needs RPC=<archive mainnet RPC> in .env, which git ignores."
 
@@ -33,7 +34,13 @@ regen: policy-compile
 	{{py}} scripts/build_onboarding.py
 
 # Run every check that CI runs, except the fork suite
-check: check-docs check-policy check-sepolia check-browser check-workflows
+check: factory check-docs check-policy check-sepolia check-browser check-workflows
+
+# Build Easy Track's ExecuteTreasuryRoleTransactions factory in lib/easy-track, with Easy Track's own compiler
+# settings (Solidity 0.8.6). The fork suite and the stand scripts deploy this build; Clutch keeps no copy.
+factory:
+	@test -f lib/easy-track/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol || { echo 'lib/easy-track is missing: run git submodule update --init' >&2; exit 1; }
+	forge build --root lib/easy-track contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
 
 # The docs bundle, the generated files, the repository checks and their tests
 check-docs:
@@ -77,7 +84,7 @@ links:
 	{{py}} scripts/check_links.py
 
 # The fork suite on the pinned mainnet fork; needs RPC (no keys)
-test-fork:
+test-fork: factory
 	RPC=${RPC} forge test -vvv
 	bun policy/constellation/compiler/roundtrip.ts rehearsal --dir .roundtrip
 	bun policy/constellation/compiler/watch.ts rehearsal --dir .roundtrip
@@ -87,7 +94,7 @@ test-fork:
 batches-check file *flags:
 	bun policy/constellation/compiler/batches.ts check --batches {{quote(file)}} {{flags}}
 
-# Build a motion from a merged policy change: just motion <base> <head> --epoch 0 --policy-version 0, or --rpc
+# Build a motion from a merged policy change: just motion <base> <head> --counter 0 --policy-version 0, or --rpc
 motion base head *flags:
 	bun policy/constellation/compiler/motion.ts build --base {{quote(base)}} --head {{quote(head)}} --out .motion/motion.json --post .motion/post.md {{flags}}
 
@@ -112,11 +119,11 @@ motion-settle *flags:
 	bun policy/constellation/compiler/watch.ts settle {{flags}}
 
 # Enact the motion of `just motion` through the live Easy Track on a fork, on the vault with the base policy
-motion-replay:
+motion-replay: factory
 	MOTION_FILE=.motion/motion.json POLICY_ARTIFACT=.motion/base.json RPC=${RPC} forge test --match-test test_replay_a_motion_file -vv
 
 # The round-trip check and the two detectors on a fork: record the modifiers' events, rebuild their state and compare it with the policy
-round-trip:
+round-trip: factory
 	RPC=${RPC} forge test --match-contract 'RoundTrip|LaunchOnboarding'
 	bun policy/constellation/compiler/roundtrip.ts rehearsal --dir .roundtrip
 	bun policy/constellation/compiler/watch.ts rehearsal --dir .roundtrip
@@ -130,7 +137,7 @@ verify page by *flags:
 	{{py}} scripts/verify_page.py {{quote(page)}} --by {{quote(by)}} {{flags}}
 
 # Compile the contracts and scripts
-build:
+build: factory
 	forge build
 
 # Policy (ADR 004): compile the constellation into the committed fork artifact and the enabling-vote rehearsal's artifact

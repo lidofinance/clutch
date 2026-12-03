@@ -13,7 +13,7 @@ import {
     ILidoEarnDepositQueue,
     ILidoEarnRedeemQueue
 } from "../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {Recorded} from "./rehearsal/Recorded.sol";
@@ -235,8 +235,8 @@ contract LaunchOnboarding is Recorded {
     /// @dev Creates the protocol's committed motion, waits out the objection window and enacts it.
     function _onboard(string memory key, uint256 expectedWrites) internal {
         bytes memory cd = vm.parseJsonBytes(file, string.concat(".protocols.", key, ".calldata"));
-        (uint256 motionEpoch, uint256 motionVersion, UniversalFactory.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
-        assertEq(motionEpoch, uf.epoch(), "the motion names the factory's counter");
+        (uint256 motionCounter, uint256 motionVersion, IExecuteTreasuryRoleTransactions.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
+        assertEq(motionCounter, uf.counter(), "the motion names the factory's counter");
         assertEq(motionVersion, uf.policyVersion(), "the motion names the factory's policy version");
         assertEq(ws.length, expectedWrites, "the motion's writes");
         uint256 id = _create(cd);

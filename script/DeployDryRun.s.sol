@@ -144,8 +144,8 @@ contract DeployDryRun is Broadcast {
             m,
             '","emergencySafe":"',
             vm.toString(emergencyStandin),
-            // the dry run has no universal factory: the mock script executor holds the motion roles
-            '","universalFactory":"',
+            // the dry run has no treasury factory: the mock script executor holds the motion roles
+            '","treasuryFactory":"',
             vm.toString(address(executor_)),
             '","firstLossSafe":"',
             vm.toString(firstLossStandin),
