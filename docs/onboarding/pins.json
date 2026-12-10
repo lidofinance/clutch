@@ -264,7 +264,7 @@
         "OD-159": "ee9574f72222638a",
         "OD-169": "c6371619da96f9e4",
         "OD-63": "472ba631b85e1195",
-        "doc:docs/registers/open-decisions.md#open-decisions": "123518c0eca93e7d"
+        "doc:docs/registers/open-decisions.md#open-decisions": "6ff2da39dc185fdf"
       }
     },
     "actor:emergency-safe": {
@@ -3546,7 +3546,7 @@
     "term:open-decision": {
       "content": "c96ba21de127cccb",
       "sources": {
-        "doc:docs/registers/open-decisions.md#open-decisions": "123518c0eca93e7d"
+        "doc:docs/registers/open-decisions.md#open-decisions": "6ff2da39dc185fdf"
       }
     },
     "term:orders-account": {
