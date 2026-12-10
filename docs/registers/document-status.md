@@ -6,7 +6,7 @@ status: stable
 review_status: slop
 generated:
   by: process:status-register
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-10T18:56:57Z
 verified: []
 ---
 
@@ -37,8 +37,8 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
 | [onboarding/guide.md](/onboarding/guide.md) | Guide | slop |  | 2026-11-19 | none |
 | [product/brief.md](/product/brief.md) | Product Brief | slop |  | 2026-12-03 | none |
-| [registers/decision-log.md](/registers/decision-log.md) | Register | slop |  | 2026-11-19 | none |
-| [registers/open-decisions.md](/registers/open-decisions.md) | Register | slop |  | 2026-11-19 | none |
+| [registers/decision-log.md](/registers/decision-log.md) | Register | slop |  | 2026-12-10 | none |
+| [registers/open-decisions.md](/registers/open-decisions.md) | Register | slop |  | 2026-12-10 | none |
 | [registers/parameters.md](/registers/parameters.md) | Register | slop |  | 2026-12-03 | none |
 | [research/ai-first-practice-2026-09.md](/research/ai-first-practice-2026-09.md) | Research Note | slop |  | 2026-11-11 | none |
 | [research/cfo-feedback-2026-10-13.md](/research/cfo-feedback-2026-10-13.md) | Research Note | slop |  | 2026-11-13 | none |

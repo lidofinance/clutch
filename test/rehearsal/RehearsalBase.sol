@@ -227,8 +227,9 @@ abstract contract RehearsalBase is Test {
             ordersModifier: address(ordersMod),
             firstLossModifier: address(firstLossMod)
         });
-        vm.prank(deployer);
+        vm.startPrank(deployer);
         uf = IExecuteTreasuryRoleTransactions(vm.deployCode(EXECUTE_TREASURY_ROLE_TRANSACTIONS_ARTIFACT, abi.encode(c)));
+        vm.stopPrank();
         assertEq(address(uf), vm.computeCreateAddress(deployer, 0), "the deployer's first creation");
         _deployTopUps();
     }

@@ -85,7 +85,7 @@ sources:
 
 EM decided each decision below; its ODs lead to EM's words in the [decision log](/registers/decision-log.md) [s1].
 
-1. **Scope.** One repository holds the product documents, ADRs, specifications including the LIP, the permission policy, deployment scripts and records, runbooks and the dry-run kit (decision log, 2026-09-30). The repository holds no copy of the treasury factory. Clutch builds the factory from the Easy Track repository, which a git submodule pins [s10].
+1. **Scope.** One repository holds the product documents, ADRs, specifications including the LIP, the permission policy, deployment scripts and records, runbooks and the dry-run kit (decision log, 2026-09-30). The repository holds no copy of the treasury factory. Clutch builds the factory from the Easy Track repository, which a git submodule pins [s10] (OD-170).
 2. **Boundary.** The CTO knowledge base keeps its assessment of the system and the diligence evidence, restricted. This repository is the system of record for the system. The knowledge base is the record of judgement about it (decision log, 2026-09-30).
 3. **Kit migration.** The kit enters with its six commits. Its history must pass the same publication test as its files (decision log, 2026-09-30).
 4. Replaced by decision 10 (OD-95).
