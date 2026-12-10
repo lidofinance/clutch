@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:42:09Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -61,6 +61,9 @@ sources:
   - id: s13
     resource: /research/operator-safe-review-2026-10-15.md
     title: The committee's Safe as the operator, reviewed again on 2026-10-15 — its other duties, Lido's practice and the alternatives
+  - id: s14
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 010: Pre-execution screening
@@ -134,14 +137,14 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
 - **A module guard on the Asset Safe:** not chosen. Recovery would depend on vendor code that only a DAO vote can remove, and the role needs new vendor code and an audit.
 - **A dedicated operator Safe:** not chosen (OD-80, OD-83). The trusted caller is fixed, so a new operator Safe needs a new factory, and motions created from the committee's Safe would escape screening.
 - **A one-of-one operator Safe that the committee's Safe owns:** not chosen. EM: "I don't like to have a nested interim safe" [s1]. It would confine screening to vault activity, but it adds a Safe and a nested execution for each action [s13].
-- **A guard that Lido writes:** not chosen. It is new code beyond the universal factory ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
+- **A guard that Lido writes:** not chosen. It is new code beyond the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s14] ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
 - **Detection or advisory screening only, at any volume:** not chosen (decision 20).
 - **A launch cap by the vault's value, with the guard before any top-up above it:** chosen first, then replaced (decision 20). The mandate's text sets a volume threshold.
 - **No guard at this mandate size:** not chosen (OD-160).
 
 ## Consequences
 
-- The trusted caller is immutable [s8], so a replacement of the committee's Safe needs a DAO vote that registers a new universal factory. The guard's removal after ten days avoids a replacement for a vendor fault.
+- The trusted caller is immutable [s8], so a replacement of the committee's Safe needs a DAO vote that registers a new treasury factory. The guard's removal after ten days avoids a replacement for a vendor fault.
 - The committee's duties outside the vault that screening covers (decision 24) are Stonks orders and top-ups, the Stonks 2.0 price router, and the LDO buyback's manager and emergency duties [s13].
 - Lido does not write the guard, which can stop operator activity and motion creation. This narrows provider independence on purpose. Recovery's independence, the ten-day removal and the emergency switch limit this dependency (OD-58).
 - The harness needs transaction-guard coverage on a stand-in for the committee's Safe, preferably with the vendor's deployed bytecode.

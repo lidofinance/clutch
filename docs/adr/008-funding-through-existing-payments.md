@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:10:57Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -31,6 +31,9 @@ sources:
   - id: s7
     resource: /research/cfo-feedback-2026-10-13.md
     title: The committee's feedback of 2026-10-12 — the first-loss terms of March 2026, the Kelp burn, and the time that a DAO vote takes
+  - id: s8
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 008: First-loss shares, insurance funds and the mandate size
@@ -67,7 +70,7 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 20. Replaced by ADR 010 decisions 20 and 22 (OD-106, OD-121).
 21. The first-loss modifier gives the committee's Safe one `first-loss` role. The role may request and claim the redemption of the DAO's own earnETH and earnUSD shares, with the proceeds pinned to the Asset Safe. It may not transfer, approve or burn the shares (OD-60, OD-67, OD-80, OD-108).
 22. The committee executes the first-loss terms of the March 2026 Earn allocation, in place of the Growth Committee, on the Earn team's written instruction (OD-60).
-23. No first-loss burn runs without the objection window. A burn runs only as a motion of the universal factory: the committee's Safe creates it, and after the window the factory burns the shares through the `first-loss-burn` role on the first-loss modifier (OD-67, OD-80, OD-102, OD-118).
+23. No first-loss burn runs without the objection window. A burn runs only as a motion of the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s8]: the committee's Safe creates it, and after the window the factory burns the shares through the `first-loss-burn` role on the first-loss modifier (OD-67, OD-80, OD-102, OD-118).
 24. Lapsed (OD-106): the vault has no funding registry or stETH limit.
 25. One Snapshot sets a standing framework for insurance funds. Then each new fund needs one motion (OD-66).
 26. Payouts from an insurance fund run as motions (OD-66).

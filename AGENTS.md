@@ -27,7 +27,7 @@ Clutch is the Lido Active Treasury system. This file holds the rules for every a
 
 - Tests derive from specs and ADRs, never from the implementation. Recompute expected values independently.
 - A behaviour change updates its spec and invariants in the same commit, and every invariant names a test.
-- The universal Easy Track factory is the only new contract. Everything else reuses deployed contracts.
+- Clutch has no contracts of its own. Its one new contract, the Easy Track factory `ExecuteTreasuryRoleTransactions`, lives in the [Easy Track repository](https://github.com/lidofinance/easy-track) with its tests, deploy script and deployment records. Clutch builds it from the `lib/easy-track` submodule (`just factory`) and must not keep a copy of its code or tests. Everything else reuses deployed contracts; `src/` holds only interfaces and the Sepolia stand's mocks.
 - A contract's comments cite no ADR, OD, invariant, specification or test.
 - Source files carry `SPDX-License-Identifier: AGPL-3.0-or-later`. Files derived from Easy Track keep GPL-3.0. Files derived from the policy provider's Zodiac constellation keep LGPL-3.0-only, and get that identifier when they change.
 

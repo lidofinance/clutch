@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T14:04:23Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -44,6 +44,9 @@ sources:
   - id: s11
     resource: /research/cow-orders-account-2026-10-06.md
     title: CoW orders from a dedicated orders account, 2026-10-06 — the order signer, ComposableCoW, the fallback-handler requirement, the watch-tower, router swaps and the hosted app
+  - id: s14
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 007: Swapping through an orders account
@@ -103,8 +106,8 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 37. Replaced by decision 39 (OD-79).
 38. Replaced by decision 41 (OD-103).
 39. The launch has no stop-loss orders. The orders policy allows no StopLoss handler and pins no oracle, and the screening vendor gets no request for a stop-loss expiry rule (OD-79).
-40. CoW's order signer is deployed code that Lido reuses and does not deploy. It has no known audit, so it counts as new code with the universal factory, and the external audit covers both (OD-96, OD-102).
-41. The operator places market and limit orders through CoW's order signer. The universal factory holds the orders modifier's governance and approvals roles. One motion adds a token to the lists, on the sell side and on the buy side, with its relayer approval, its emergency transfer and its recovery orders. The governance role grants delegatecall only to the order signer, for signing and unsigning orders (OD-103, OD-118).
+40. CoW's order signer is deployed code that Lido reuses and does not deploy. It has no known audit, so it counts as new code with the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s14], and the external audit covers both (OD-96, OD-102).
+41. The operator places market and limit orders through CoW's order signer. The treasury factory holds the orders modifier's governance and approvals roles. One motion adds a token to the lists, on the sell side and on the buy side, with its relayer approval, its emergency transfer and its recovery orders. The governance role grants delegatecall only to the order signer, for signing and unsigning orders (OD-103, OD-118).
 42. Every order of the orders account carries zero app data, so it carries no hooks and no partner fee (OD-115).
 43. An order of the orders account signs no fee. The policy pins the order's own fee field to zero, and the order signer's fee bound stays zero. CoW's order book refuses a signed fee, and CoW charges its fees inside the execution, within the order's limit (OD-116).
 44. The orders modifier's governance role writes, under the approvals key, only the relayer approval. It pins whole each tree that does not depend on the token: the return to the Asset Safe or the Aragon Agent, for the operator and the emergency role; the emergency role's zeroing of the relayer's approval; and the relayer approval. So no motion gives a role another receiver or spender, and only the approvals role raises an approval (OD-103).
@@ -138,7 +141,7 @@ The rest of this section is agent-drafted [s11]. EM accepted it with this record
 - **Stonks 2.0 instances:** not chosen (OD-43). They lack limit and TWAP orders, need an instance per pair, a converter, feeds and a shared router, and a depeg can block recovery.
 - **The Asset Safe as order owner:** not chosen. Conditional orders need a fallback handler, which the Asset Safe must not have ([ADR 005](/adr/005-account-graph-and-roles.md) decision 15), and market orders would need its delegatecall.
 - **Uniswap and 1inch at launch:** not chosen until screening can bound a swap's minimum output, which Roles cannot bound against the market (decision 20).
-- **A price check in a custom modifier:** not chosen. It is new code beyond the universal factory ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
+- **A price check in a custom modifier:** not chosen. It is new code beyond the treasury factory ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 1).
 - **Direct pre-signing:** not chosen. It hides the order's terms [s3]; the typed-order signer exposes them.
 - **Unstaking through Lido's withdrawal queue:** not chosen (decision 27). Its requests cannot be cancelled, only a DAO vote upgrades it [s9], and CoW orders buy WETH.
 - **A shorter or a longer order life:** not chosen (decision 29). A 30-day life forces the monthly renewals that the committee asked to avoid. A year lets resting orders outlive their context; pre-signed orders have no CoW maximum, so Clutch needs its own bound.

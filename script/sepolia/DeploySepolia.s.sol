@@ -15,7 +15,10 @@ import {
     SepoliaEasyTrack,
     SepoliaDepositQueue
 } from "../../src/mocks/SepoliaStand.sol";
-import {UniversalFactory} from "../../src/factory/UniversalFactory.sol";
+import {
+    IExecuteTreasuryRoleTransactions,
+    EXECUTE_TREASURY_ROLE_TRANSACTIONS_ARTIFACT
+} from "../../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {SafeExec} from "../../src/exec/SafeExec.sol";
 import {ICoWSettlement, ICoWFallback} from "./CoWInterfaces.sol";
 
@@ -44,7 +47,7 @@ contract DeploySepolia is Script {
         SepoliaRedeemQueue ethQueue;
         SepoliaDepositQueue usdDepositQueue;
         SepoliaDepositQueue ethDepositQueue;
-        UniversalFactory factory;
+        IExecuteTreasuryRoleTransactions factory;
     }
     Stand internal s;
 
@@ -145,17 +148,18 @@ contract DeploySepolia is Script {
         address usdc = vm.parseJsonAddress(network, ".tokens.usdc.address");
         s.usdDepositQueue = new SepoliaDepositQueue(IERC20(usdc));
         s.ethDepositQueue = new SepoliaDepositQueue(IERC20(weth));
-        s.factory = new UniversalFactory(
-            UniversalFactory.Config({
-                trustedCaller: address(s.committee),
-                executor: address(s.executor),
-                emergencySafe: address(s.emergency),
-                voting: address(voting),
-                operatorModifier: address(s.operator),
-                safetyModifier: address(s.safety),
-                ordersModifier: address(s.ordersRoles),
-                firstLossModifier: address(s.firstLossRoles)
-            })
+        IExecuteTreasuryRoleTransactions.Config memory config = IExecuteTreasuryRoleTransactions.Config({
+            trustedCaller: address(s.committee),
+            evmScriptExecutor: address(s.executor),
+            emergencySafe: address(s.emergency),
+            voting: address(voting),
+            operatorModifier: address(s.operator),
+            safetyModifier: address(s.safety),
+            ordersModifier: address(s.ordersRoles),
+            firstLossModifier: address(s.firstLossRoles)
+        });
+        s.factory = IExecuteTreasuryRoleTransactions(
+            vm.deployCode(EXECUTE_TREASURY_ROLE_TRANSACTIONS_ARTIFACT, abi.encode(config))
         );
         s.et.addEVMScriptFactory(address(s.factory));
         s.objection.mint(controller, 1000 ether);
@@ -189,7 +193,7 @@ contract DeploySepolia is Script {
         vm.serializeAddress(k, "firstLossModifier", address(s.firstLossRoles));
         vm.serializeAddress(k, "easyTrackExecutor", address(s.executor));
         vm.serializeAddress(k, "easyTrack", address(s.et));
-        vm.serializeAddress(k, "universalFactory", address(s.factory));
+        vm.serializeAddress(k, "treasuryFactory", address(s.factory));
         vm.serializeAddress(k, "usdDepositQueue", address(s.usdDepositQueue));
         vm.serializeAddress(k, "ethDepositQueue", address(s.ethDepositQueue));
         vm.serializeAddress(k, "objectionToken", address(s.objection));

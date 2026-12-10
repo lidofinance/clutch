@@ -5,7 +5,7 @@ import { capturePayload, checkPayload, createNodes } from "./constellation";
 import network from "./network.json";
 
 const workspace = "11111111-1111-4111-8111-111111111111";
-const names = ["assetSafe", "ordersSafe", "firstLossSafe", "operatorSafe", "emergencySafe", "operatorModifier", "safetyModifier", "ordersModifier", "firstLossModifier", "easyTrackExecutor", "agent", "usdQueue", "ethQueue", "usdShare", "ethShare", "universalFactory", "usdDepositQueue", "ethDepositQueue"];
+const names = ["assetSafe", "ordersSafe", "firstLossSafe", "operatorSafe", "emergencySafe", "operatorModifier", "safetyModifier", "ordersModifier", "firstLossModifier", "easyTrackExecutor", "agent", "usdQueue", "ethQueue", "usdShare", "ethShare", "treasuryFactory", "usdDepositQueue", "ethDepositQueue"];
 const manifest: Record<string, any> = { network: "sepolia", chainId: 11155111, dependencies: network };
 names.forEach((name, i) => manifest[name] = getAddress("0x" + (i + 256).toString(16).padStart(40, "0")));
 manifest.modules = [manifest.operatorModifier, manifest.safetyModifier];
@@ -60,7 +60,7 @@ test("governance export preserves Nor in the legacy format accepted by the captu
   const governance = payload.specification.find((n: any) => n.ref === "operator_modifier").roles.governance;
   expect(governance.permissions).toBeUndefined();
   expect(governance.key).toBe("governance");
-  expect(governance.members).toEqual([manifest.universalFactory.toLowerCase()]);
+  expect(governance.members).toEqual([manifest.treasuryFactory.toLowerCase()]);
   expect(governance.annotations).toEqual([]);
   expect(governance.targets).toHaveLength(1);
   expect(governance.targets[0].functions).toHaveLength(6);

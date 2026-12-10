@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          submodules: true # forge-std
+          submodules: true # forge-std and Easy Track's factory
       - name: install foundry 1.7.1 from its release, checked against the archive's hash
         env:
           FOUNDRY_VERSION: v1.7.1
@@ -42,6 +42,8 @@ jobs:
           mkdir "$RUNNER_TEMP/foundry"
           tar -xzf "$RUNNER_TEMP/foundry.tar.gz" -C "$RUNNER_TEMP/foundry"
           echo "$RUNNER_TEMP/foundry" >> "$GITHUB_PATH"
+      - name: build Easy Track's treasury factory in its submodule, with Easy Track's own compiler
+        run: forge build --root lib/easy-track contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
       - name: install bun 1.3.0 from its release, checked against the release's hash
         env:
           BUN_VERSION: 1.3.0

@@ -32,10 +32,16 @@ _guard:
     @test -n "${SEPOLIA_ACCOUNT:-}" && test -n "${SEPOLIA_SENDER:-}" && test -n "${SEPOLIA_RPC:-}"
     @test -z "${SEPOLIA_SIGNER:-}" || { test "$SEPOLIA_SIGNER" = --unlocked && case "$SEPOLIA_RPC" in http://127.0.0.1:*) ;; *) false ;; esac; }
 
-# The stand, its deposit queues and the universal factory. The script checks the chain and each dependency's code hash first.
+# The stand, its deposit queues and Easy Track's treasury factory, from its build in lib/easy-track (just factory). The script checks the chain and each dependency's code hash first.
 deploy: _guard
     @test ! -e {{manifest}} || { echo 'Manifest exists: this stand is deployed.' >&2; exit 1; }
+    just factory
     {{forge}} script/sepolia/DeploySepolia.s.sol --verify
+
+# Move the motion roles and the mock Easy Track registration from the stand's old factory to a deployed Easy Track
+# treasury factory with the stand's inputs. Then set the manifest's treasuryFactory to the new address.
+switch-factory old new: _guard
+    SEPOLIA_OLD_FACTORY={{old}} SEPOLIA_TREASURY_FACTORY={{new}} {{forge}} script/sepolia/SwitchFactorySepolia.s.sol
 
 compile:
     bun policy/constellation/sepolia/compile.ts {{manifest}} cache/sepolia/policy.json
@@ -46,7 +52,7 @@ apply: _guard compile
 fund: _guard
     {{forge}} script/sepolia/FundSepolia.s.sol
 
-# One universal-factory motion from the Committee Safe; scripts/sepolia_motion.py names them. The input is saved
+# One treasury-factory motion from the Committee Safe; scripts/sepolia_motion.py names them. The input is saved
 # under the motion's id, because a policy motion that enacts first changes the input that a later one computes.
 motion name: _guard
     #!/usr/bin/env bash
@@ -54,7 +60,7 @@ motion name: _guard
     et=$(jq -r .easyTrack {{manifest}})
     input=$(python3 scripts/sepolia_motion.py input {{name}})
     id=$(cast call $et 'motionsCount()(uint256)' --rpc-url "$SEPOLIA_RPC" | cut -d' ' -f1)
-    data=$(cast calldata 'createMotion(address,bytes)' $(jq -r .universalFactory {{manifest}}) $input)
+    data=$(cast calldata 'createMotion(address,bytes)' $(jq -r .treasuryFactory {{manifest}}) $input)
     cast send $(jq -r .operatorSafe {{manifest}}) '{{safe_exec}}' $et 0 $data {{safe_tail}}
     mkdir -p {{motions}} && echo $input > {{motions}}/$id.hex && echo "Motion {{name}}: id $id"
 

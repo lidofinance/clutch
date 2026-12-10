@@ -7,7 +7,10 @@ import {IRoles} from "../../src/interfaces/IRoles.sol";
 import {IERC20} from "../../src/interfaces/Tokens.sol";
 import {Mainnet} from "./Mainnet.sol";
 import {VoteBuilder} from "./VoteBuilder.sol";
-import {UniversalFactory} from "../../src/factory/UniversalFactory.sol";
+import {
+    IExecuteTreasuryRoleTransactions,
+    EXECUTE_TREASURY_ROLE_TRANSACTIONS_ARTIFACT
+} from "../../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 
 interface IVoting {
     function vote(uint256 voteId, bool inSupport, bool executesIfDecidedDeprecated) external;
@@ -147,7 +150,7 @@ abstract contract RehearsalBase is Test {
     IRoles internal firstLossMod;
     address[] internal emergencySigners;
 
-    UniversalFactory internal uf;
+    IExecuteTreasuryRoleTransactions internal uf;
 
     // The top-up path (ADR 014, decisions 13 to 16): two registries with the Asset Safe as their only recipient,
     // and a top-up factory for each, with the committee's Safe as its trusted caller.
@@ -209,13 +212,14 @@ abstract contract RehearsalBase is Test {
         firstLossMod = _modifier(address(firstLoss), _salt("first-loss-modifier"));
     }
 
-    /// @dev The universal factory (ADR 013). Its trusted caller is the committee's Safe, and only the live
-    ///      executor calls `applyMotion`. The deployer's first creation makes it, so its address, which the
-    ///      manifest names as the holder of the motion roles (decision 18), does not change with its code.
+    /// @dev Easy Track's ExecuteTreasuryRoleTransactions factory (ADR 013), from its build in lib/easy-track. Its
+    ///      trusted caller is the committee's Safe, and only the live executor calls `applyMotion`. The deployer's
+    ///      first creation makes it, so its address, which the manifest names as the holder of the motion roles
+    ///      (decision 18), does not change with its code.
     function _deployFactory() internal {
-        UniversalFactory.Config memory c = UniversalFactory.Config({
+        IExecuteTreasuryRoleTransactions.Config memory c = IExecuteTreasuryRoleTransactions.Config({
             trustedCaller: Mainnet.COMMITTEE_SAFE,
-            executor: Mainnet.ET_EXECUTOR,
+            evmScriptExecutor: Mainnet.ET_EXECUTOR,
             emergencySafe: address(emergency),
             voting: Mainnet.VOTING,
             operatorModifier: address(opMod),
@@ -223,8 +227,9 @@ abstract contract RehearsalBase is Test {
             ordersModifier: address(ordersMod),
             firstLossModifier: address(firstLossMod)
         });
-        vm.prank(deployer);
-        uf = new UniversalFactory(c);
+        vm.startPrank(deployer);
+        uf = IExecuteTreasuryRoleTransactions(vm.deployCode(EXECUTE_TREASURY_ROLE_TRANSACTIONS_ARTIFACT, abi.encode(c)));
+        vm.stopPrank();
         assertEq(address(uf), vm.computeCreateAddress(deployer, 0), "the deployer's first creation");
         _deployTopUps();
     }
@@ -280,7 +285,7 @@ abstract contract RehearsalBase is Test {
             string.concat(
                 "The enabling-vote rehearsal on a fork of block ",
                 vm.toString(FORK_BLOCK),
-                " (test/EnablingVoteRehearsal.t.sol): the live Aragon Voting owns the Safes, the live committee's Safe holds the operator role, and the universal factory, which the live Easy Track calls through its executor, holds the motion roles. Not a mainnet deployment."
+                " (test/EnablingVoteRehearsal.t.sol): the live Aragon Voting owns the Safes, the live committee's Safe holds the operator role, and Easy Track's ExecuteTreasuryRoleTransactions factory, which the live Easy Track calls through its executor, holds the motion roles. Not a mainnet deployment."
             )
         );
         vm.serializeAddress(o, "agent", Mainnet.AGENT);
@@ -293,7 +298,7 @@ abstract contract RehearsalBase is Test {
         vm.serializeAddress(o, "modules", mods);
         vm.serializeAddress(o, "operatorSafe", Mainnet.COMMITTEE_SAFE);
         vm.serializeAddress(o, "emergencySafe", address(emergency));
-        vm.serializeAddress(o, "universalFactory", address(uf));
+        vm.serializeAddress(o, "treasuryFactory", address(uf));
         vm.serializeAddress(o, "firstLossSafe", address(firstLoss));
         vm.serializeAddress(o, "firstLossModifier", address(firstLossMod));
         vm.serializeAddress(o, "ordersAccount", address(orders));
@@ -308,7 +313,7 @@ abstract contract RehearsalBase is Test {
         assertEq(vm.parseJsonAddress(m, ".safetyModifier"), address(safetyMod), "manifest: safety modifier");
         assertEq(vm.parseJsonAddress(m, ".operatorSafe"), Mainnet.COMMITTEE_SAFE, "manifest: committee's Safe");
         assertEq(vm.parseJsonAddress(m, ".emergencySafe"), address(emergency), "manifest: emergency Safe");
-        assertEq(vm.parseJsonAddress(m, ".universalFactory"), address(uf), "manifest: universal factory");
+        assertEq(vm.parseJsonAddress(m, ".treasuryFactory"), address(uf), "manifest: treasury factory");
         assertEq(vm.parseJsonAddress(m, ".firstLossSafe"), address(firstLoss), "manifest: first-loss Safe");
         assertEq(vm.parseJsonAddress(m, ".firstLossModifier"), address(firstLossMod), "manifest: first-loss modifier");
         assertEq(vm.parseJsonAddress(m, ".ordersAccount"), address(orders), "manifest: orders account");

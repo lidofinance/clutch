@@ -1299,3 +1299,10 @@
     - "2026-11-19 — nine ADRs verified again; OD-169: EM or YT decides the open decisions"
   adr: [ADR-002#d14]
   refines: [OD-158]
+
+- id: OD-170
+  question: "May the treasury factory move to the Easy Track repository, with no copy in Clutch?"
+  closed: 2026-12-10
+  log:
+    - "2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened"
+  adr: [ADR-001#d1, ADR-013#d5]

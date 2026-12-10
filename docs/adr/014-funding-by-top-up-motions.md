@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:42:09Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:04Z
@@ -34,6 +34,9 @@ sources:
   - id: s4
     resource: "urn:clutch:restricted:mandate-draft-v0.1"
     title: Mandate draft v0.1 — seeding and top-ups through Easy Track; outside the repository until the mandate is published
+  - id: s5
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 014: Funding by top-up motions
@@ -61,7 +64,7 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 9. Funds return to the Aragon Agent by an operator transfer pinned to the Agent, or by the emergency Safe's transfer. Neither needs a motion, and neither needs a vote. The operator's transfer is the routine return, and monitoring reports every transfer to the Agent at a low severity (agent's reading) (OD-108, OD-167).
 10. Redemption and fund-exit proceeds go to the Asset Safe, not to the Agent (OD-108).
 11. The transfer of insurance money from the Asset Safe to the first-loss Safe spends a budget key (OD-129).
-12. One motion of the universal factory deposits insurance money from the first-loss Safe into Lido Earn (OD-130).
+12. One motion of the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, deposits insurance money from the first-loss Safe into Lido Earn [s5] (OD-130).
 13. Funding can be regular. Top-up factories of Lido's existing kind, in new instances, pay the Asset Safe from the treasury by Easy Track motion (OD-140).
 14. The enabling vote registers the top-up factories and pays the vault's initial funding: Aragon Voting pays stETH and stablecoins from the treasury to the Asset Safe through Finance, in the amounts that the mandate sets. The payments pass no top-up registry and no objection window. The funds reach the Asset Safe before the Safe batches run; until then the Safe has no module, and only Aragon Voting can move them. The vote does not move the Earn positions ([ADR 008](/adr/008-funding-through-existing-payments.md) decision 13) (OD-161).
 15. There are two top-up factories: one for stETH, and one for the DAO's stablecoin list, which holds DAI, USDC, USDT and sUSDS (OD-141).
@@ -81,7 +84,7 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
   - Lido Earn (decision 12): the factory's `insurance` role on the first-loss modifier approves a deposit queue for the exact amount and deposits it with no referral: USDC into earnUSD, or wstETH into earnETH. The queue credits the depositor, which is the first-loss Safe, and anyone can call the queue's claim for it. The new shares follow the first-loss rules: the burn and the redemption of [ADR 008](/adr/008-funding-through-existing-payments.md) decisions 23 and 21. The role holds no transfer, no call of a share token and no cancel of a request.
   - A fund with a fixed payout address (decision 6). The motion that creates it gives the factory's `insurance` role a transfer of the token that is pinned to the payout address, and it sets the cap as a budget key that never refills. The factory's `insurance-governance` role on the first-loss modifier makes these writes, only under the `insurance` key, and it refuses the vault's accounts and the two Earn share tokens. The cap's key is the derived key of the token and the payout address. A payout is a motion of one transfer, and the modifier holds it to the pinned address and within what is left of the cap (INV-039). One token carries one fund at a time, because a write replaces the token's whole transfer permission. No contract of Lido Lend turns a payment into a gain for its lenders, so the address is outside Lido Lend ([research note](/research/lido-lend-insurance-2026-11-12.md)).
   - The exit of a fund ([ADR 008](/adr/008-funding-through-existing-payments.md) decision 28): the committee's `first-loss` role sends insurance money back by a transfer pinned to the Asset Safe, in each token that can become insurance money.
-  - Money for a fund (decisions 7 and 11): a transfer pinned to the first-loss Safe, through the universal factory's `insurance-funding` role on the operator modifier. The amount spends the derived key of the token and the first-loss Safe ([ADR 013](/adr/013-one-easy-track-factory.md) decision 9). The key starts empty. A budget write sets it, in the same motion or in an earlier one, and the 30-day floor of the refill period applies.
+  - Money for a fund (decisions 7 and 11): a transfer pinned to the first-loss Safe, through the treasury factory's `insurance-funding` role on the operator modifier. The amount spends the derived key of the token and the first-loss Safe ([ADR 013](/adr/013-one-easy-track-factory.md) decision 9). The key starts empty. A budget write sets it, in the same motion or in an earlier one, and the 30-day floor of the refill period applies.
   - The checklist of [ADR 008](/adr/008-funding-through-existing-payments.md) decision 29 goes into the motion's forum post.
 - **The operator's return.** A `transfer` to the Aragon Agent, of any amount, on the Asset Safe and on the orders account, for each listed token. On the Asset Safe, the return and the funding transfer to the orders account are two branches of one `transfer` tree per token, because a write replaces the whole tree. The motion that adds a token adds its return too.
 - **Owed mandate text.** The [enabling vote](/specs/enabling-vote.md) lists it, under funding and under legacy and insurance.

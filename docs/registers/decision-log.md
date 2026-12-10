@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T18:27:56Z
+  at: 2026-12-10T18:56:57Z
 verified: []
 sources:
   - id: s1
@@ -217,6 +217,9 @@ sources:
   - id: s69
     resource: "urn:clutch:interview:2026-11-19-adr-003"
     title: EM's instruction to align and verify ADR 003, 2026-11-19; the transcript is not in the repository
+  - id: s70
+    resource: "urn:clutch:review:2026-12-10-pull-request-80"
+    title: EM's review of pull request 80, 2026-12-10; the text is not in the repository
 ---
 
 # Decision log
@@ -226,6 +229,20 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened
+
+Pull request 80 moves the treasury factory to the Easy Track repository and adds a Hoodi stand. It changes [ADR 001](/adr/001-repository-scope-visibility-licence-name.md) decision 1, [ADR 013](/adr/013-one-easy-track-factory.md) decision 5, `AGENTS.md` and the workflows. EM reviewed it and wrote [s70]:
+
+> the PR itself is fine, and I’m ok with it as a shape change: still one new contract, and the policy calls don’t change
+
+> no decision log entry and no OD in the PR. it changes ADR 001 d1 and ADR 013 d5, AGENTS.md and the workflows, and adds the Hoodi stand, while ADR 015 says a second stand needs its own decision. pls add the entry
+
+Recorded as:
+
+- OD-170: EM allows the move as a change of the design's shape ([ADR 002](/adr/002-decision-and-review-process.md) decision 13). The Easy Track repository holds the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, with its tests, deploy script and deployment records. Clutch keeps no copy and builds the factory from the `lib/easy-track` submodule. It is still the one new contract, and the policy's calls do not change ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md) decision 1, [ADR 013](/adr/013-one-easy-track-factory.md) decision 5). The edits of `AGENTS.md` and the workflows are part of this move.
+- The agent reads EM's words as EM's decision of OD-170 (OD-169). YT accepts the ADRs that record it ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The edit broke EM's verification of ADR 001, 005, 006, 007, 008, 009, 010, 011, 013, 014 and 015.
+- OD-171 opened: may the stand owner run a second stand, on Hoodi? [ADR 015](/adr/015-tests-on-sepolia.md) decision 3 says that a second stand needs a new decision (OD-150 A). EM's review does not decide it.
 
 ## 2026-11-19 — ADR 003 aligned with the pruning of AGENTS.md and verified
 

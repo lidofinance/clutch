@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:em
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-11T16:59:06Z
+  at: 2026-12-03T12:00:00Z
 verified:
   - by: human:em
     at: 2026-10-05T20:27:31Z
@@ -67,6 +67,9 @@ sources:
   - id: s9
     resource: "https://www.gnu.org/licenses/lgpl-3.0.html"
     title: GNU Lesser General Public License, version 3 — the GNU GPL, version 3, with added permissions
+  - id: s10
+    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
 ---
 
 # ADR 001: Repository scope, visibility, licence and name
@@ -74,7 +77,7 @@ sources:
 ## Context
 
 - Decisions, specifications, policy, code, tests and deployment records need one consistent source.
-- Easy Track's audited base contracts are GPL-3.0 [s3]. The universal factory imports none of them.
+- Easy Track's audited base contracts are GPL-3.0 [s3]. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, is Easy Track code. The Easy Track repository is the source of truth for its code, tests, deploy script and deployment records [s10]. Clutch keeps no copy.
 - The dry-run kit has six commits whose messages explain the corrections.
 - The design names an unannounced screening vendor.
 
@@ -82,7 +85,7 @@ sources:
 
 EM decided each decision below; its ODs lead to EM's words in the [decision log](/registers/decision-log.md) [s1].
 
-1. **Scope.** One repository holds the product documents, ADRs, specifications including the LIP, the universal Easy Track factory, the permission policy, deployment scripts and records, runbooks and the dry-run kit (decision log, 2026-09-30).
+1. **Scope.** One repository holds the product documents, ADRs, specifications including the LIP, the permission policy, deployment scripts and records, runbooks and the dry-run kit (decision log, 2026-09-30). The repository holds no copy of the treasury factory. Clutch builds the factory from the Easy Track repository, which a git submodule pins [s10] (OD-170).
 2. **Boundary.** The CTO knowledge base keeps its assessment of the system and the diligence evidence, restricted. This repository is the system of record for the system. The knowledge base is the record of judgement about it (decision log, 2026-09-30).
 3. **Kit migration.** The kit enters with its six commits. Its history must pass the same publication test as its files (decision log, 2026-09-30).
 4. Replaced by decision 10 (OD-95).
