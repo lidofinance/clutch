@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-15T23:33:07Z
+  at: 2026-12-15T23:42:02Z
 verified: []
 sources:
   - id: s1
@@ -229,6 +229,9 @@ sources:
   - id: s75
     resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-013"
     title: YT's instruction to record YT's acceptance of ADR 013, 2026-12-15; the transcript is not in the repository
+  - id: s76
+    resource: "urn:clutch:interview:2026-12-15-od-171"
+    title: YT's decision of OD-171 and YT's correction of its record, 2026-12-15; the transcript is not in the repository
 ---
 
 # Decision log
@@ -238,6 +241,24 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-15 — OD-171: the Hoodi stand tests motions only, and the Sepolia stand takes the treasury factory
+
+After the entry below, YT asked if ADR 015 must say that the Sepolia stand is out of date and that Clutch needs a new stand on Hoodi. The agent answered that the two stands test different things, and that OD-171 holds the question. The agent showed the two options of OD-171 and recommended A. YT wrote [s76]:
+
+> OD-171: Hoodi for governance motion tests, sepolia should be upgraded with a new factory for re-testing integrations
+
+The agent recorded the decision and showed YT the changes. YT corrected the record in Russian. In the agent's translation, YT wrote [s76]:
+
+> let us correct it a little: Sepolia has the integration with the Zodiac UI, and the setup can be seen there, and on Hoodi only a motion is tested
+
+Recorded as:
+
+- OD-171: the stand owner may run a second stand, on Hoodi, to test motions only. The Sepolia stand takes the treasury factory. It keeps the integration with the Zodiac app, where a reader can see the stand's setup ([ADR 015](/adr/015-tests-on-sepolia.md) decision 8).
+- The agent reads "Zodiac UI" as the hosted Zodiac app and its Sepolia workspace, and "re-testing integrations" as a new test of that integration after the stand takes the treasury factory.
+- YT did not name an option. The agent reads YT's words as option A, and so decision 8 carries the conditions of option A: public Hoodi transactions go only through `hoodi.just` and its guards, under the rules of the Sepolia stand.
+- The decision closes OD-171. It does not register the treasury factory on Hoodi's Easy Track; only a Hoodi DAO vote can do that.
+- The decision changes the body of ADR 015, which still waits for YT's acceptance.
 
 ## 2026-12-15 — YT accepts ADR 013 after the move of the treasury factory
 

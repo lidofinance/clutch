@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/opus-5.5
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-15T23:42:02Z
 verified: []
 sources:
   - id: s1
@@ -40,13 +40,16 @@ sources:
   - id: s10
     resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/deployed-hoodi.json
     title: Easy Track — deployed-hoodi.json at 408ce09, the record of the treasury factory on Hoodi
+  - id: s11
+    resource: /adr/015-tests-on-sepolia.md
+    title: ADR 015 — decision 8, the second stand on Hoodi, which tests motions only
 ---
 
 # Hoodi stand
 
 The Hoodi stand holds the Safes and the Roles modifiers that the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, takes as constructor inputs [s6].
 Hoodi has the real Lido DAO, Easy Track and EVMScript executor. The stand uses them and deploys no mock [s3][s5].
-The stand has no CoW contracts, deposit queues or tokens. It tests the factory's motion path only.
+The stand has no CoW contracts, deposit queues or tokens. It tests the factory's motion path only. The stand tests motions only. The Sepolia stand keeps the integration with the Zodiac app, where a reader can see the setup ([ADR 015](/adr/015-tests-on-sepolia.md) decision 8, OD-171) [s11].
 The Easy Track repository holds the factory's code, tests, deploy script and deployment records. Its deploy script deploys the factory, between the two stand steps [s2][s7].
 
 Only the stand owner sends public Hoodi transactions, through `hoodi.just` and its guards. Agents rehearse on a local fork only [s1].
