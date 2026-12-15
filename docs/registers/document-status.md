@@ -6,7 +6,7 @@ status: stable
 review_status: slop
 generated:
   by: process:status-register
-  at: 2026-12-15T23:27:30Z
+  at: 2026-12-15T23:33:07Z
 verified: []
 ---
 
@@ -32,7 +32,7 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [adr/010-pre-execution-screening.md](/adr/010-pre-execution-screening.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/011-launch-scope.md](/adr/011-launch-scope.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/012-contributing-with-many-agents.md](/adr/012-contributing-with-many-agents.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
-| [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
+| [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
 | [onboarding/guide.md](/onboarding/guide.md) | Guide | slop |  | 2026-11-19 | none |

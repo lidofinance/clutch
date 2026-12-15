@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-15T23:27:30Z
+  at: 2026-12-15T23:33:07Z
 verified: []
 sources:
   - id: s1
@@ -226,6 +226,9 @@ sources:
   - id: s74
     resource: "urn:clutch:interview:2026-12-15-acceptance-of-eight-adrs"
     title: YT's instruction to record YT's acceptance of ADR 005 and of the other ADRs where only the wording changed, 2026-12-15; the transcript is not in the repository
+  - id: s75
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-013"
+    title: YT's instruction to record YT's acceptance of ADR 013, 2026-12-15; the transcript is not in the repository
 ---
 
 # Decision log
@@ -235,6 +238,18 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-15 — YT accepts ADR 013 after the move of the treasury factory
+
+After the entry below, YT asked what pull request 80 changes in ADR 013. The agent listed the changes: decision 5 names Easy Track's `ExecuteTreasuryRoleTransactions`, a new paragraph says where the factory lives and that the pinned commit is on a branch that Easy Track has not merged, and the size and the gas figures come from Easy Track's build. YT also asked if `test/FactoryMotions.t.sol` belongs in this repository. The agent answered that it does, because it checks the vault's policy and not the factory's own logic. YT wrote [s75]:
+
+> I accept ADR 13
+
+Recorded as:
+
+- YT accepts [ADR 013](/adr/013-one-easy-track-factory.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 13" as ADR 013.
+- ADR 015 still waits for YT's acceptance.
 
 ## 2026-12-15 — YT accepts ADR 005 to ADR 011 and ADR 014 after the move of the treasury factory
 
