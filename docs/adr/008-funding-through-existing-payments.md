@@ -6,7 +6,7 @@ tags: [first-loss, insurance, mandate, funding]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: 228e1ed0d1bc4443c58b7a298a603a7ef6d1a97e8f9d40353a09a1e0ef33131a
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: 17318893b5362e37b4cb542841cb3fadefa2cbc18833700c6bc4e5088d93fdf6
 sources:
   - id: s1
     resource: /registers/decision-log.md

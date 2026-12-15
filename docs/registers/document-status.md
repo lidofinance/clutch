@@ -6,7 +6,7 @@ status: stable
 review_status: slop
 generated:
   by: process:status-register
-  at: 2026-12-15T23:22:41Z
+  at: 2026-12-15T23:27:30Z
 verified: []
 ---
 
@@ -24,16 +24,16 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [adr/002-decision-and-review-process.md](/adr/002-decision-and-review-process.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
 | [adr/003-agent-operating-model.md](/adr/003-agent-operating-model.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
 | [adr/004-specifications-and-policy-as-data.md](/adr/004-specifications-and-policy-as-data.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
-| [adr/005-account-graph-and-roles.md](/adr/005-account-graph-and-roles.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/006-governance-through-easy-track-factories.md](/adr/006-governance-through-easy-track-factories.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/007-swapping-through-an-orders-account.md](/adr/007-swapping-through-an-orders-account.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/008-funding-through-existing-payments.md](/adr/008-funding-through-existing-payments.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/009-budgets-caps-reporting-and-monitoring.md](/adr/009-budgets-caps-reporting-and-monitoring.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/010-pre-execution-screening.md](/adr/010-pre-execution-screening.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/011-launch-scope.md](/adr/011-launch-scope.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
+| [adr/005-account-graph-and-roles.md](/adr/005-account-graph-and-roles.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/006-governance-through-easy-track-factories.md](/adr/006-governance-through-easy-track-factories.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/007-swapping-through-an-orders-account.md](/adr/007-swapping-through-an-orders-account.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/008-funding-through-existing-payments.md](/adr/008-funding-through-existing-payments.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/009-budgets-caps-reporting-and-monitoring.md](/adr/009-budgets-caps-reporting-and-monitoring.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/010-pre-execution-screening.md](/adr/010-pre-execution-screening.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/011-launch-scope.md](/adr/011-launch-scope.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/012-contributing-with-many-agents.md](/adr/012-contributing-with-many-agents.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
 | [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
-| [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
+| [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded) |
 | [onboarding/guide.md](/onboarding/guide.md) | Guide | slop |  | 2026-11-19 | none |
 | [product/brief.md](/product/brief.md) | Product Brief | slop |  | 2026-12-03 | none |

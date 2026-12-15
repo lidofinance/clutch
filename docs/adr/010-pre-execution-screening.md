@@ -6,7 +6,7 @@ tags: [screening, guard, safe, security]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: 79dfe4a057ba1b5db0d421ec9110d2e31a5c100084a11fa7abcb79c82a594e4f
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: ae0a75bb65bccd3112375aa64b02a7d86be381b40277885174a02bb961e89741
 sources:
   - id: s1
     resource: /registers/decision-log.md
