@@ -6,7 +6,7 @@ tags: [sepolia, testing, zodiac, deployment, process]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-15T23:42:02Z
@@ -16,6 +16,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--the-handover-to-yt-and-the-defi-tech-team-adr-005-to-adr-015-accepted
     sha256: ddda32af97941dde144172d0527984a1d1fa543b5d50ff8d48e6ea149644f01a
+  - by: human:yt
+    at: 2026-12-15T23:45:48Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-015-with-decision-8
+    sha256: 4bb8a3586655f9a12cc8661bb22f77c47a5edf8424e100243b5ba9d2561487d4
 sources:
   - id: s1
     resource: /adr/004-specifications-and-policy-as-data.md

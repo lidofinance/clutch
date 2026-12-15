@@ -6,7 +6,7 @@ status: stable
 review_status: slop
 generated:
   by: process:status-register
-  at: 2026-12-15T23:42:11Z
+  at: 2026-12-15T23:45:48Z
 verified: []
 ---
 
@@ -34,7 +34,7 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [adr/012-contributing-with-many-agents.md](/adr/012-contributing-with-many-agents.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
 | [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
-| [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-15 | human:em (recorded) |
+| [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-15 | human:em (recorded), human:yt (recorded) |
 | [onboarding/guide.md](/onboarding/guide.md) | Guide | slop |  | 2026-11-19 | none |
 | [product/brief.md](/product/brief.md) | Product Brief | slop |  | 2026-12-03 | none |
 | [registers/decision-log.md](/registers/decision-log.md) | Register | slop |  | 2026-12-15 | none |

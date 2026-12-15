@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-15T23:42:02Z
+  at: 2026-12-15T23:45:48Z
 verified: []
 sources:
   - id: s1
@@ -232,6 +232,9 @@ sources:
   - id: s76
     resource: "urn:clutch:interview:2026-12-15-od-171"
     title: YT's decision of OD-171 and YT's correction of its record, 2026-12-15; the transcript is not in the repository
+  - id: s77
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-015"
+    title: YT's instruction to record YT's acceptance of ADR 015, 2026-12-15; the transcript is not in the repository
 ---
 
 # Decision log
@@ -241,6 +244,18 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-15 — YT accepts ADR 015 with decision 8
+
+After the entry below, ADR 015 held decision 8, which records OD-171, and the text that records OD-170. The agent showed YT both changes. YT wrote [s77]:
+
+> I accept ADR 15
+
+Recorded as:
+
+- YT accepts [ADR 015](/adr/015-tests-on-sepolia.md) with the text that records OD-170 and OD-171 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 15" as ADR 015.
+- YT has now accepted each of the 11 ADRs that pull request 80 changed.
 
 ## 2026-12-15 — OD-171: the Hoodi stand tests motions only, and the Sepolia stand takes the treasury factory
 
