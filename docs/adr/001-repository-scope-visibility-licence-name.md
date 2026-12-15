@@ -6,7 +6,7 @@ tags: [repository, licence, visibility, naming]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -39,6 +39,11 @@ verified:
     recorded_by: claude-code/opus-5.5
     ref: /registers/decision-log.md#2026-11-11--adr-001-to-adr-004-verified-after-the-occam-pass-and-a-second-recording-agent
     sha256: c0e9b5cfb4b8c985960edd623f4ac594008bca327e28c5687465a7d71f8120c7
+  - by: human:yt
+    at: 2026-12-15T23:22:42Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-001-after-the-move-of-the-treasury-factory
+    sha256: 391ed2dfa5e62d88a6b2526679ba39511a7987d0f820aeb640ba9ea960620d08
 sources:
   - id: s1
     resource: /registers/decision-log.md

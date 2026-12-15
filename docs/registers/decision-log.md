@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-10T18:56:57Z
+  at: 2026-12-15T23:22:41Z
 verified: []
 sources:
   - id: s1
@@ -220,6 +220,9 @@ sources:
   - id: s70
     resource: "urn:clutch:review:2026-12-10-pull-request-80"
     title: EM's review of pull request 80, 2026-12-10; the text is not in the repository
+  - id: s73
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-001"
+    title: YT's instruction to record YT's acceptance of ADR 001, 2026-12-15; the transcript is not in the repository
 ---
 
 # Decision log
@@ -229,6 +232,18 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-15 — YT accepts ADR 001 after the move of the treasury factory
+
+The entry of 2026-12-10 below says that the move of the treasury factory broke EM's verification of 11 ADRs, and that YT accepts the ADRs that record the move. On 2026-12-15 an agent showed YT what pull request 80 changes in each of the 11 ADRs. YT wrote [s73]:
+
+> I accept ADR 1
+
+Recorded as:
+
+- YT accepts [ADR 001](/adr/001-repository-scope-visibility-licence-name.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 1" as ADR 001. The source is s73, because pull requests 81 and 82 add s71 and s72.
+- ADR 005, 006, 007, 008, 009, 010, 011, 013, 014 and 015 still wait for YT's acceptance.
 
 ## 2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened
 
