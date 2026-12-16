@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-15T23:42:02Z
 verified: []
 sources:
   - id: s1
@@ -128,7 +128,7 @@ The manifest fixture holds the addresses after the switch to the treasury factor
 ## Switch to the treasury factory
 
 The stand still runs Clutch's former `UniversalFactory`. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, is deployed at `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` with the stand's inputs, and its code equals Easy Track's build at the pinned commit [s14]. It is not registered on the mock Easy Track and holds no role.
-Only the stand controller can switch the stand, because it owns the mock Easy Track and test Voting, and test Voting owns the Safes.
+Only the stand controller can switch the stand, because it owns the mock Easy Track and test Voting, and test Voting owns the Safes. After the switch, the stand owner tests the integration with the Zodiac app again. The app's Sepolia workspace shows the stand's setup ([ADR 015](/adr/015-tests-on-sepolia.md) decision 8, OD-171) [s5].
 
 1. Rehearse on a local Anvil fork of Sepolia: start Anvil with `--auto-impersonate`, set `SEPOLIA_RPC=http://127.0.0.1:<port>` and `SEPOLIA_SIGNER=--unlocked`, and run steps 2 to 4 there.
 2. Run `CLUTCH_SEPOLIA=1 just --justfile sepolia.just switch-factory 0x07F2B0ede13A13c808D4ae0Aa0977748630c564F 0x939829A7661a7caEAcBFC393B58FE92872DB95e4`. The script refuses a new factory whose inputs differ from the manifest. It assigns the nine motion roles to the new factory and removes them from the old one, then calls `addEVMScriptFactory` for the new factory and `removeEVMScriptFactory` for the old one.

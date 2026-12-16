@@ -6,7 +6,7 @@ tags: [swaps, cow, orders, emergency, rebalancing]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -16,6 +16,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--the-handover-to-yt-and-the-defi-tech-team-adr-005-to-adr-015-accepted
     sha256: a8d0ca74573c6eed3528539f3d4469325839e163d40ea49250be1fc25b818c26
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: 0569ea1dbd57d7ac4f78b2195db79f518aad44888c506866609d724fedbf1c8e
 sources:
   - id: s1
     resource: /registers/decision-log.md

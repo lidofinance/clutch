@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-10T18:56:57Z
+  at: 2026-12-15T23:45:48Z
 verified: []
 sources:
   - id: s1
@@ -220,6 +220,21 @@ sources:
   - id: s70
     resource: "urn:clutch:review:2026-12-10-pull-request-80"
     title: EM's review of pull request 80, 2026-12-10; the text is not in the repository
+  - id: s73
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-001"
+    title: YT's instruction to record YT's acceptance of ADR 001, 2026-12-15; the transcript is not in the repository
+  - id: s74
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-eight-adrs"
+    title: YT's instruction to record YT's acceptance of ADR 005 and of the other ADRs where only the wording changed, 2026-12-15; the transcript is not in the repository
+  - id: s75
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-013"
+    title: YT's instruction to record YT's acceptance of ADR 013, 2026-12-15; the transcript is not in the repository
+  - id: s76
+    resource: "urn:clutch:interview:2026-12-15-od-171"
+    title: YT's decision of OD-171 and YT's correction of its record, 2026-12-15; the transcript is not in the repository
+  - id: s77
+    resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-015"
+    title: YT's instruction to record YT's acceptance of ADR 015, 2026-12-15; the transcript is not in the repository
 ---
 
 # Decision log
@@ -229,6 +244,72 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-15 — YT accepts ADR 015 with decision 8
+
+After the entry below, ADR 015 held decision 8, which records OD-171, and the text that records OD-170. The agent showed YT both changes. YT wrote [s77]:
+
+> I accept ADR 15
+
+Recorded as:
+
+- YT accepts [ADR 015](/adr/015-tests-on-sepolia.md) with the text that records OD-170 and OD-171 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 15" as ADR 015.
+- YT has now accepted each of the 11 ADRs that pull request 80 changed.
+
+## 2026-12-15 — OD-171: the Hoodi stand tests motions only, and the Sepolia stand takes the treasury factory
+
+After the entry below, YT asked if ADR 015 must say that the Sepolia stand is out of date and that Clutch needs a new stand on Hoodi. The agent answered that the two stands test different things, and that OD-171 holds the question. The agent showed the two options of OD-171 and recommended A. YT wrote [s76]:
+
+> OD-171: Hoodi for governance motion tests, sepolia should be upgraded with a new factory for re-testing integrations
+
+The agent recorded the decision and showed YT the changes. YT corrected the record in Russian. In the agent's translation, YT wrote [s76]:
+
+> let us correct it a little: Sepolia has the integration with the Zodiac UI, and the setup can be seen there, and on Hoodi only a motion is tested
+
+Recorded as:
+
+- OD-171: the stand owner may run a second stand, on Hoodi, to test motions only. The Sepolia stand takes the treasury factory. It keeps the integration with the Zodiac app, where a reader can see the stand's setup ([ADR 015](/adr/015-tests-on-sepolia.md) decision 8).
+- The agent reads "Zodiac UI" as the hosted Zodiac app and its Sepolia workspace, and "re-testing integrations" as a new test of that integration after the stand takes the treasury factory.
+- YT did not name an option. The agent reads YT's words as option A, and so decision 8 carries the conditions of option A: public Hoodi transactions go only through `hoodi.just` and its guards, under the rules of the Sepolia stand.
+- The decision closes OD-171. It does not register the treasury factory on Hoodi's Easy Track; only a Hoodi DAO vote can do that.
+- The decision changes the body of ADR 015, which still waits for YT's acceptance.
+
+## 2026-12-15 — YT accepts ADR 013 after the move of the treasury factory
+
+After the entry below, YT asked what pull request 80 changes in ADR 013. The agent listed the changes: decision 5 names Easy Track's `ExecuteTreasuryRoleTransactions`, a new paragraph says where the factory lives and that the pinned commit is on a branch that Easy Track has not merged, and the size and the gas figures come from Easy Track's build. YT also asked if `test/FactoryMotions.t.sol` belongs in this repository. The agent answered that it does, because it checks the vault's policy and not the factory's own logic. YT wrote [s75]:
+
+> I accept ADR 13
+
+Recorded as:
+
+- YT accepts [ADR 013](/adr/013-one-easy-track-factory.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 13" as ADR 013.
+- ADR 015 still waits for YT's acceptance.
+
+## 2026-12-15 — YT accepts ADR 005 to ADR 011 and ADR 014 after the move of the treasury factory
+
+After the entry below, YT asked what pull request 80 changes in ADR 005. The agent answered that it changes no decision: it replaces "universal factory" with "treasury factory", names Easy Track's `ExecuteTreasuryRoleTransactions`, and adds a source for it. YT wrote [s74]:
+
+> I accept ADR 5 and other ADRs where only wording changed (universal → treasury)
+
+Recorded as:
+
+- YT accepts [ADR 005](/adr/005-account-graph-and-roles.md), [ADR 006](/adr/006-governance-through-easy-track-factories.md), [ADR 007](/adr/007-swapping-through-an-orders-account.md), [ADR 008](/adr/008-funding-through-existing-payments.md), [ADR 009](/adr/009-budgets-caps-reporting-and-monitoring.md), [ADR 010](/adr/010-pre-execution-screening.md), [ADR 011](/adr/011-launch-scope.md) and [ADR 014](/adr/014-funding-by-top-up-motions.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). Each page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry on each page under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The list of the "other ADRs" is the agent's reading. The agent compared each of the 11 ADRs on `main` and in pull request 80. In these eight, pull request 80 changes only the factory's name, the source for it and the page's date. The agent did not count ADR 013 and ADR 015, where pull request 80 also adds facts: where the factory lives, its size, its gas figures, and the switch of the Sepolia stand.
+- ADR 013 and ADR 015 still wait for YT's acceptance.
+
+## 2026-12-15 — YT accepts ADR 001 after the move of the treasury factory
+
+The entry of 2026-12-10 below says that the move of the treasury factory broke EM's verification of 11 ADRs, and that YT accepts the ADRs that record the move. On 2026-12-15 an agent showed YT what pull request 80 changes in each of the 11 ADRs. YT wrote [s73]:
+
+> I accept ADR 1
+
+Recorded as:
+
+- YT accepts [ADR 001](/adr/001-repository-scope-visibility-licence-name.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "ADR 1" as ADR 001. The source is s73, because pull requests 81 and 82 add s71 and s72.
+- ADR 005, 006, 007, 008, 009, 010, 011, 013, 014 and 015 still wait for YT's acceptance.
 
 ## 2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened
 

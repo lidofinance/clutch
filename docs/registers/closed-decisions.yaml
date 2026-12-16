@@ -1306,3 +1306,10 @@
   log:
     - "2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened"
   adr: [ADR-001#d1, ADR-013#d5]
+
+- id: OD-171
+  question: "May the stand owner run a second test stand, on Hoodi?"
+  closed: 2026-12-15
+  log:
+    - "2026-12-15 — OD-171: the Hoodi stand tests motions only, and the Sepolia stand takes the treasury factory"
+  adr: [ADR-015#d8]

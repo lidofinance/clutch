@@ -6,7 +6,7 @@ tags: [scope, assets, launch, lido-lend]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: e2b253403c6c523111a8d30e6f55e67ba529ad885cecfee7bb7b96e189c9e956
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: a7cf7cd22d60f26ca9b36130944d6b667ca4b7ead9df5371c0e05fffaad300f4
 sources:
   - id: s1
     resource: /registers/decision-log.md
