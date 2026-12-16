@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-16T12:15:51Z
+  at: 2026-12-16T12:20:00Z
 verified: []
 sources:
   - id: s1
@@ -23,5 +23,3 @@ EM decides every item until 2026-11-23. From that day, EM or YT decides one, unt
 | ID | Question | Closes in | Agent recommendation | Decides |
 |---|---|---|---|---|
 | OD-168 | What counts as the vault's volume for the guard's threshold, and who reads it? The mandate's text sets a threshold on the volume of a quarter and does not define it. A: the US-dollar value of the orders account's fills in a calendar quarter, read by the orders detector. B: every operator outflow of the Asset Safe in a calendar quarter: deposits, orders and transfers. C: the committee's definition in the mandate's numerical rules. | [ADR 010](/adr/010-pre-execution-screening.md) | A, unless the mandate's numerical rules define it. The fills are on chain, and the orders detector reads them already. Ask the committee whether the quarter is a calendar quarter or a rolling one | EM or YT |
-| OD-172 | Does the enabling vote pay the vault's initial funding? [ADR 014](/adr/014-funding-by-top-up-motions.md) decision 14 says that it does (OD-161). The mandate's forum post says that the vote moves no funds and that the initial top-up is an Easy Track motion. A: follow the post. The vote registers the top-up factories and pays nothing, and the initial funding comes by top-up motions after the vote, as OD-142 chose first. The fork rehearsal's vote loses its payments. B: keep decision 14, and ask the mandate's drafters to correct the post. | [ADR 014](/adr/014-funding-by-top-up-motions.md) | A. The post is the text that LDO holders vote on, and the design worked this way before OD-161 | EM or YT |
-| OD-173 | Is Twyne in the launch scope? [ADR 011](/adr/011-launch-scope.md) decision 16 says that it is not (OD-162). The mandate's forum post lists Twyne among what the vault can use at launch. A: keep the rule of decision 16 and change its words. The mandate authorizes Twyne, the launch policy holds no permission for it, and an onboarding motion adds it after the check against the ban on borrowing. The post treats Lido Lend in the same way. B: build Twyne for launch. Its permissions, monitoring and exits enter the policy of the enabling vote. C: ask the mandate's drafters to take Twyne out of the post's launch list. | [ADR 011](/adr/011-launch-scope.md) | A. It needs no new build before the vote, and the post's list also holds Lido Lend, which a motion adds after launch | EM or YT |

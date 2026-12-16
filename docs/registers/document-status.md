@@ -6,7 +6,7 @@ status: stable
 review_status: slop
 generated:
   by: process:status-register
-  at: 2026-12-16T12:15:51Z
+  at: 2026-12-16T12:23:56Z
 verified: []
 ---
 
@@ -30,16 +30,16 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [adr/008-funding-through-existing-payments.md](/adr/008-funding-through-existing-payments.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/009-budgets-caps-reporting-and-monitoring.md](/adr/009-budgets-caps-reporting-and-monitoring.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
 | [adr/010-pre-execution-screening.md](/adr/010-pre-execution-screening.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
-| [adr/011-launch-scope.md](/adr/011-launch-scope.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/011-launch-scope.md](/adr/011-launch-scope.md) | Decision | human-reviewed | accepted | 2026-12-16 | human:em (recorded), human:yt (recorded) |
 | [adr/012-contributing-with-many-agents.md](/adr/012-contributing-with-many-agents.md) | Decision | human-reviewed | accepted | 2026-11-19 | human:em (recorded) |
-| [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
-| [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-03 | human:em (recorded), human:yt (recorded) |
+| [adr/013-one-easy-track-factory.md](/adr/013-one-easy-track-factory.md) | Decision | human-reviewed | accepted | 2026-12-16 | human:em (recorded), human:yt (recorded) |
+| [adr/014-funding-by-top-up-motions.md](/adr/014-funding-by-top-up-motions.md) | Decision | human-reviewed | accepted | 2026-12-16 | human:em (recorded), human:yt (recorded) |
 | [adr/015-tests-on-sepolia.md](/adr/015-tests-on-sepolia.md) | Decision | human-reviewed | accepted | 2026-12-15 | human:em (recorded), human:yt (recorded) |
 | [onboarding/guide.md](/onboarding/guide.md) | Guide | slop |  | 2026-11-19 | none |
 | [product/brief.md](/product/brief.md) | Product Brief | slop |  | 2026-12-03 | none |
 | [registers/decision-log.md](/registers/decision-log.md) | Register | slop |  | 2026-12-16 | none |
 | [registers/open-decisions.md](/registers/open-decisions.md) | Register | slop |  | 2026-12-16 | none |
-| [registers/parameters.md](/registers/parameters.md) | Register | slop |  | 2026-12-03 | none |
+| [registers/parameters.md](/registers/parameters.md) | Register | slop |  | 2026-12-16 | none |
 | [research/ai-first-practice-2026-09.md](/research/ai-first-practice-2026-09.md) | Research Note | slop |  | 2026-11-11 | none |
 | [research/cfo-feedback-2026-10-13.md](/research/cfo-feedback-2026-10-13.md) | Research Note | slop |  | 2026-11-13 | none |
 | [research/chain-reads-2026-09-30.md](/research/chain-reads-2026-09-30.md) | Research Note | slop |  | 2026-11-11 | none |
@@ -67,10 +67,10 @@ A verifier marked `(recorded)` did not type the entry: an agent recorded it on t
 | [research/universal-factory-prototype-2026-11-05.md](/research/universal-factory-prototype-2026-11-05.md) | Research Note | slop |  | 2026-12-03 | none |
 | [research/zodiac-constellation-2026-10-06.md](/research/zodiac-constellation-2026-10-06.md) | Research Note | slop |  | 2026-11-11 | none |
 | [specs/control-matrix.md](/specs/control-matrix.md) | Specification | slop |  | 2026-12-03 | none |
-| [specs/enabling-vote.md](/specs/enabling-vote.md) | Specification | slop |  | 2026-12-03 | none |
+| [specs/enabling-vote.md](/specs/enabling-vote.md) | Specification | slop |  | 2026-12-16 | none |
 | [specs/hoodi-stand.md](/specs/hoodi-stand.md) | Guide | slop |  | 2026-12-15 | none |
-| [specs/invariants.md](/specs/invariants.md) | Specification | slop |  | 2026-12-03 | none |
-| [specs/lip-draft.md](/specs/lip-draft.md) | Specification | slop |  | 2026-12-03 | none |
+| [specs/invariants.md](/specs/invariants.md) | Specification | slop |  | 2026-12-16 | none |
+| [specs/lip-draft.md](/specs/lip-draft.md) | Specification | slop |  | 2026-12-16 | none |
 | [specs/sepolia-setup-checklist.md](/specs/sepolia-setup-checklist.md) | Guide | slop |  | 2026-12-03 | none |
 | [specs/sepolia-stand.md](/specs/sepolia-stand.md) | Guide | slop |  | 2026-12-15 | none |
 | [specs/specification-policy.md](/specs/specification-policy.md) | Policy | slop |  | 2026-12-03 | none |

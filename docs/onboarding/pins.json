@@ -14,14 +14,14 @@
       }
     },
     "actor:aragon-agent": {
-      "content": "34bb6052f56cb5a6",
+      "content": "007c06699d86ed57",
       "sources": {
         "ADR-005#d28": "3be850a3867549a6",
         "ADR-005#proposed-direction": "e7955e5c8fa970bc",
         "ADR-007#d19": "ed130a5d5abd45f8",
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d8": "959dcab97681ca02",
         "ADR-014#d9": "703c27fe15d7c8e6",
         "INV-038": "8065ecadf33ab689",
@@ -29,7 +29,7 @@
       }
     },
     "actor:aragon-voting": {
-      "content": "3440847ec2fd1a70",
+      "content": "35a0660c1afc0218",
       "sources": {
         "ADR-005#d14": "29c40c35be6f55bc",
         "ADR-005#d28": "3be850a3867549a6",
@@ -45,13 +45,13 @@
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
         "ADR-014#context": "a21355dc7e5ddfc1",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
         "INV-001": "522b561d1b5962a7",
         "INV-021": "cff1c7b770ce4b6e",
         "INV-023": "d443eca50e03bf09",
         "INV-032": "c95bcdd6a436e4d1",
-        "INV-037": "0dc0c9162d30f2f2",
+        "INV-037": "1d276e704ee152d3",
         "OD-107": "e47187405d48c405",
         "doc:docs/research/easy-track-first-2026-11-05.md#easy-track": "8a1e2a0791ae876c",
         "doc:docs/research/easy-track-first-2026-11-05.md#finance-payments-by-aragon-voting": "d3111d69086f5de2"
@@ -81,7 +81,7 @@
         "ADR-007#d17": "1eef5313a16c2b48",
         "ADR-007#d20": "45d13fe690ebfc47",
         "ADR-008#d19": "ab18428eeb49c353",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d7": "5e6c66e8cadd2c76",
         "ADR-014#d9": "703c27fe15d7c8e6",
         "INV-001": "522b561d1b5962a7",
@@ -113,7 +113,7 @@
         "ADR-009#d35": "fff6b8a9c29dbd5b",
         "ADR-009#d36": "ef21a2a943765183",
         "ADR-009#d37": "3b4028475ca01143",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "doc:docs/research/cfo-feedback-2026-10-13.md#prices-under-stress": "d1506f010b33dc24"
       }
     },
@@ -151,9 +151,9 @@
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d8": "959dcab97681ca02",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-010": "435717ec1dd0eaf8",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9",
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59",
         "doc:docs/research/chain-reads-2026-09-30.md#committees": "9b585660acc680d2",
         "runbook:Exit the first-loss shares": "f78e1ecff0a3ff26",
         "runbook:Return assets to the Agent": "94e161dd9e45eb33"
@@ -264,7 +264,7 @@
         "OD-159": "ee9574f72222638a",
         "OD-169": "c6371619da96f9e4",
         "OD-63": "472ba631b85e1195",
-        "doc:docs/registers/open-decisions.md#open-decisions": "d0984c3dacd9f23b"
+        "doc:docs/registers/open-decisions.md#open-decisions": "6e62ee753695ca38"
       }
     },
     "actor:emergency-safe": {
@@ -291,7 +291,7 @@
         "OD-107": "e47187405d48c405",
         "OD-42": "7a12b0de40f9981e",
         "OD-67": "1a0cfc27b5801f7a",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9",
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59",
         "lip:part-6": "763fb3be7f064020",
         "runbook:Raise the motion counter": "ccd5797a95849c07"
       }
@@ -306,7 +306,7 @@
         "ADR-013#d18": "0b0b7a471570f8c5",
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
         "INV-032": "c95bcdd6a436e4d1",
-        "INV-037": "0dc0c9162d30f2f2",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/research/chain-reads-2026-09-30.md#easy-track": "f8ac05a5922cd937",
         "test:test_uf_the_factory_holds_the_motion_roles": "729beda1c4379906"
       }
@@ -326,16 +326,16 @@
       }
     },
     "actor:finance": {
-      "content": "40eaadf4c941d5c3",
+      "content": "7eaa2a860564de0c",
       "sources": {
         "ADR-014#context": "a21355dc7e5ddfc1",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/research/easy-track-first-2026-11-05.md#finance-payments-by-aragon-voting": "d3111d69086f5de2",
-        "lip:part-5": "e8480d2f9e492e48",
+        "lip:part-5": "cd6e40b6a680ae2a",
         "runbook:Top up the vault": "f449d5be935e7b80"
       }
     },
@@ -354,7 +354,7 @@
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d7": "5e6c66e8cadd2c76",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-021": "cff1c7b770ce4b6e",
         "INV-039": "9c48a926411ce5c5",
         "runbook:Burn first-loss Earn shares": "018c41144130e06a",
@@ -370,8 +370,8 @@
         "ADR-014#consequences": "556d077a38986115",
         "ADR-014#d13": "aa14c5649208052f",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/research/funding-registries-2026-10-02.md#how-a-registry-counts": "f25c682cd1cd62e4",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d",
         "runbook:Change a top-up registry": "9860e4dc41b2b754",
@@ -417,7 +417,7 @@
         "ADR-014#d5": "7dd9573bb67cc0be",
         "ADR-014#d6": "e257c721a3c2c159",
         "ADR-014#d7": "5e6c66e8cadd2c76",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-039": "9c48a926411ce5c5",
         "runbook:Run an insurance motion": "aa1ed1783fb59af9"
       }
@@ -432,7 +432,7 @@
         "ADR-009#d22": "4e1abc6aa0f010ab",
         "ADR-009#d25": "ae359947956c3ce2",
         "ADR-009#d42": "5c019c31e204b02e",
-        "ADR-014#proposed-direction": "df0dab8f9e922838"
+        "ADR-014#proposed-direction": "fbb333155b72f1ac"
       }
     },
     "actor:ldo-holders": {
@@ -449,8 +449,8 @@
         "ADR-013#d4": "4a581177926056d0",
         "ADR-014#d13": "aa14c5649208052f",
         "ADR-014#d19": "ba6bf15f973875a6",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9"
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59"
       }
     },
     "actor:lido-earn": {
@@ -463,7 +463,7 @@
         "ADR-011#proposed-direction": "ba82946c009f8f3b",
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d5": "7dd9573bb67cc0be",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "doc:docs/research/legacy-investments-2026-10-05.md#can-the-shares-move": "756ed6c7c5df9ba3",
         "test:test_D3b_earn_deposit_policy_layer": "410dc7bf630395e7"
       }
@@ -483,7 +483,7 @@
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d6": "e257c721a3c2c159",
         "OD-167": "85178a351d9e1e01",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9",
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59",
         "test:test_uf_motion_onboards_an_erc4626_lending_vault": "3089893c00c6b4b2"
       }
     },
@@ -519,13 +519,13 @@
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
         "ADR-014#d19": "ba6bf15f973875a6",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "OD-42": "7a12b0de40f9981e",
         "OD-43": "89305e9b2ce3c652",
         "OD-49": "5258e489baef2bbd",
         "OD-60": "98be3ed0848d05f0",
         "OD-67": "1a0cfc27b5801f7a",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "runbook:Stop an order far below the market": "25ab166f2bd64029",
         "test:test_orders_drill_a_limit_far_below_the_market": "cb1dfbf8a3dc7edb"
       }
@@ -546,7 +546,7 @@
         "ADR-005#d37": "195795e1d720d8b1",
         "ADR-005#d6": "9857ea8ab4ac4455",
         "ADR-005#proposed-direction": "e7955e5c8fa970bc",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-039": "9c48a926411ce5c5",
         "INV-041": "fb4d532ebc4303ed",
         "INV-043": "9d3778e997a59883",
@@ -686,7 +686,7 @@
         "ADR-008#d23": "4217398f07a85d70",
         "ADR-008#proposed-direction": "1cf507e22b6259e4",
         "ADR-014#d10": "02bbd685fc5d5dd4",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-021": "cff1c7b770ce4b6e",
         "doc:docs/research/cfo-feedback-2026-10-13.md#the-first-loss-terms": "1886f5abf041a398",
         "runbook:Exit the first-loss shares": "f78e1ecff0a3ff26"
@@ -739,7 +739,7 @@
         "ADR-009#d14": "a7e2bf1b770cd904",
         "ADR-013#d11": "11f7d51637b6c3bb",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-002": "421f9228ebc4d8c5",
         "INV-003": "ae7570f337217693",
         "INV-008": "f49b10c3cf4a2bcf",
@@ -767,7 +767,7 @@
         "ADR-004#d7": "59b574bbc93df2c8",
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
         "INV-016": "f5b520c7900f6159",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "test:test_roundtrip_events_after_an_emergency_revoke": "623e17c15a1f2441",
         "test:test_roundtrip_events_after_the_enabling_vote": "71c329b985df8ffc",
         "test:test_roundtrip_events_after_the_example_motion": "882f59eaa48c01e9"
@@ -821,25 +821,25 @@
       }
     },
     "actor:top-up-factories": {
-      "content": "e7c404c61ce1390d",
+      "content": "a652ad55be9efd63",
       "sources": {
-        "ADR-014#confirmation": "21e1c1ed1b903dd4",
+        "ADR-014#confirmation": "78677d3aade18369",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "ADR-014#d18": "c4535be19e783dcb",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#d18": "263759883e0b36c5",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/research/funding-registries-2026-10-02.md#re-read-on-2026-11-13": "9ffea37fe4c025e6",
         "runbook:Top up the vault": "f449d5be935e7b80",
         "test:test_topup_one_motion_carries_several_payments": "1264ad6d35df9acf",
         "test:test_topup_only_the_committee_creates_and_only_the_asset_safe_receives": "4b3abef141e5b1da",
         "test:test_topup_stablecoins_from_the_dao_list": "7eca19af97134c59",
-        "test:test_topup_the_enabling_vote_registers_the_factories_and_its_payments_spend_no_limit": "d046be6db3353380"
+        "test:test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions": "a730330234b4522a"
       }
     },
     "actor:treasury-factory": {
-      "content": "cfdd0ebe9063c69c",
+      "content": "46d5837f703ecf6c",
       "sources": {
         "ADR-006#d10": "f5c9f6652fb5a913",
         "ADR-006#d13": "a92c6418bdacb2b4",
@@ -848,7 +848,7 @@
         "ADR-007#d41": "70fba0e86d7a9422",
         "ADR-008#d23": "4217398f07a85d70",
         "ADR-011#d13": "76ad584b72a0c96b",
-        "ADR-013#confirmation": "ad02e743263b9b3d",
+        "ADR-013#confirmation": "aa904fbabe5746d0",
         "ADR-013#consequences": "5e4875660a93534e",
         "ADR-013#d10": "0cdd66d3492e3e8a",
         "ADR-013#d11": "11f7d51637b6c3bb",
@@ -866,7 +866,7 @@
         "INV-033": "deed9eff7d0f63dd",
         "INV-034": "c3ee1dbcf6a9f8b7",
         "INV-035": "7fb928e71c57b017",
-        "INV-037": "0dc0c9162d30f2f2",
+        "INV-037": "1d276e704ee152d3",
         "INV-040": "4287cbff65ba79dc",
         "OD-09": "e03c1d844b7686b5",
         "OD-119": "f77bb5c3f4a8ce31",
@@ -874,10 +874,10 @@
         "OD-135": "f390161f68eab6ee",
         "OD-70": "876544ad4d38df3a",
         "doc:Justfile": "9de9abcf6175234f",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:docs/research/raw-factory-prototype-2026-11-12.md#the-switch-made-on-2026-11-12": "7bf0bcb16c3df40c",
         "doc:docs/specs/hoodi-stand.md#deployment": "26945ceee394572b",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063",
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424",
         "lip:part-4": "8d73e0387a571e75",
         "test:test_MOT_policy_version_fails_the_second_of_two_policy_motions": "c4aceeee12005eb5",
         "test:test_factory_orders_restore_after_an_emergency_stop": "25f0bf41fdafd5dc",
@@ -905,7 +905,7 @@
         "ADR-011#d7": "4f9e402c8d6fdcaf",
         "ADR-014#d15": "58a4827773c9722b",
         "OD-26": "d727860872f935ac",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9"
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59"
       }
     },
     "actor:vendor-guard": {
@@ -1006,7 +1006,7 @@
         "ADR-009#d11": "e03762beae440ac4",
         "ADR-009#d3": "13249590a0e655c3",
         "ADR-009#proposed-direction": "15cd5076f8c4285d",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9"
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59"
       }
     },
     "assumption:branch-rule": {
@@ -1166,7 +1166,7 @@
     "assumption:insurance-one-safe": {
       "content": "2b7534dfc71b98c9",
       "sources": {
-        "ADR-014#confirmation": "21e1c1ed1b903dd4",
+        "ADR-014#confirmation": "78677d3aade18369",
         "ADR-014#consequences": "556d077a38986115",
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d6": "e257c721a3c2c159",
@@ -1193,13 +1193,13 @@
         "ADR-009#d21": "5ec14e74356febf4",
         "ADR-009#d22": "4e1abc6aa0f010ab",
         "ADR-009#reversal-conditions": "c5277f64735fc90a",
-        "ADR-014#proposed-direction": "df0dab8f9e922838"
+        "ADR-014#proposed-direction": "fbb333155b72f1ac"
       }
     },
     "assumption:motions-reviewed": {
       "content": "31537b08b5a19bbf",
       "sources": {
-        "ADR-013#confirmation": "ad02e743263b9b3d",
+        "ADR-013#confirmation": "aa904fbabe5746d0",
         "ADR-013#consequences": "5e4875660a93534e",
         "ADR-013#d10": "0cdd66d3492e3e8a",
         "ADR-013#d11": "11f7d51637b6c3bb",
@@ -1271,7 +1271,7 @@
         "ADR-009#d35": "fff6b8a9c29dbd5b",
         "ADR-009#d36": "ef21a2a943765183",
         "ADR-009#d37": "3b4028475ca01143",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "doc:docs/research/cfo-feedback-2026-10-13.md#prices-under-stress": "d1506f010b33dc24"
       }
     },
@@ -1356,17 +1356,17 @@
       }
     },
     "assumption:top-ups": {
-      "content": "332d376da885daaf",
+      "content": "1bed29a026417be8",
       "sources": {
         "ADR-005#d28": "3be850a3867549a6",
         "ADR-009#d48": "fc7368f6c455e85d",
-        "ADR-014#confirmation": "21e1c1ed1b903dd4",
+        "ADR-014#confirmation": "78677d3aade18369",
         "ADR-014#consequences": "556d077a38986115",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#d18": "c4535be19e783dcb",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#d18": "263759883e0b36c5",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d"
       }
     },
@@ -1562,7 +1562,7 @@
       }
     },
     "flow:enabling-vote": {
-      "content": "c5ef1eb33510f175",
+      "content": "d83a0134e0751367",
       "sources": {
         "ADR-004#d14": "c08eee15b2ce433e",
         "ADR-005#d28": "3be850a3867549a6",
@@ -1579,18 +1579,18 @@
         "ADR-013#d6": "d86960b18b870814",
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
-        "ADR-014#d18": "c4535be19e783dcb",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
+        "ADR-014#d18": "263759883e0b36c5",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-022": "6a7703bdf5dc8a25",
         "INV-023": "d443eca50e03bf09",
         "INV-032": "c95bcdd6a436e4d1",
-        "INV-037": "0dc0c9162d30f2f2",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "INV-037": "1d276e704ee152d3",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:docs/research/easy-track-first-2026-11-05.md#easy-track": "8a1e2a0791ae876c",
         "doc:docs/research/enabling-vote-rehearsal-2026-10-15.md#the-vote-that-fits": "d787e84a74b83f64",
         "doc:docs/specs/enabling-vote.md#before-the-vote": "763f6a86dd29eae1",
-        "doc:docs/specs/enabling-vote.md#the-vote": "c8b7542f4db81556"
+        "doc:docs/specs/enabling-vote.md#the-vote": "4fc0effbfa770d50"
       }
     },
     "flow:financial-incident": {
@@ -1639,7 +1639,7 @@
         "ADR-009#proposed-direction": "15cd5076f8c4285d",
         "ADR-013#d5": "8c41f4f4f944036f",
         "ADR-014#d10": "02bbd685fc5d5dd4",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-021": "cff1c7b770ce4b6e",
         "doc:docs/research/cfo-feedback-2026-10-13.md#the-first-loss-terms": "1886f5abf041a398",
         "runbook:Burn first-loss Earn shares": "018c41144130e06a",
@@ -1677,7 +1677,7 @@
         "ADR-014#d5": "7dd9573bb67cc0be",
         "ADR-014#d6": "e257c721a3c2c159",
         "ADR-014#d7": "5e6c66e8cadd2c76",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-039": "9c48a926411ce5c5",
         "runbook:Run an insurance motion": "aa1ed1783fb59af9",
         "test:test_fund_create_and_payout_by_motion": "530dc15b537bf675",
@@ -1697,7 +1697,7 @@
         "ADR-009#d36": "ef21a2a943765183",
         "ADR-009#d42": "5c019c31e204b02e",
         "ADR-009#d47": "233065a7e2d87c76",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "lip:part-9": "98b8dbf5cf272909"
       }
     },
@@ -1774,7 +1774,7 @@
         "ADR-013#d18": "0b0b7a471570f8c5",
         "ADR-013#d8": "892caa6feedd6d5c",
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-008": "f49b10c3cf4a2bcf",
         "INV-040": "4287cbff65ba79dc",
         "OD-118": "d2b6f490ade1912e",
@@ -1851,7 +1851,7 @@
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d8": "959dcab97681ca02",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-002": "421f9228ebc4d8c5",
         "INV-038": "8065ecadf33ab689",
         "runbook:Move the operator role to another Safe": "50825801066519e8",
@@ -1861,16 +1861,16 @@
       }
     },
     "flow:roadmap": {
-      "content": "6dd8079746a2a781",
+      "content": "355fe571032de73c",
       "sources": {
         "ADR-007#d40": "ad7a59fdc6327c57",
         "OD-140": "aa5efa92bc1e1404",
         "OD-146": "294ed5d8c6624fb8",
         "OD-160": "42361a52284f0831",
-        "OD-161": "659915514424d599",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "OD-172": "0f68e0e1c8cded1a",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:ROADMAP.md#standing-gates": "28af477f670c7c63",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063"
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424"
       }
     },
     "flow:rule-change": {
@@ -1883,7 +1883,7 @@
       }
     },
     "flow:seed": {
-      "content": "1542e346285adbbb",
+      "content": "7902b25893e41c06",
       "sources": {
         "ADR-005#d32": "c96587fa96f8d374",
         "ADR-008#d13": "464731ba2429d173",
@@ -1891,17 +1891,17 @@
         "ADR-008#d21": "455c701da7ca670c",
         "ADR-008#d23": "4217398f07a85d70",
         "ADR-008#proposed-direction": "1cf507e22b6259e4",
-        "ADR-014#confirmation": "21e1c1ed1b903dd4",
+        "ADR-014#confirmation": "78677d3aade18369",
         "ADR-014#d10": "02bbd685fc5d5dd4",
-        "ADR-014#d14": "b46bc1279f7adad4",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-021": "cff1c7b770ce4b6e",
-        "INV-037": "0dc0c9162d30f2f2",
-        "OD-161": "659915514424d599",
-        "doc:docs/specs/enabling-vote.md#the-vote": "c8b7542f4db81556",
+        "INV-037": "1d276e704ee152d3",
+        "OD-172": "0f68e0e1c8cded1a",
+        "doc:docs/specs/enabling-vote.md#the-vote": "4fc0effbfa770d50",
         "runbook:Burn first-loss Earn shares": "018c41144130e06a",
         "runbook:Move the legacy Earn shares": "6b3aa872aea11037",
-        "test:test_topup_the_enabling_vote_registers_the_factories_and_its_payments_spend_no_limit": "d046be6db3353380"
+        "test:test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions": "a730330234b4522a"
       }
     },
     "flow:signer-rotation": {
@@ -1998,17 +1998,17 @@
         "ADR-014#d13": "aa14c5649208052f",
         "ADR-014#d15": "58a4827773c9722b",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#d17": "5ac88188010ae54d",
-        "ADR-014#d18": "c4535be19e783dcb",
+        "ADR-014#d17": "987da0bd65c4505b",
+        "ADR-014#d18": "263759883e0b36c5",
         "ADR-014#d19": "ba6bf15f973875a6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "OD-122": "d413fc6b73e23904",
         "OD-144": "064e06b52ca47367",
         "OD-163": "99f15c89b99a2ced",
         "OD-62": "400e7af0365218b3",
         "OD-84": "ae67f361ef873514",
-        "lip:part-5": "e8480d2f9e492e48",
+        "lip:part-5": "cd6e40b6a680ae2a",
         "runbook:Top up the vault": "f449d5be935e7b80"
       }
     },
@@ -2051,7 +2051,7 @@
       }
     },
     "mandate:assets": {
-      "content": "69fb2fc42550909e",
+      "content": "2c747050d68a8060",
       "sources": {
         "ADR-005#d31": "1a6ee063a2885483",
         "ADR-006#context": "976d158652125705",
@@ -2065,7 +2065,7 @@
         "ADR-011#d1": "ee176366fc02ee5d",
         "ADR-011#d13": "76ad584b72a0c96b",
         "ADR-011#d15": "fada21c19b40c412",
-        "ADR-011#d16": "194bf002b3b9f279",
+        "ADR-011#d16": "f499cdffb329b6d2",
         "ADR-011#d2": "39039cb847551195",
         "ADR-011#d3": "48a13979696b7941",
         "ADR-011#d7": "4f9e402c8d6fdcaf",
@@ -2076,7 +2076,7 @@
         "INV-004": "4b58877b8a24ea94",
         "INV-015": "dd74f9efad6062d9",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "lip:part-8": "db13398f2e9c4986"
       }
     },
@@ -2114,7 +2114,7 @@
         "ADR-010#d23": "809435a2a11291b1",
         "OD-167": "85178a351d9e1e01",
         "OD-90": "af580b9b5b6eb1c1",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:docs/specs/control-matrix.md#control-matrix": "ede7c08a1f5acb1d"
       }
     },
@@ -2132,7 +2132,7 @@
         "INV-038": "8065ecadf33ab689",
         "doc:docs/product/brief.md#the-system": "9f2ed75d85e433d5",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "doc:docs/specs/lip-draft.md#simple-summary": "87298488de1a8eea"
       }
     },
@@ -2155,14 +2155,14 @@
         "OD-65": "657ac19a52a5cd2a",
         "OD-90": "af580b9b5b6eb1c1",
         "doc:ROADMAP.md#standing-gates": "28af477f670c7c63",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "lip:part-6": "763fb3be7f064020",
         "runbook:Restart after a stop": "254e9e349fd65fd0",
         "runbook:Return assets to the Agent": "94e161dd9e45eb33"
       }
     },
     "mandate:funding": {
-      "content": "8d71cb47274c8eb7",
+      "content": "b49c40d24a97d7c9",
       "sources": {
         "ADR-008#d13": "464731ba2429d173",
         "ADR-008#d32": "7d3fb9153eb7efa5",
@@ -2172,18 +2172,18 @@
         "ADR-009#d48": "fc7368f6c455e85d",
         "ADR-009#proposed-direction": "15cd5076f8c4285d",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "ADR-014#d18": "c4535be19e783dcb",
+        "ADR-014#d18": "263759883e0b36c5",
         "ADR-014#d19": "ba6bf15f973875a6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
-        "OD-161": "659915514424d599",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "OD-164": "746a6c99f775dfc6",
+        "OD-172": "0f68e0e1c8cded1a",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "runbook:Top up the vault": "f449d5be935e7b80",
-        "test:test_topup_the_enabling_vote_registers_the_factories_and_its_payments_spend_no_limit": "d046be6db3353380"
+        "test:test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions": "a730330234b4522a"
       }
     },
     "mandate:insurance": {
@@ -2212,12 +2212,12 @@
         "ADR-008#d32": "7d3fb9153eb7efa5",
         "ADR-008#proposed-direction": "1cf507e22b6259e4",
         "ADR-014#d10": "02bbd685fc5d5dd4",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-021": "cff1c7b770ce4b6e",
         "OD-42": "7a12b0de40f9981e",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "runbook:Burn first-loss Earn shares": "018c41144130e06a",
         "runbook:Move the legacy Earn shares": "6b3aa872aea11037"
       }
@@ -2240,9 +2240,9 @@
         "ADR-009#d44": "324f8e302d5ed81a",
         "ADR-009#d47": "233065a7e2d87c76",
         "ADR-009#d48": "fc7368f6c455e85d",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "OD-163": "99f15c89b99a2ced",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343",
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a",
         "lip:part-9": "98b8dbf5cf272909"
       }
     },
@@ -2274,7 +2274,7 @@
         "OD-160": "42361a52284f0831",
         "OD-168": "2537845fa25ba37e",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d",
-        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "ce0d95eaacd27343"
+        "doc:docs/specs/enabling-vote.md#the-mandates-owed-text": "c5885790fd011b8a"
       }
     },
     "mandate:swaps": {
@@ -2314,7 +2314,7 @@
         "ADR-005#proposed-direction": "e7955e5c8fa970bc",
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d7": "5e6c66e8cadd2c76",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "INV-039": "9c48a926411ce5c5"
       }
     },
@@ -2326,7 +2326,7 @@
         "ADR-007#d41": "70fba0e86d7a9422",
         "INV-023": "d443eca50e03bf09",
         "INV-040": "4287cbff65ba79dc",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:docs/research/orders-motion-roles-2026-11-08.md#what-was-built": "b55a3860d83f3375"
       }
     },
@@ -2388,7 +2388,7 @@
         "ADR-007#proposed-direction": "9c82527e2db8dab1",
         "ADR-013#consequences": "5e4875660a93534e",
         "ADR-013#d5": "8c41f4f4f944036f",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063"
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424"
       }
     },
     "quiz:operator-threshold": {
@@ -2397,7 +2397,7 @@
         "ADR-005#context": "cd990aec3cedd7de",
         "ADR-005#d24": "b2fc0e6aad2ceabf",
         "ADR-005#d31": "1a6ee063a2885483",
-        "doc:docs/registers/parameters.md#parameters": "c1fb5460aff498a9"
+        "doc:docs/registers/parameters.md#parameters": "a68b15cfb3695f59"
       }
     },
     "quiz:outside-transfer": {
@@ -2435,14 +2435,14 @@
       }
     },
     "reuse:aragon-finance": {
-      "content": "39a59d5a34979874",
+      "content": "10973929782b048c",
       "sources": {
         "ADR-014#consequences": "556d077a38986115",
         "ADR-014#context": "a21355dc7e5ddfc1",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "INV-037": "0dc0c9162d30f2f2",
+        "INV-037": "1d276e704ee152d3",
         "doc:docs/research/easy-track-first-2026-11-05.md#finance-payments-by-aragon-voting": "d3111d69086f5de2"
       }
     },
@@ -2478,9 +2478,9 @@
         "ADR-014#d13": "aa14c5649208052f",
         "ADR-014#d15": "58a4827773c9722b",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#options-considered": "45dafa74f3e3e28d",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2"
+        "ADR-014#options-considered": "966f25d87067e9c7",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3"
       }
     },
     "reuse:runbooks-and-drills": {
@@ -2626,7 +2626,7 @@
       "content": "1c70c4232c53c822",
       "sources": {
         "ADR-009#d19": "eaba0e39b729a312",
-        "ADR-014#proposed-direction": "df0dab8f9e922838"
+        "ADR-014#proposed-direction": "fbb333155b72f1ac"
       }
     },
     "reuse:the-round-trip-check": {
@@ -2662,7 +2662,7 @@
       "sources": {
         "ADR-006#d1": "e24a77f5d3529601",
         "ADR-007#d41": "70fba0e86d7a9422",
-        "ADR-013#confirmation": "ad02e743263b9b3d",
+        "ADR-013#confirmation": "aa904fbabe5746d0",
         "ADR-013#consequences": "5e4875660a93534e",
         "ADR-013#d10": "0cdd66d3492e3e8a",
         "ADR-013#d11": "11f7d51637b6c3bb",
@@ -2671,7 +2671,7 @@
         "ADR-013#d6": "d86960b18b870814",
         "INV-032": "c95bcdd6a436e4d1",
         "doc:docs/specs/hoodi-stand.md#flow": "ca261c8b702e28a1",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063",
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424",
         "lip:part-4": "8d73e0387a571e75"
       }
     },
@@ -2788,7 +2788,7 @@
       }
     },
     "rfp:beyond": {
-      "content": "9930c589597b3776",
+      "content": "a5ca8af1aff9b658",
       "sources": {
         "ADR-008#d26": "0e33f467a9e52517",
         "ADR-009#d13": "b1d0bba2803e8e51",
@@ -2804,9 +2804,9 @@
         "ADR-014#consequences": "556d077a38986115",
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "ADR-014#d18": "c4535be19e783dcb",
+        "ADR-014#d18": "263759883e0b36c5",
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d5": "7dd9573bb67cc0be",
         "ADR-014#d6": "e257c721a3c2c159",
@@ -2815,7 +2815,7 @@
         "ADR-014#d9": "703c27fe15d7c8e6",
         "INV-008": "f49b10c3cf4a2bcf",
         "INV-012": "c4d0c6813a3d25aa",
-        "INV-037": "0dc0c9162d30f2f2",
+        "INV-037": "1d276e704ee152d3",
         "INV-038": "8065ecadf33ab689",
         "INV-039": "9c48a926411ce5c5",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d"
@@ -2856,7 +2856,7 @@
       }
     },
     "rfp:governance": {
-      "content": "f287cd52f350f430",
+      "content": "082bf0efeadf4054",
       "sources": {
         "ADR-004#d14": "c08eee15b2ce433e",
         "ADR-005#context": "cd990aec3cedd7de",
@@ -2878,7 +2878,7 @@
         "ADR-010#d22": "cf866e400cc392c6",
         "ADR-010#d24": "a933a29498c7fe8b",
         "ADR-010#proposed-direction": "d720629cd64e67bf",
-        "ADR-013#confirmation": "ad02e743263b9b3d",
+        "ADR-013#confirmation": "aa904fbabe5746d0",
         "ADR-013#consequences": "5e4875660a93534e",
         "ADR-013#context": "3f4bbb1592487bf1",
         "ADR-013#d10": "0cdd66d3492e3e8a",
@@ -2891,7 +2891,7 @@
         "ADR-013#d6": "d86960b18b870814",
         "ADR-013#options-considered": "7950a8cce22ca44f",
         "ADR-013#proposed-direction": "a50f0b43676f71d8",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "INV-001": "522b561d1b5962a7",
         "INV-004": "4b58877b8a24ea94",
         "INV-025": "c2dae715388739ef",
@@ -2903,11 +2903,11 @@
         "OD-134": "0473d03f95cb9368",
         "OD-70": "876544ad4d38df3a",
         "OD-73": "9d849bfba1bf1f15",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
         "doc:docs/research/request-for-solution-2026-10-07.md#governance-and-easy-track": "c7546b67ba29bb6e",
-        "doc:docs/specs/enabling-vote.md#the-vote": "c8b7542f4db81556",
+        "doc:docs/specs/enabling-vote.md#the-vote": "4fc0effbfa770d50",
         "doc:docs/specs/hoodi-stand.md#flow": "ca261c8b702e28a1",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063",
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424",
         "doc:script/DeployDryRun.s.sol": "8630b17e492201ae",
         "lip:part-4": "8d73e0387a571e75",
         "test:test_D2_direct_DAO_path": "2ab5f51aa0ff7ba0"
@@ -2972,7 +2972,7 @@
         "ADR-009#d42": "5c019c31e204b02e",
         "ADR-009#d44": "324f8e302d5ed81a",
         "ADR-009#proposed-direction": "15cd5076f8c4285d",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
         "doc:docs/research/request-for-solution-2026-10-07.md#net-asset-value": "7ac4d4e76fc20c74",
         "doc:docs/specs/control-matrix.md#the-matrix": "45e054b74d26bb7d"
       }
@@ -3116,26 +3116,26 @@
         "ADR-014#d13": "aa14c5649208052f",
         "OD-96": "5c2651c7700a84ad",
         "doc:README.md#status": "9bfd63d542673bd2",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063"
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5",
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424"
       }
     },
     "scene:money-in-money-back": {
-      "content": "1c47c1bdcd398030",
+      "content": "c46904b6dcf3a591",
       "sources": {
         "ADR-008#d32": "7d3fb9153eb7efa5",
         "ADR-008#d34": "06aa4a9859e5c470",
         "ADR-014#d10": "02bbd685fc5d5dd4",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
-        "ADR-014#d18": "c4535be19e783dcb",
+        "ADR-014#d18": "263759883e0b36c5",
         "ADR-014#d4": "d911a75134936e28",
         "ADR-014#d7": "5e6c66e8cadd2c76",
         "ADR-014#d8": "959dcab97681ca02",
         "ADR-014#d9": "703c27fe15d7c8e6",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "INV-038": "8065ecadf33ab689",
         "INV-039": "9c48a926411ce5c5"
       }
@@ -3235,7 +3235,7 @@
       }
     },
     "term:aragon-agent": {
-      "content": "15988e311a510839",
+      "content": "1f468dc9f172ff26",
       "sources": {
         "ADR-005#d28": "3be850a3867549a6",
         "ADR-005#proposed-direction": "e7955e5c8fa970bc",
@@ -3243,7 +3243,7 @@
         "ADR-007#d20": "45d13fe690ebfc47",
         "ADR-008#d19": "ab18428eeb49c353",
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d8": "959dcab97681ca02"
       }
     },
@@ -3394,7 +3394,7 @@
       }
     },
     "term:enabling-vote": {
-      "content": "1665cabd83bafb60",
+      "content": "c74a70ad9a85121c",
       "sources": {
         "ADR-004#d14": "c08eee15b2ce433e",
         "ADR-005#d32": "c96587fa96f8d374",
@@ -3402,8 +3402,8 @@
         "ADR-010#d22": "cf866e400cc392c6",
         "ADR-010#proposed-direction": "d720629cd64e67bf",
         "ADR-013#d6": "d86960b18b870814",
-        "ADR-014#d14": "b46bc1279f7adad4",
-        "doc:docs/specs/enabling-vote.md#the-vote": "c8b7542f4db81556"
+        "ADR-014#d14": "8d0caef11b6b3e3e",
+        "doc:docs/specs/enabling-vote.md#the-vote": "4fc0effbfa770d50"
       }
     },
     "term:fail-closed": {
@@ -3455,8 +3455,8 @@
       "sources": {
         "ADR-014#d13": "aa14c5649208052f",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#proposed-direction": "df0dab8f9e922838",
-        "INV-037": "0dc0c9162d30f2f2",
+        "ADR-014#proposed-direction": "fbb333155b72f1ac",
+        "INV-037": "1d276e704ee152d3",
         "runbook:Change a top-up registry": "9860e4dc41b2b754"
       }
     },
@@ -3493,7 +3493,7 @@
       "sources": {
         "ADR-009#d3": "13249590a0e655c3",
         "ADR-009#proposed-direction": "15cd5076f8c4285d",
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30"
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5"
       }
     },
     "term:mandate-size": {
@@ -3546,7 +3546,7 @@
     "term:open-decision": {
       "content": "c96ba21de127cccb",
       "sources": {
-        "doc:docs/registers/open-decisions.md#open-decisions": "d0984c3dacd9f23b"
+        "doc:docs/registers/open-decisions.md#open-decisions": "6e62ee753695ca38"
       }
     },
     "term:orders-account": {
@@ -3648,7 +3648,7 @@
     "term:snapshot-vote": {
       "content": "9332ee88a0ee2d95",
       "sources": {
-        "doc:ROADMAP.md#roadmap": "d8fc1a852cff8b30"
+        "doc:ROADMAP.md#roadmap": "044960b40f68b9b5"
       }
     },
     "term:susds": {
@@ -3677,13 +3677,13 @@
       }
     },
     "term:top-up-motion": {
-      "content": "4ed6f809597fa0e8",
+      "content": "07dd5d3f0419d438",
       "sources": {
         "ADR-014#d13": "aa14c5649208052f",
-        "ADR-014#d14": "b46bc1279f7adad4",
+        "ADR-014#d14": "8d0caef11b6b3e3e",
         "ADR-014#d15": "58a4827773c9722b",
         "ADR-014#d16": "64eb8e4b6ffcc867",
-        "ADR-014#d18": "c4535be19e783dcb",
+        "ADR-014#d18": "263759883e0b36c5",
         "runbook:Top up the vault": "f449d5be935e7b80"
       }
     },
@@ -3699,7 +3699,7 @@
         "ADR-013#d8": "892caa6feedd6d5c",
         "INV-032": "c95bcdd6a436e4d1",
         "doc:docs/specs/hoodi-stand.md#flow": "ca261c8b702e28a1",
-        "doc:docs/specs/invariants.md#invariants": "d85bf7c599dba063"
+        "doc:docs/specs/invariants.md#invariants": "a851e1db4844a424"
       }
     },
     "term:treasury-share": {

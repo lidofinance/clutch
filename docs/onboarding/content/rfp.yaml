@@ -92,7 +92,7 @@ sections:
         sources: ["ADR-005#context", "ADR-005#proposed-direction", "test:test_D2_direct_DAO_path"]
       - asked: "The complete initial configuration is in place before ownership passes to the DAO, so no separate setup-only vote is needed."
         verdict: changed
-        clutch: "Ownership never passes. The [[enabling vote]] approves the Safe batches that configure the vault, registers the treasury factory and the two top-up factories, and pays the initial funding, so no setup-only vote is needed."
+        clutch: "Ownership never passes. The [[enabling vote]] approves the Safe batches that configure the vault, and registers the treasury factory and the two top-up factories, so no setup-only vote is needed. Top-up motions pay the initial funding after it."
         why: "The Asset Safe is created with Aragon Voting as its only owner, so only the DAO can configure the vault."
         sources: ["ADR-004#d14", "ADR-010#d22", "ADR-010#proposed-direction", "ADR-013#d6", "ADR-014#d14",
           "INV-001", "ADR-005#d32", "doc:script/DeployDryRun.s.sol",
@@ -269,7 +269,7 @@ sections:
     title: What the RFP did not cover
     items: []
     added:
-      - text: "Funding: the enabling vote pays the initial funding, and a [[top-up motion]] pays each funding after it, within a limit for each three months."
+      - text: "Funding: a [[top-up motion]] pays each funding, the initial funding included, within a limit for each three months."
         why: "The committee expects regular top-ups, so a vote for each would cost too much. The top-up factories are Lido's existing code in new instances."
         sources: ["ADR-014#d13", "ADR-014#d14", "ADR-014#d15", "ADR-014#d18", "INV-037"]
       - text: "Insurance: funds for earnETH, earnUSD and Lido Lend, built in at launch and unused before a Snapshot approves the insurance framework. Their money comes from the Asset Safe by motion, and every burn and payout is a motion."

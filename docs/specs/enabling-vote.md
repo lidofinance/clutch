@@ -1,13 +1,13 @@
 ---
 type: Specification
 title: The enabling vote
-description: Prerequisites and the mandate's owed text, direct Aragon Voting items without Dual Governance, the initial funding by the vote's payments, post-vote actions, the few changes that still need a vote, and the full rehearsal still owed.
+description: Prerequisites and the mandate's owed text, direct Aragon Voting items without Dual Governance, the initial funding by top-up motions after the vote, post-vote actions, the few changes that still need a vote, and the full rehearsal still owed.
 tags: [governance, enabling-vote, deployment, specs]
 status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-16T10:24:25Z
 verified: []
 sources:
   - id: s1
@@ -52,6 +52,9 @@ sources:
   - id: s15
     resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/script/DeployExecuteTreasuryRoleTransactions.s.sol"
     title: Easy Track — DeployExecuteTreasuryRoleTransactions at 408ce09
+  - id: s16
+    resource: "https://research.lido.fi/t/active-treasury-management-mandate/12238"
+    title: Active Treasury Management Mandate — the mandate's forum post of 2026-11-30, section 5, where the on-chain vote registers the Easy Track channels and the initial top-up goes through Easy Track
 ---
 
 # The enabling vote
@@ -74,8 +77,8 @@ EM named the mandate's text of 2026-11-19 the source of truth, and the design fo
 
 - **Screening.** One rule for the guard: it is set when the vault's volume in a quarter passes the threshold. The go-live condition, the table of guardrails and the list of control layers must say the same. They must not say that screening holds a limit or an order's price before the guard is set (OD-160). The text defines the volume and its quarter (OD-168).
 - **Monitoring.** Monitoring runs from go-live, and not from the volume threshold ([ADR 010](/adr/010-pre-execution-screening.md)).
-- **Funding.** The enabling vote pays the initial funding from the treasury. The holder's signers move the Earn positions after the vote; the vote cannot. The text must not say that every funding is a top-up motion, and a test with real funds cannot come before the vote (OD-161).
-- **Twyne.** It leaves the launch list and comes by a later onboarding motion (OD-162).
+- **Funding.** The text owes nothing. The forum post says that the on-chain vote registers the Easy Track channels and that the initial top-up goes through Easy Track, and the design follows it (OD-172) [s16]. The holder's signers move the Earn positions after the vote; the vote cannot.
+- **Twyne.** The text owes nothing. The forum post lists Twyne among what the vault can use at launch, and the design reads the list as an authorization: the launch policy holds no permission for Twyne, and a later onboarding motion adds it (OD-162, OD-173) [s16].
 - **The fifth signer.** The sentence names the class: a Lido Labs engineering contributor who is a member of neither body (OD-65).
 - **Reporting.** The runway reading needs the DAO's operating expenses, so not every line of a report can be rebuilt from on-chain data (OD-163).
 
@@ -85,7 +88,7 @@ The forum post carries the emergency section and the controls: the emergency Saf
 
 ## The vote
 
-Aragon Voting runs the Easy Track and payment items itself. It holds Easy Track's admin role and Finance's payment permission, which has no parameters [s12]. For the vault's Safes, which it owns (OD-73), it approves the hash of each Safe batch, and anyone executes the batches after the vote (OD-92) [s9]. No item passes Dual Governance, because none needs the Aragon Agent to act [s1][s12].
+Aragon Voting runs the Easy Track items itself, with Easy Track's admin role [s12]. The vote holds no payment item (OD-172). For the vault's Safes, which it owns (OD-73), it approves the hash of each Safe batch, and anyone executes the batches after the vote (OD-92) [s9]. No item passes Dual Governance, because none needs the Aragon Agent to act [s1][s12].
 
 ### Easy Track
 
@@ -94,8 +97,8 @@ Aragon Voting runs the Easy Track and payment items itself. It holds Easy Track'
 
 ### The initial funding
 
-- The vote pays the initial funding: one call of Finance's `newImmediatePayment` for each token, from the treasury to the Asset Safe, in the amounts of the attested computation. The payments pass no top-up registry and no objection window (OD-161) [s11][s12].
-- The funds reach the Asset Safe before the Safe batches run. Until then the Safe has no module, and only Aragon Voting, its owner, can move them [s2].
+- The vote pays nothing (OD-172) [s11][s16].
+- After the vote is enacted and the Safe batches ran, the committee's Safe creates the motions of the initial funding, one for each top-up factory that it uses, in the amounts of the attested computation. Anyone enacts them after the objection window. Each motion spends its registry's limit and passes the gates of a top-up (OD-142, OD-144) [s11].
 - The vote does not move the Earn positions. The Growth Committee's Safe transfers them after the vote [s5].
 
 ### The vault's Safes
@@ -108,12 +111,12 @@ Each Safe's changes form one or more batches. The vote approves the hash of each
 
 ### Order
 
-The vote's items run when it executes, about five days after it starts: the registration of the three factories, and the payments of the initial funding. Then anyone sends the Safe batches, in each Safe's nonce order. The committee's Safe creates motions only after the batches ran. Monitoring warns when few of Easy Track's shared open-motion slots are free (OD-94) [s9].
+The vote's items run when it executes, about five days after it starts: the registration of the three factories. Then anyone sends the Safe batches, in each Safe's nonce order. The committee's Safe creates motions only after the batches ran: first the motions of the initial funding, which pay the Asset Safe after the objection window. Monitoring warns when few of Easy Track's shared open-motion slots are free (OD-94) [s9].
 
 ## After the vote, without another vote
 
 - Anyone sends the Safe batches that the vote approved (OD-92) [s9].
-- The committee's Safe creates a top-up motion when the vault needs more funding, within the gates of a top-up (OD-140, OD-144) [s11].
+- The committee's Safe creates the motions of the initial funding, and later a top-up motion when the vault needs more funding, within the gates of a top-up (OD-140, OD-144, OD-172) [s11].
 - The Growth Committee's Safe moves the first-loss shares to the first-loss Safe [s5].
 - Lido Lend joins by an onboarding motion of the treasury factory, and an insurance fund for it by another motion, after a Snapshot approves the insurance framework (OD-102, OD-107, OD-167) [s10][s11].
 - The owners of the committee's Safe set the screening guard on it when the vault's volume passes the mandate's threshold, and the Zodiac UI requests the vendor's approval from that moment (OD-83, OD-121, OD-160) [s7].
@@ -125,11 +128,11 @@ The vote's items run when it executes, about five days after it starts: the regi
 
 ## The full rehearsal
 
-The fork suite rehearses the vote with the treasury factory and the two top-up factories, the initial funding and a later top-up (`test/EnablingVoteRehearsal.t.sol`, `test/TopUps.t.sol`). Before the vote starts, the full vote is rehearsed at a recent block [s9][s10][s11]:
+The fork suite rehearses the vote with the treasury factory and the two top-up factories, the initial funding by two top-up motions and a later top-up (`test/EnablingVoteRehearsal.t.sol`, `test/TopUps.t.sol`). Before the vote starts, the full vote is rehearsed at a recent block [s9][s10][s11]:
 
 1. **Policy still owed.** The onboarding motion of Lido Lend's lender vault, against the deployed vault (OD-132, OD-133); the fork suite runs it against a stand-in.
 2. **Deployment.** The script deploys the three Safes, the emergency Safe, the four modifiers and the factory.
 3. **The vote.** The registration of the three factories, and one approved hash for each Safe batch. The batch builder keeps each batch under the gas and size limits that the rehearsal set.
-4. **The run.** The vote's gas when it starts and when it executes; each batch's gas against EIP-7825 and its size against the transaction pool's limit. The initial funding in the Asset Safe after the vote. Then the first motions against the live Easy Track: a top-up; an onboarding; a budget; a token for the orders account, on both sides; an insurance fund, created and given money from the Asset Safe, and a payout to its pinned address; a first-loss redemption paid to the Asset Safe; the operator's return to the Aragon Agent; and the switch, the counter, a restart motion and the restore of the orders account. The run reads Easy Track's free motion slots at the block.
+4. **The run.** The vote's gas when it starts and when it executes; each batch's gas against EIP-7825 and its size against the transaction pool's limit. Then the first motions against the live Easy Track: the motions of the initial funding, and the initial funding in the Asset Safe; a later top-up; an onboarding; a budget; a token for the orders account, on both sides; an insurance fund, created and given money from the Asset Safe, and a payout to its pinned address; a first-loss redemption paid to the Asset Safe; the operator's return to the Aragon Agent; and the switch, the counter, a restart motion and the restore of the orders account. The run reads Easy Track's free motion slots at the block.
 5. **Chain checks.** INV-032, the factory's registration, and INV-037, no Easy Track registry that lists a vault Safe; and the holders of Easy Track's admin, cancel and unpause roles, from the role events [s12].
 6. **Records.** A research note records the run, and the invariants name the new tests.

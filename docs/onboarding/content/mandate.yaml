@@ -32,9 +32,9 @@ blocks:
       - "Detection: drift of the chain from the committed policy."
     tech: "INV-004 and INV-005 bound what a motion can add. INV-015 keeps the operator inside the launch scope."
     changes:
-      - text: "Twyne leaves the launch list. It can come after launch by an onboarding motion, with its permissions, monitoring and exits."
-        why: "The launch scope holds no Twyne permission. An onboarding of Twyne also needs a check against the mandate's ban on borrowing first."
-        state: owed
+      - text: "The forum post lists Twyne among what the vault can use at launch. The design reads the list as an authorization: an onboarding motion adds Twyne after launch, with its permissions, monitoring and exits."
+        why: "The launch policy holds no Twyne permission. An onboarding of Twyne also needs a check against the mandate's ban on borrowing first."
+        state: design
         sources: ["ADR-011#d16", "doc:docs/specs/enabling-vote.md#the-mandates-owed-text"]
       - text: "DAI earns through Sky's DAI–USDS converter, one to one, not through swaps."
         why: "The mandate's four main stablecoins include DAI, and converting is cheaper than swapping."
@@ -97,16 +97,16 @@ blocks:
 
   - id: funding
     title: Funding
-    says: "The enabling vote pays the vault's initial funding from the treasury, in the amounts that the mandate sets. Top-ups through Easy Track follow. The size is tested at every top-up: the vault's value at that time plus the top-up may not exceed the mandate size, and the legacy positions count in that value. When gains take the vault's value above the size, nothing is sold, and top-ups stop. More funding than the mandate size needs a separate DAO approval. After an objection stops a top-up, further funding needs a Snapshot vote."
+    says: "The enabling vote registers the top-up channels and pays nothing. The initial funding and each later top-up go through Easy Track. The size is tested at every top-up: the vault's value at that time plus the top-up may not exceed the mandate size, and the legacy positions count in that value. When gains take the vault's value above the size, nothing is sold, and top-ups stop. More funding than the mandate size needs a separate DAO approval. After an objection stops a top-up, further funding needs a Snapshot vote."
     kept:
-      - "On chain: treasury funds reach the vault only through Finance. The enabling vote pays the initial funding, and after it a [[top-up motion]] of the committee's Safe pays each top-up, within a registry's limit for three months. Each registry lists the Asset Safe as its only recipient."
+      - "On chain: treasury funds reach the vault only through Finance. A [[top-up motion]] of the committee's Safe pays each top-up, the initial funding included, within a registry's limit for three months. Each registry lists the Asset Safe as its only recipient."
       - "Detection: the forum post of each top-up motion states the vault's value, the headroom under the mandate size, the treasury share and the treasury's stablecoin runway after the top-up. Monitoring alerts on a top-up motion that breaks the headroom, and on one that follows an objected one."
-    tech: "INV-037: treasury funds reach the vault only by the enabling vote's payments and by the two top-up factories. The vote's payments pass no top-up registry and no objection window. The vault's value counts the first-loss shares, by the report's price rule. Nothing on chain holds the mandate size or the treasury share; LDO holders do, when they object to a top-up motion."
+    tech: "INV-037: treasury funds reach the vault only by motions of the two top-up factories. The enabling vote pays nothing. The vault's value counts the first-loss shares, by the report's price rule. Nothing on chain holds the mandate size or the treasury share; LDO holders do, when they object to a top-up motion."
     changes:
-      - text: "The funding section says that the enabling vote pays the initial funding from the treasury, so not every funding is a top-up motion. It says that the holder's signers move the Earn positions after the vote. It asks for no test with real funds before the vote."
-        why: "The text funds the vault at the vote, and the vote pays only from the treasury. The Growth Committee's Safe holds the Earn positions, so the vote cannot move them."
-        state: owed
-        sources: ["ADR-014#d14", "ADR-014#d18", "ADR-008#d13", "OD-161", "doc:docs/specs/enabling-vote.md#the-mandates-owed-text"]
+      - text: "The forum post says that the on-chain vote registers the Easy Track channels and that the initial top-up goes through Easy Track. The design follows it. The holder's signers move the Earn positions after the vote."
+        why: "Every funding then passes a registry's limit and the objection window. The Growth Committee's Safe holds the Earn positions, so the vote cannot move them."
+        state: forum
+        sources: ["ADR-014#d14", "ADR-014#d18", "ADR-008#d13", "OD-172", "doc:docs/specs/enabling-vote.md#the-mandates-owed-text"]
       - text: "The vault never holds more than a set share of the DAO's non-LDO treasury. This [[treasury share]] is Clutch's own rule, and the acceptor sets its figure."
         why: "The mandate's text holds no such share, and the text needs none. The design keeps the test as its own rule."
         state: design
@@ -115,7 +115,7 @@ blocks:
       "ADR-014#d15", "ADR-014#d18", "ADR-014#d19", "ADR-014#proposed-direction", "ADR-009#d48",
       "ADR-009#proposed-direction", "INV-037", "runbook:Top up the vault",
       "doc:docs/specs/control-matrix.md#the-matrix",
-      "test:test_topup_the_enabling_vote_registers_the_factories_and_its_payments_spend_no_limit"]
+      "test:test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions"]
 
   - id: screening
     title: Screening and monitoring

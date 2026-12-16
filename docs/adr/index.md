@@ -27,4 +27,4 @@ Each ADR records its decision and review status, and shows the current design on
 | [010](010-pre-execution-screening.md) | Screening on the committee's Safe, and the volume threshold at which the guard is set |
 | [011](011-launch-scope.md) | Launch assets, venues and deferred integrations |
 | [013](013-one-easy-track-factory.md) | One Easy Track factory with raw writes; Aragon votes after launch only for break-glass actions |
-| [014](014-funding-by-top-up-motions.md) | The initial funding by the enabling vote, top-up motions, insurance, and the flows back to the treasury |
+| [014](014-funding-by-top-up-motions.md) | Funding by top-up motions, the initial funding included, insurance, and the flows back to the treasury |
