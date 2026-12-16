@@ -43,7 +43,7 @@ contract PolicyShape is Test {
         safetyRoles = vm.parseJsonAddress(m, ".safetyModifier");
         operatorSafe = vm.parseJsonAddress(m, ".operatorSafe");
         emergencySafe = vm.parseJsonAddress(m, ".emergencySafe");
-        governanceMember = vm.parseJsonAddress(m, ".universalFactory");
+        governanceMember = vm.parseJsonAddress(m, ".treasuryFactory");
         assetSafe = vm.parseJsonAddress(m, ".assetSafe");
         firstLossSafe = vm.parseJsonAddress(m, ".firstLossSafe");
         string memory j = vm.readFile(ARTIFACT);
@@ -146,7 +146,7 @@ contract PolicyShape is Test {
     }
 
     /// @dev A scoped transfer whose receiver is pinned to `receiver`, and whose amount spends the budget key
-    ///      that the universal factory derives for the token and that receiver.
+    ///      that the treasury factory derives for the token and that receiver.
     function _assertPinnedTransfer(bytes4 sel, bytes memory args, address receiver) internal pure {
         if (sel == IRoles.scopeTarget.selector) return;
         assertEq(sel, IRoles.scopeFunction.selector, "insurance-funding: scoped functions only");

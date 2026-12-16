@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 /**
- * Builds and checks a motion of the universal factory (ADR 013).
+ * Builds and checks a motion of the treasury factory (ADR 013).
  *
  * A motion is a list of raw writes, and the factory checks no write's content. So two commands carry the review:
  *
- *   bun compiler/motion.ts build --base <ref> --head <ref> --epoch 0 --policy-version 0
+ *   bun compiler/motion.ts build --base <ref> --head <ref> --counter 0 --policy-version 0
  *       The writes that turn the policy artifact of <base> into the one of <head>, as the motion's calldata.
  *   bun compiler/motion.ts check --base <ref> --head <ref> --calldata 0x…
  *       Applies a motion's writes to the policy of <base> and fails unless the result is the policy of <head>.
@@ -38,7 +38,7 @@ const REPO = path.resolve(ROOT, "../..");
 const ROLES = new Interface(rolesAbi as any);
 const CODER = AbiCoder.defaultAbiCoder();
 const MOTION_TYPES = ["uint256", "uint256", "tuple(address modifier_, bytes32 role, address to, bytes data)[]"];
-const FACTORY = new Interface(["function epoch() view returns (uint256)", "function policyVersion() view returns (uint256)"]);
+const FACTORY = new Interface(["function counter() view returns (uint256)", "function policyVersion() view returns (uint256)"]);
 
 /** The Roles operators and parameter types that the role-key check reads. */
 const OR = 2;
@@ -65,14 +65,14 @@ const selectorOf = (fn: string) => ROLES.getFunction(fn)!.selector;
 // ---------------------------------------------------------------------------------------------------------------
 
 /** The calldata of a motion: the counter and the policy version that it read, and its writes. */
-export function encodeMotion(epoch: bigint, policyVersion: bigint, writes: Write[]): string {
-  return CODER.encode(MOTION_TYPES, [epoch, policyVersion, writes.map((w) => [w.modifier, w.role, w.to, w.data])]);
+export function encodeMotion(counter: bigint, policyVersion: bigint, writes: Write[]): string {
+  return CODER.encode(MOTION_TYPES, [counter, policyVersion, writes.map((w) => [w.modifier, w.role, w.to, w.data])]);
 }
 
-export function decodeMotion(calldata: string): { epoch: bigint; policyVersion: bigint; writes: Write[] } {
-  const [epoch, policyVersion, writes] = CODER.decode(MOTION_TYPES, calldata);
+export function decodeMotion(calldata: string): { counter: bigint; policyVersion: bigint; writes: Write[] } {
+  const [counter, policyVersion, writes] = CODER.decode(MOTION_TYPES, calldata);
   return {
-    epoch,
+    counter,
     policyVersion,
     writes: (writes as any[]).map((w) => ({ modifier: getAddress(w[0]), role: lower(w[1]), to: getAddress(w[2]), data: lower(w[3]) })),
   };
@@ -107,11 +107,11 @@ export function pinnedKeys(fn: Fn): string[] | null {
 }
 
 /**
- * The motion role that can make `fn` on `modifier`, under `writtenKey` for a permission write. The universal
+ * The motion role that can make `fn` on `modifier`, under `writtenKey` for a permission write. The treasury
  * factory is its only member, and its policy lets it call `fn` on the modifier itself. An error message otherwise.
  */
 function motionRole(policy: Artifact, modifier: Modifier, fn: string, writtenKey: string | null): Role | string {
-  const factory = policy.manifest.universalFactory as string;
+  const factory = policy.manifest.treasuryFactory as string;
   const selector = selectorOf(fn);
   const grants = modifier.roles.flatMap((role) => {
     if (role.members.length !== 1 || !same(role.members[0].address, factory)) return [];
@@ -672,16 +672,16 @@ function options(argv: string[]): Record<string, string> {
 }
 
 /** The factory's counter and policy version, from the flags or from the chain. The RPC URL is never printed. */
-async function numbers(opts: Record<string, string>, factory: string): Promise<{ epoch: bigint; policyVersion: bigint } | null> {
-  if (opts.epoch !== undefined && opts["policy-version"] !== undefined) return { epoch: BigInt(opts.epoch), policyVersion: BigInt(opts["policy-version"]) };
+async function numbers(opts: Record<string, string>, factory: string): Promise<{ counter: bigint; policyVersion: bigint } | null> {
+  if (opts.counter !== undefined && opts["policy-version"] !== undefined) return { counter: BigInt(opts.counter), policyVersion: BigInt(opts["policy-version"]) };
   if (opts.rpc === undefined) return null;
   const url = opts.rpc === "true" || opts.rpc === "env" ? process.env.RPC : opts.rpc;
   if (!url) throw new Error("--rpc needs a URL, or RPC in the environment");
   const provider = new JsonRpcProvider(url);
   try {
-    if ((await provider.getCode(factory)) === "0x") throw new Error(`no contract at the factory's address ${factory} on this chain; pass --epoch and --policy-version`);
+    if ((await provider.getCode(factory)) === "0x") throw new Error(`no contract at the factory's address ${factory} on this chain; pass --counter and --policy-version`);
     const read = async (fn: string) => BigInt(FACTORY.decodeFunctionResult(fn, await provider.call({ to: factory, data: FACTORY.encodeFunctionData(fn) }))[0]);
-    return { epoch: await read("epoch"), policyVersion: await read("policyVersion") };
+    return { counter: await read("counter"), policyVersion: await read("policyVersion") };
   } finally {
     provider.destroy();
   }
@@ -694,20 +694,20 @@ function readActions(file: string | undefined): Write[] {
 }
 
 /** The motion file: the writes with what each does, the calldata, and the same writes as columns for the fork run. */
-export function render(base: Source, head: Source, epoch: bigint, policyVersion: bigint, planned: PlannedWrite[], actions: Write[]) {
+export function render(base: Source, head: Source, counter: bigint, policyVersion: bigint, planned: PlannedWrite[], actions: Write[]) {
   const all: PlannedWrite[] = [...planned, ...actions.map((a) => ({ ...a, about: "an action that the motion's author declared" }))];
   const writes: Write[] = all.map(({ modifier, role, to, data }) => ({ modifier, role, to, data }));
   const file = {
     format: MOTION_FORMAT,
     network: head.policy.manifest.network,
-    factory: head.policy.manifest.universalFactory,
+    factory: head.policy.manifest.treasuryFactory,
     base: { ref: base.ref, commit: base.commit, sha256: base.sha256 },
     head: { ref: head.ref, commit: head.commit, sha256: head.sha256 },
-    epoch: String(epoch),
+    counter: String(counter),
     policyVersion: String(policyVersion),
     writes: all,
     actions,
-    calldata: encodeMotion(epoch, policyVersion, writes),
+    calldata: encodeMotion(counter, policyVersion, writes),
     budgetCount: head.policy.modifiers.reduce((n, m) => n + m.allowances.length, 0),
     budgets: {
       modifier: head.policy.modifiers.flatMap((m) => m.allowances.map(() => m.address)),
@@ -768,7 +768,7 @@ async function main(argv: string[]): Promise<number> {
   }
   if (command !== "build" && command !== "check") {
     console.error("usage: motion.ts example [--check]");
-    console.error("       motion.ts build|check --base <ref> --head <ref> [--network <name>] [--epoch N --policy-version N | --rpc [URL]]");
+    console.error("       motion.ts build|check --base <ref> --head <ref> [--network <name>] [--counter N --policy-version N | --rpc [URL]]");
     console.error("       build: [--actions file] [--out file] [--post file] [--pending]    check: --calldata 0x… | --motion file | --pending, [--actions file] [--allow-unmerged]");
     return 2;
   }
@@ -816,9 +816,9 @@ async function main(argv: string[]): Promise<number> {
       console.error(`The change needs ${plan.writes.length + actions.length} writes, and the factory takes at most ${MAX_WRITES}. Split the policy change.`);
       return 1;
     }
-    const read = await numbers(opts, head.policy.manifest.universalFactory);
-    if (!read) throw new Error("pass --epoch and --policy-version, or --rpc to read them from the factory");
-    const text = render(base, head, read.epoch, read.policyVersion, plan.writes, actions);
+    const read = await numbers(opts, head.policy.manifest.treasuryFactory);
+    if (!read) throw new Error("pass --counter and --policy-version, or --rpc to read them from the factory");
+    const text = render(base, head, read.counter, read.policyVersion, plan.writes, actions);
     const file = JSON.parse(text);
     // the command checks its own output with the other implementation
     const verdict = checkMotion(base.policy, head.policy, decodeMotion(file.calldata).writes, actions);
@@ -829,7 +829,7 @@ async function main(argv: string[]): Promise<number> {
     }
     plan.writes.forEach((w, i) => console.log(`${String(i + 1).padStart(2)}. ${w.about}`));
     actions.forEach((a, i) => console.log(`${String(plan.writes.length + i + 1).padStart(2)}. action: ${a.to} through ${a.modifier}, as the role ${a.role}`));
-    console.log(`\ncounter ${read.epoch}, policy version ${read.policyVersion}, ${file.writes.length} writes, calldata ${(file.calldata.length - 2) / 2} bytes`);
+    console.log(`\ncounter ${read.counter}, policy version ${read.policyVersion}, ${file.writes.length} writes, calldata ${(file.calldata.length - 2) / 2} bytes`);
     if (!isMerged && opts.pending === undefined) console.log(`Warning: ${head.ref} is not in the history of ${main}. Create a motion only from a merged policy change.`);
     if (opts.out) {
       mkdirSync(path.dirname(path.resolve(opts.out)), { recursive: true });
@@ -855,11 +855,11 @@ async function main(argv: string[]): Promise<number> {
   const verdict = checkMotion(base.policy, head.policy, motion.writes, actions);
   const problems = [...verdict.problems];
   if (!isMerged && opts["allow-unmerged"] === undefined) problems.push(`${head.ref} is not in the history of ${main}: the policy change is not merged`);
-  const read = await numbers(opts, head.policy.manifest.universalFactory);
-  if (read && read.epoch !== motion.epoch) problems.push(`the motion names the counter ${motion.epoch}, and the factory's is ${read.epoch}`);
+  const read = await numbers(opts, head.policy.manifest.treasuryFactory);
+  if (read && read.counter !== motion.counter) problems.push(`the motion names the counter ${motion.counter}, and the factory's is ${read.counter}`);
   if (read && read.policyVersion !== motion.policyVersion) problems.push(`the motion names the policy version ${motion.policyVersion}, and the factory's is ${read.policyVersion}`);
 
-  console.log(`${motion.writes.length} writes, ${verdict.actions.length} of them actions; counter ${motion.epoch}, policy version ${motion.policyVersion}`);
+  console.log(`${motion.writes.length} writes, ${verdict.actions.length} of them actions; counter ${motion.counter}, policy version ${motion.policyVersion}`);
   if (problems.length === 0 && verdict.differences.length === 0) {
     console.log(`PASS: the motion turns the policy of ${base.ref} into the policy of ${head.ref}, and writes nothing else.`);
     for (const line of verdict.notes) console.log(`  note: ${line}`);

@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-19T16:42:09Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -15,7 +15,7 @@ sources:
     title: Decision log — EM's repository-setup answers of 2026-09-30, and the confirmed vision reading, 2026-10-05
   - id: s2
     resource: /adr/index.md
-    title: Decision records — the accounts, roles, universal factory, swaps, funding and screening (ADR 005 to ADR 014)
+    title: Decision records — the accounts, roles, treasury factory, swaps, funding and screening (ADR 005 to ADR 014)
   - id: s3
     resource: /research/ai-first-practice-2026-09.md
     title: AI-first repository practice, September 2026 — review is the bottleneck
@@ -28,7 +28,7 @@ sources:
 The Treasury Management Committee puts a bounded part of the DAO treasury to work in approved protocols [s2].
 Aragon Voting is the sole owner of the vault's three Safes. Recovered assets go to the Aragon Agent (OD-73) [s2].
 A default-deny policy limits the committee's actions. An emergency Safe can return assets to the Agent.
-Easy Track motions change permissions only through one universal factory, as raw writes that LDO holders can object to for 72 hours [s2]. After the enabling vote, Aragon votes are left only for break-glass actions and a change of the top-up limits; top-up motions carry the funding (OD-101, OD-140, OD-146).
+Easy Track motions change permissions only through the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, as raw writes that LDO holders can object to for 72 hours [s2]. After the enabling vote, Aragon votes are left only for break-glass actions and a change of the top-up limits; top-up motions carry the funding (OD-101, OD-140, OD-146).
 
 ## The problem
 

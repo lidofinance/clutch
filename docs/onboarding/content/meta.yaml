@@ -3,7 +3,7 @@ title: "Clutch: how the DAO's active treasury vault works"
 subtitle: "An onboarding guide for signers, engineers, reviewers and everyone who needs the picture."
 banner: >-
   **Hypothetical draft.** This page shows a design under discussion for an active treasury vault of the Lido DAO.
-  Nothing is deployed, and nothing is ratified: no Lido body has approved it, and it authorises no action. Every
+  Nothing is deployed on mainnet, and nothing is ratified: no Lido body has approved it, and it authorises no action. Every
   number, address and parameter is a draft that can change. It is not financial, legal or investment advice. Every
   element carries its status, and every claim links to its source in the public repository.
 outcomes:

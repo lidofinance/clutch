@@ -644,9 +644,9 @@ contract Drills is ClutchFixture {
     ///      through the Easy Track executor's restart role on the safety
     ///      modifier (ADR 013, decision 12). A motion does not expire, so the
     ///      restart would re-arm the queued motion here, where the pass-through
-    ///      stand-in factory has no counter; with the universal factory, the
+    ///      stand-in factory has no counter; with the treasury factory, the
     ///      counter that the emergency Safe raises at the stop fails it (INV-033,
-    ///      `test_uf_counter_fails_every_open_motion`).
+    ///      Easy Track's `testFork_RevertWhen_CounterIsRaisedWhileMotionIsOpen`).
     function test_D4_the_switch_freezes_queued_motions_until_a_restart_motion() public {
         Call[] memory add = new Call[](1);
         add[0] = _rc(abi.encodeCall(IRoles.scopeTarget, (OPERATOR, address(0xBEEF))));

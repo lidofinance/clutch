@@ -5,7 +5,7 @@ import { build } from "./compile";
 import network from "./network.json";
 import { unguarded } from "../compiler/compile";
 
-const names = ["assetSafe", "ordersSafe", "firstLossSafe", "operatorSafe", "emergencySafe", "operatorModifier", "safetyModifier", "ordersModifier", "firstLossModifier", "easyTrackExecutor", "agent", "usdQueue", "ethQueue", "usdShare", "ethShare", "universalFactory", "usdDepositQueue", "ethDepositQueue"];
+const names = ["assetSafe", "ordersSafe", "firstLossSafe", "operatorSafe", "emergencySafe", "operatorModifier", "safetyModifier", "ordersModifier", "firstLossModifier", "easyTrackExecutor", "agent", "usdQueue", "ethQueue", "usdShare", "ethShare", "treasuryFactory", "usdDepositQueue", "ethDepositQueue"];
 const manifest: Record<string, any> = { network: "sepolia", chainId: 11155111, dependencies: network };
 names.forEach((name, i) => manifest[name] = getAddress("0x" + (i + 256).toString(16).padStart(40, "0")));
 manifest.modules = [manifest.operatorModifier, manifest.safetyModifier];
@@ -36,11 +36,11 @@ test("first-loss holder cannot burn, approve or transfer shares", () => {
   expect(holder.targets.map((t) => t.address).sort()).toEqual([manifest.usdQueue, manifest.ethQueue].sort());
 });
 
-test("the universal factory holds every motion role, and no call names the Easy Track executor", () => {
+test("the treasury factory holds every motion role, and no call names the Easy Track executor", () => {
   const motionRoles = ["governance", "insurance-funding", "restart", "exit-governance", "orders-governance", "approvals", "first-loss-burn", "insurance", "insurance-governance"];
   const held = artifact.modifiers.flatMap((m) => m.roles.filter((r) => motionRoles.includes(r.name)).map((r) => [m.ref, r.name, r.members.map((x: { address: string }) => x.address)]));
   expect(held).toHaveLength(9);
-  for (const [, , members] of held) expect(members).toEqual([manifest.universalFactory]);
+  for (const [, , members] of held) expect(members).toEqual([manifest.treasuryFactory]);
   // assignRoles enables its module even when it removes a role.
   expect(artifact.calls.data.some((data) => data.toLowerCase().includes(manifest.easyTrackExecutor.slice(2).toLowerCase()))).toBe(false);
 });

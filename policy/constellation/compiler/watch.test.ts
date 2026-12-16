@@ -20,7 +20,7 @@ const policy = JSON.parse(readFileSync(path.join(ROOT, "artifacts/rehearsal-2624
 const head = exampleHead(policy);
 const example = JSON.parse(exampleMotion());
 const pending: Pending = { base: policy, calldata: example.calldata, actions: [] };
-const factory = policy.manifest.universalFactory as string;
+const factory = policy.manifest.treasuryFactory as string;
 const committee = policy.manifest.operatorSafe as string;
 const opMod = policy.modifiers.find((m) => m.ref === "operator_modifier")!.address;
 const WETH = "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2";

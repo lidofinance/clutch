@@ -3,14 +3,14 @@
   "network": "rehearsal-26249900",
   "policy": {
     "ref": "artifacts/rehearsal-26249900.json",
-    "sha256": "e168ab8232560f397d834c3d7632e4a402f594454d560d283552001384cfae4e"
+    "sha256": "533c311e22346b75678bf0aa05ca23328cdd49201f2a0d7d0d9e30fe4c800ae0"
   },
-  "epoch": "0",
+  "counter": "0",
   "policyVersion": "0",
   "protocols": {
     "lido": {
       "name": "Lido staking: stake ETH, and wrap and unwrap stETH",
-      "baseSha256": "1528dd9b7c542fad28250bcec7bc4b3599ce1e0e60f40ce42d535f65b4c190e9",
+      "baseSha256": "2a0b595d6789880967bf616c216746ead0ba690f1af99497e85648be81ded613",
       "stays": [
         {
           "part": "submit(address) on stETH for the role emergency",
@@ -47,7 +47,7 @@
     },
     "weth": {
       "name": "WETH: wrap and unwrap ETH",
-      "baseSha256": "bfcb69163906078081748e7e36f4ed7c5ac4855827cea06c407bf4048d934491",
+      "baseSha256": "9480ed7c9c92075c3addf2e43ede4c4ff5e0bf157bd3c5684580cb0c0b1e6f2d",
       "stays": [],
       "removal": {
         "to": [
@@ -70,7 +70,7 @@
     },
     "sky": {
       "name": "Sky: the DAI–USDS converter and sUSDS savings",
-      "baseSha256": "cf83c6d6bf33f6ca749e99349d4425da3fa33d1ffa79daedb19a38b4bef4d4d9",
+      "baseSha256": "07d3b98a26d7d30d6b3d3fffa79cb610d2845c043e58271b7f69695acceddeb2",
       "stays": [],
       "removal": {
         "to": [
@@ -135,7 +135,7 @@
     },
     "earnUsd": {
       "name": "Lido earnUSD: deposit USDC and redeem",
-      "baseSha256": "be84fcc361cef16ccecb4d97ed0e6a45fccec5545b9b9ebf63bb1cd50381f0ac",
+      "baseSha256": "9fb9578dddae6e82d4e8b33336b20cb2612b3b9692b998289c63efac4675d446",
       "stays": [],
       "removal": {
         "to": [
@@ -203,7 +203,7 @@
     },
     "earnEth": {
       "name": "Lido earnETH: deposit wstETH and redeem",
-      "baseSha256": "b84c9cce2166880ffd8e22926c2911a494585207359f926c0b4c67ce3b5a6f9f",
+      "baseSha256": "9bf04f8b799c221fb82a3dd2b8276c1bb4ed0d884cbd64b713931e0edec66198",
       "stays": [],
       "removal": {
         "to": [

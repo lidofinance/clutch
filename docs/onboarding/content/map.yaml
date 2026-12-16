@@ -5,9 +5,9 @@ width: 1180
 height: 750
 description: The Lido DAO owns the Asset Safe; it also owns the orders account and the first-loss Safe, which the map
   shows without an arrow. The Asset Safe owns two Roles modifiers. The committee's Safe holds the operator role, and the
-  universal factory the governance role, on the operator modifier. The emergency Safe holds the emergency role on the safety modifier, the switch included. Two of
+  treasury factory the governance role, on the operator modifier. The emergency Safe holds the emergency role on the safety modifier, the switch included. Two of
   its five signers come from the committee and two from the Emergency Brakes multisig, which can pause Easy Track. One
-  universal factory builds every Clutch motion but a top-up and holds every role that a motion uses, on all four modifiers. The map
+  treasury factory builds every Clutch motion but a top-up and holds every role that a motion uses, on all four modifiers. The map
   draws no arrow for the factory's other roles, for the roles on the orders account's modifier, or for the committee's
   first-loss role. Funding comes through Finance to the Asset Safe, first as the initial funding in the enabling vote, and then by top-up motions of two top-up factories. The vault launches without the
   screening guard. Once the guard is set, it approves each transaction of the committee's Safe. The Asset Safe uses approved protocols,
@@ -17,7 +17,7 @@ nodes:
 - id: committee
   label: Committee Safe
   sub: Treasury Management · 4 of 7
-  summary: The committee's existing Safe. It holds the operator role and is the universal factory's trusted caller. Two
+  summary: The committee's existing Safe. It holds the operator role and is the treasury factory's trusted caller. Two
     of its signers sit on the emergency Safe.
   domain: ops
   kind: multisig
@@ -52,8 +52,8 @@ nodes:
   h: 84
 - id: easytrack
   label: Easy Track
-  sub: universal factory · 72 h
-  summary: Lido's optimistic governance. A motion enacts unless LDO holders object within 72 hours. One universal factory
+  sub: treasury factory · 72 h
+  summary: Lido's optimistic governance. A motion enacts unless LDO holders object within 72 hours. One treasury factory
     builds every Clutch motion but a top-up and holds the roles that motions use. Two top-up factories fund the vault.
   domain: gov
   kind: contract
@@ -247,7 +247,7 @@ edges:
   to: operator-modifier
   kind: role
   short: governance role
-  label: The universal factory holds the governance role on the operator modifier. An enacted motion's one call acts through it.
+  label: The treasury factory holds the governance role on the operator modifier. An enacted motion's one call acts through it.
   label_at:
   - 322
   - 318
@@ -256,7 +256,7 @@ edges:
   to: easytrack
   kind: governs
   short: ''
-  label: 'The committee''s Safe is the trusted caller of the universal factory and of the two top-up factories: it creates every Clutch motion.'
+  label: 'The committee''s Safe is the trusted caller of the treasury factory and of the two top-up factories: it creates every Clutch motion.'
 - id: object
   from: dao
   to: easytrack

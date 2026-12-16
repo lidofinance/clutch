@@ -9,7 +9,7 @@ valid_as_of: 2026-11-12
 stale_after: 2027-02-28T00:00:00Z
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-12T13:38:25Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -33,6 +33,8 @@ sources:
 ---
 
 # The universal factory with raw writes, the prototype and the switch, 2026-11-12
+
+Note, 2026-12-03: this record used Clutch's former `UniversalFactory`. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)); see [ADR 013](/adr/013-one-easy-track-factory.md).
 
 EM asked for a factory that accepts wider calldata, and then chose raw writes [s2]. [ADR 013](/adr/013-one-easy-track-factory.md) decision 11 then named raw writes as a fallback and asked for a report before the switch [s1]. This note is the report, with the prototype's measures. The prototype stood beside the typed factory and deleted nothing. EM then decided OD-135 and asked for the switch [s2]; the last section records it.
 

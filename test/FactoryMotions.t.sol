@@ -4,7 +4,7 @@ pragma solidity >=0.8.24 <0.9.0;
 import {console2} from "forge-std/Test.sol";
 import {IRoles} from "../src/interfaces/IRoles.sol";
 import {IERC20} from "../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {EnabledVault} from "./rehearsal/EnabledVault.sol";
@@ -15,21 +15,14 @@ interface IVault4626 {
     function withdraw(uint256 assets, address receiver, address owner) external returns (uint256 shares);
 }
 
-/// @dev A factory that tries to reach past the universal factory's address book.
-contract RogueFactory {
-    function createEVMScript(address, bytes calldata) external pure returns (bytes memory) {
-        bytes memory transfer = abi.encodeCall(IERC20.transfer, (address(0xdEaD), 1));
-        return abi.encodePacked(bytes4(0x00000001), Mainnet.USDC, uint32(transfer.length), transfer);
-    }
-}
-
-/// @title UniversalFactoryRehearsal — the universal factory (ADR 013) against the live Easy Track, its executor
-///        and the vault that the enabling vote sets up, on a mainnet fork.
+/// @title FactoryMotionsRehearsal — motions of Easy Track's ExecuteTreasuryRoleTransactions factory (ADR 013)
+///        against the live Easy Track, its executor and the vault that the enabling vote sets up, on a mainnet fork.
 /// @dev A motion is a list of raw writes. The factory builds no permission and reads no content: each modifier's
-///      own policy decides what a role may write. Each test names the invariant that it checks. Lines that
-///      start with "FACTORY" are the measures.
-///      Run: RPC=<archive RPC> forge test --match-contract UniversalFactoryRehearsal -vv
-contract UniversalFactoryRehearsal is EnabledVault {
+///      own policy decides what a role may write. The factory's own checks are tested in the Easy Track
+///      repository; these tests check the vault's policy under the factory's motions. Each test names the
+///      invariant that it checks. Lines that start with "FACTORY" are the measures.
+///      Run: RPC=<archive RPC> forge test --match-contract FactoryMotionsRehearsal -vv
+contract FactoryMotionsRehearsal is EnabledVault {
     bytes32 internal constant EXIT_GOVERNANCE = bytes32("exit-governance");
     bytes32 internal constant RESTART = bytes32("restart");
     bytes32 internal constant INSURANCE_FUNDING = bytes32("insurance-funding");
@@ -68,29 +61,10 @@ contract UniversalFactoryRehearsal is EnabledVault {
     }
 
     // ---------------------------------------------------------------------
-    // INV-032: the address book, and the motion roles
+    // INV-032: the motion roles
     // ---------------------------------------------------------------------
 
-    /// @dev The registration that the enabling vote writes is the address book: one call, the factory's own
-    ///      `applyMotion` (ADR 013, decision 18). A script that reaches anything else does not pass Easy Track,
-    ///      and only Aragon Voting registers a factory.
-    function test_uf_address_book_is_the_registration() public enabled {
-        IEasyTrack et = IEasyTrack(Mainnet.EASY_TRACK);
-        bytes memory book = et.evmScriptFactoryPermissions(address(uf));
-        assertEq(book, abi.encodePacked(address(uf), uf.applyMotion.selector), "the address book");
-
-        RogueFactory rogue = new RogueFactory();
-        vm.prank(Mainnet.COMMITTEE_SAFE);
-        vm.expectRevert();
-        et.addEVMScriptFactory(address(rogue), book);
-        vm.prank(Mainnet.VOTING);
-        et.addEVMScriptFactory(address(rogue), book);
-        vm.prank(Mainnet.COMMITTEE_SAFE);
-        vm.expectRevert(bytes("HAS_NO_PERMISSIONS"));
-        et.createMotion(address(rogue), "");
-    }
-
-    /// @dev The universal factory holds the motion roles, and Easy Track's executor, which every Easy Track
+    /// @dev The factory holds the motion roles, and Easy Track's executor, which every Easy Track
     ///      factory shares, holds none (decision 18). A motion's script is one call, `applyMotion`.
     function test_uf_the_factory_holds_the_motion_roles() public enabled {
         bytes memory write = abi.encodeCall(IRoles.scopeTarget, (OPERATOR, NEW_VAULT));
@@ -106,8 +80,8 @@ contract UniversalFactoryRehearsal is EnabledVault {
             abi.encodePacked(bytes4(0x00000001), address(uf), uint32(call.length), call),
             "a script of one call"
         );
-        (uint256 epoch, uint256 version, UniversalFactory.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
-        assertEq(epoch + version, 0, "the counter and the policy version that the motion saw");
+        (uint256 motionCounter, uint256 version, IExecuteTreasuryRoleTransactions.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
+        assertEq(motionCounter + version, 0, "the counter and the policy version that the motion saw");
         assertEq(ws.length, 1, "one write");
         assertEq(ws[0].modifier_, address(opMod), "on the operator modifier");
         assertEq(ws[0].data, write, "the write itself");
@@ -116,98 +90,6 @@ contract UniversalFactoryRehearsal is EnabledVault {
         vm.prank(address(uf));
         (ok,) = address(opMod).call(viaRole);
         assertTrue(ok, "the factory holds the governance role");
-    }
-
-    // ---------------------------------------------------------------------
-    // The motion's gates
-    // ---------------------------------------------------------------------
-
-    /// @dev Easy Track holds one permission for the factory, its own `applyMotion`. Only the committee's Safe
-    ///      creates a motion, and only Easy Track's executor applies one.
-    function test_uf_only_the_committee_creates_and_only_the_executor_applies() public enabled {
-        IEasyTrack et = IEasyTrack(Mainnet.EASY_TRACK);
-        assertEq(et.evmScriptFactoryPermissions(address(uf)), abi.encodePacked(address(uf), uf.applyMotion.selector), "the address book");
-        bytes memory cd = _calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 10e18)));
-        vm.prank(stranger);
-        vm.expectRevert();
-        et.createMotion(address(uf), cd);
-        address[3] memory callers = [Mainnet.COMMITTEE_SAFE, address(emergency), stranger];
-        for (uint256 i = 0; i < callers.length; i++) {
-            vm.prank(callers[i]);
-            vm.expectRevert(abi.encodeWithSelector(UniversalFactory.NotExecutor.selector, callers[i]));
-            uf.applyMotion(cd);
-        }
-    }
-
-    /// @dev A motion names only the vault's four modifiers, carries at least one write and at most 64.
-    function test_uf_refuses_another_modifier_and_an_empty_or_oversized_motion() public enabled {
-        UniversalFactory.Write[] memory w = _one(UniversalFactory.Write(stranger, GOVERNANCE, stranger, ""));
-        _refusedAtCreation(w, abi.encodeWithSelector(UniversalFactory.UnknownModifier.selector, stranger));
-        _refusedAtCreation(new UniversalFactory.Write[](0), abi.encodeWithSelector(UniversalFactory.NoWrites.selector));
-        UniversalFactory.Write[] memory many = new UniversalFactory.Write[](65);
-        for (uint256 i = 0; i < many.length; i++) many[i] = _budget(Mainnet.WETH, NEW_VAULT, 1e18);
-        _refusedAtCreation(many, abi.encodeWithSelector(UniversalFactory.TooManyWrites.selector));
-    }
-
-    /// @dev The counter: a raise by the emergency Safe or by Aragon Voting fails every open motion, of either
-    ///      kind, and nobody else raises it.
-    function test_uf_counter_fails_every_open_motion() public enabled {
-        _moveFirstLossShare(Mainnet.EARN_ETH_SHARE, "earnETH");
-        bytes memory policy = _calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 10e18)));
-        bytes memory action = _calldata(_one(_burn(Mainnet.EARN_ETH_SHARE, 1e18)));
-        uint256 a = _create(policy);
-        uint256 b = _create(action);
-        vm.prank(Mainnet.COMMITTEE_SAFE);
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.NotAllowedToRaiseCounter.selector, Mainnet.COMMITTEE_SAFE));
-        uf.raiseCounter();
-        vm.prank(address(emergency));
-        uf.raiseCounter();
-        _afterWindow();
-        _enactRefused(a, policy, abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, 0, 1));
-        _enactRefused(b, action, abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, 0, 1));
-        vm.prank(Mainnet.VOTING);
-        uf.raiseCounter();
-        assertEq(uf.epoch(), 2, "Aragon Voting raises it too");
-    }
-
-    /// @dev The policy version: of two motions that write on a modifier and were created at the same version,
-    ///      the second to enact fails, so it cannot undo the first. A motion that only acts is not affected.
-    function test_uf_policy_version_orders_permission_writes_and_spares_actions() public enabled {
-        _moveFirstLossShare(Mainnet.EARN_ETH_SHARE, "earnETH");
-        bytes memory first = _calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 10e18)));
-        bytes memory second = _calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 20e18)));
-        bytes memory action = _calldata(_one(_burn(Mainnet.EARN_ETH_SHARE, 1e18)));
-        uint256 a = _create(first);
-        uint256 b = _create(second);
-        uint256 c = _create(action);
-        _afterWindow();
-        _enact(a, first);
-        assertEq(uf.policyVersion(), 1, "the first permission motion raises the version");
-        _enactRefused(b, second, abi.encodeWithSelector(UniversalFactory.StalePolicyVersion.selector, 0, 1));
-        (,,, uint128 balance,) = opMod.allowances(_key(Mainnet.WETH, NEW_VAULT));
-        assertEq(balance, 10e18, "the first motion's budget stands");
-
-        uint256 held = IERC20(Mainnet.EARN_ETH_SHARE).balanceOf(address(firstLoss));
-        _enact(c, action);
-        assertEq(IERC20(Mainnet.EARN_ETH_SHARE).balanceOf(address(firstLoss)), held - 1e18, "the burn enacts at the old version");
-        assertEq(uf.policyVersion(), 1, "an action leaves the version");
-
-        // the committee creates the second motion again, at the current version
-        uint256 again = _create(_calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 20e18))));
-        _afterWindow();
-        _enact(again, _calldata(_one(_budget(Mainnet.WETH, NEW_VAULT, 20e18))));
-        (,,, balance,) = opMod.allowances(_key(Mainnet.WETH, NEW_VAULT));
-        assertEq(balance, 20e18, "the second budget, after the first");
-
-        // a write on any of the four modifiers is a permission write, also through another modifier;
-        // a write on any other target states the counter alone
-        UniversalFactory.Write memory across =
-            _w(opMod, GOVERNANCE, address(safetyMod), abi.encodeCall(IRoles.scopeTarget, (OPERATOR, Mainnet.WETH)));
-        bytes memory stale = abi.encode(uf.epoch(), uf.policyVersion() + 1, _one(across));
-        vm.prank(Mainnet.COMMITTEE_SAFE);
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.StalePolicyVersion.selector, 3, 2));
-        IEasyTrack(Mainnet.EASY_TRACK).createMotion(address(uf), stale);
-        _create(abi.encode(uf.epoch(), uf.policyVersion() + 1, _one(_burn(Mainnet.EARN_ETH_SHARE, 1e18))));
     }
 
     // ---------------------------------------------------------------------
@@ -222,7 +104,7 @@ contract UniversalFactoryRehearsal is EnabledVault {
     function test_uf_motion_onboards_an_erc4626_lending_vault() public enabled {
         deal(Mainnet.WETH, address(asset), 100e18);
         _operator(Mainnet.WETH, abi.encodeCall(IERC20.approve, (NEW_VAULT, 1e18)), false);
-        UniversalFactory.Write[] memory w = _onboarding(40e18);
+        IExecuteTreasuryRoleTransactions.Write[] memory w = _onboarding(40e18);
         uint256 gasUsed = _motion(w);
         console2.log("FACTORY onboarding of an ERC-4626 vault: writes, enactMotion gas", w.length, gasUsed);
 
@@ -278,9 +160,9 @@ contract UniversalFactoryRehearsal is EnabledVault {
             abi.encodeCall(IRoles.scopeFunction, (GOVERNANCE, NEW_VAULT, DEPOSIT, deposit, 0))
         ];
         for (uint256 i = 0; i < refused.length; i++) {
-            UniversalFactory.Write[] memory w = new UniversalFactory.Write[](2);
+            IExecuteTreasuryRoleTransactions.Write[] memory w = new IExecuteTreasuryRoleTransactions.Write[](2);
             w[0] = _budget(Mainnet.WETH, NEW_VAULT, 7e18);
-            w[1] = UniversalFactory.Write(address(opMod), GOVERNANCE, address(opMod), refused[i]);
+            w[1] = IExecuteTreasuryRoleTransactions.Write(address(opMod), GOVERNANCE, address(opMod), refused[i]);
             bytes memory cd = _calldata(w);
             uint256 id = _create(cd);
             _afterWindow();
@@ -301,8 +183,8 @@ contract UniversalFactoryRehearsal is EnabledVault {
     function test_uf_motion_can_widen_without_a_receiver_or_a_budget() public enabled {
         deal(Mainnet.WETH, address(asset), 50e18);
         _operator(Mainnet.WETH, abi.encodeCall(IERC20.transfer, (stranger, 1e18)), false);
-        UniversalFactory.Write[] memory w = new UniversalFactory.Write[](1);
-        w[0] = UniversalFactory.Write(
+        IExecuteTreasuryRoleTransactions.Write[] memory w = new IExecuteTreasuryRoleTransactions.Write[](1);
+        w[0] = IExecuteTreasuryRoleTransactions.Write(
             address(opMod), GOVERNANCE, address(opMod), abi.encodeCall(IRoles.allowFunction, (OPERATOR, Mainnet.WETH, TRANSFER, 0))
         );
         _motion(w);
@@ -318,13 +200,13 @@ contract UniversalFactoryRehearsal is EnabledVault {
     ///      open at the switch fails, because the switch raises the counter; a new one enables the operator
     ///      modifier again, and the restart role can enable no other module.
     function test_uf_restart_motion_after_the_switch() public enabled {
-        UniversalFactory.Write memory restart =
+        IExecuteTreasuryRoleTransactions.Write memory restart =
             _w(safetyMod, RESTART, address(asset), abi.encodeWithSignature("enableModule(address)", address(opMod)));
         bytes memory early = _calldata(_one(restart));
         uint256 idEarly = _create(early);
         _emergencySwitch();
         _afterWindow();
-        _enactRefused(idEarly, early, abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, 0, 1));
+        _enactRefused(idEarly, early, bytes("STALE_COUNTER"));
         vm.prank(Mainnet.COMMITTEE_SAFE);
         IEasyTrack(Mainnet.EASY_TRACK).cancelMotion(idEarly);
 
@@ -345,13 +227,13 @@ contract UniversalFactoryRehearsal is EnabledVault {
         _emergencyRevokeTarget(Mainnet.USDC);
         _operator(Mainnet.USDC, approve, false);
 
-        UniversalFactory.Write memory restore = _govern(abi.encodeCall(IRoles.scopeTarget, (OPERATOR, Mainnet.USDC)));
+        IExecuteTreasuryRoleTransactions.Write memory restore = _govern(abi.encodeCall(IRoles.scopeTarget, (OPERATOR, Mainnet.USDC)));
         bytes memory early = _calldata(_one(restore));
         uint256 id = _create(early);
         vm.prank(address(emergency));
         uf.raiseCounter();
         _afterWindow();
-        _enactRefused(id, early, abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, 0, 1));
+        _enactRefused(id, early, bytes("STALE_COUNTER"));
         _operator(Mainnet.USDC, approve, false);
 
         _motion(_one(restore));
@@ -365,13 +247,13 @@ contract UniversalFactoryRehearsal is EnabledVault {
     function test_uf_insurance_money_goes_to_the_first_loss_safe() public enabled {
         uint256 before = IERC20(Mainnet.USDC).balanceOf(address(firstLoss));
         bytes32 key = _key(Mainnet.USDC, address(firstLoss));
-        UniversalFactory.Write memory one = _money(Mainnet.USDC, address(firstLoss), 1);
+        IExecuteTreasuryRoleTransactions.Write memory one = _money(Mainnet.USDC, address(firstLoss), 1);
 
         // no budget yet: nothing moves
         _enactmentFails(_calldata(_one(one)));
         assertEq(IERC20(Mainnet.USDC).balanceOf(address(firstLoss)), before, "no insurance money without a budget");
 
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](2);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](2);
         ws[0] = _budget(Mainnet.USDC, address(firstLoss), 10_000e6);
         ws[1] = _money(Mainnet.USDC, address(firstLoss), 10_000e6);
         _motion(ws);
@@ -391,7 +273,7 @@ contract UniversalFactoryRehearsal is EnabledVault {
         console2.log("FACTORY factory runtime bytes (EIP-170 limit 24,576)", address(uf).code.length);
         uint256 g = _motion(_one(_budget(Mainnet.WETH, NEW_VAULT, 10e18)));
         console2.log("FACTORY budget: enactMotion gas", g);
-        UniversalFactory.Write[] memory many = new UniversalFactory.Write[](16);
+        IExecuteTreasuryRoleTransactions.Write[] memory many = new IExecuteTreasuryRoleTransactions.Write[](16);
         for (uint256 i = 0; i < many.length; i++) many[i] = _budget(Mainnet.WETH, address(uint160(0x1000 + i)), 1e18);
         g = _motion(many);
         console2.log("FACTORY 16 budgets in one motion: enactMotion gas", g);
@@ -403,7 +285,7 @@ contract UniversalFactoryRehearsal is EnabledVault {
 
     /// @dev The onboarding of NEW_VAULT, as ten writes. The trees are the ones that the policy compiler writes
     ///      for the launch policy's own ERC-4626 venue, sUSDS, whose trees name no address but the avatar.
-    function _onboarding(uint128 budget) internal returns (UniversalFactory.Write[] memory w) {
+    function _onboarding(uint128 budget) internal returns (IExecuteTreasuryRoleTransactions.Write[] memory w) {
         bytes32 key = _key(Mainnet.WETH, NEW_VAULT);
         IRoles.ConditionFlat[] memory approve = new IRoles.ConditionFlat[](3);
         approve[0] = IRoles.ConditionFlat(0, T_CALLDATA, OP_MATCHES, "");
@@ -416,7 +298,7 @@ contract UniversalFactoryRehearsal is EnabledVault {
         zero[0] = IRoles.ConditionFlat(0, T_CALLDATA, OP_MATCHES, "");
         zero[1] = IRoles.ConditionFlat(0, T_STATIC, OP_PASS, "");
         zero[2] = IRoles.ConditionFlat(0, T_STATIC, OP_EQUAL_TO, abi.encode(uint256(0)));
-        w = new UniversalFactory.Write[](10);
+        w = new IExecuteTreasuryRoleTransactions.Write[](10);
         // the operator modifier, as the governance role
         w[0] = _govern(abi.encodeCall(IRoles.setAllowance, (key, budget, budget, budget, 30 days, 0)));
         w[1] = _govern(abi.encodeCall(IRoles.scopeFunction, (OPERATOR, Mainnet.WETH, APPROVE, approve, 0)));
@@ -431,16 +313,16 @@ contract UniversalFactoryRehearsal is EnabledVault {
         w[9] = _exitWrite(abi.encodeCall(IRoles.scopeFunction, (EMERGENCY, Mainnet.WETH, APPROVE, zero, 0)));
     }
 
-    function _exitWrite(bytes memory write) internal view returns (UniversalFactory.Write memory) {
+    function _exitWrite(bytes memory write) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(safetyMod, EXIT_GOVERNANCE, address(safetyMod), write);
     }
 
-    function _burn(address share, uint256 amount) internal view returns (UniversalFactory.Write memory) {
+    function _burn(address share, uint256 amount) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(firstLossMod, FIRST_LOSS_BURN, share, abi.encodeWithSignature("burn(uint256)", amount));
     }
 
     /// @dev Insurance money: the insurance-funding role's transfer of a token from the Asset Safe.
-    function _money(address token, address receiver, uint256 amount) internal view returns (UniversalFactory.Write memory) {
+    function _money(address token, address receiver, uint256 amount) internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _w(opMod, INSURANCE_FUNDING, token, abi.encodeCall(IERC20.transfer, (receiver, amount)));
     }
 

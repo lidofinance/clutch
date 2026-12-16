@@ -55,8 +55,8 @@ class SepoliaMotionTest(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Unknown motion 'nope'", result.stderr)
 
-    def test_each_write_uses_a_role_of_the_universal_factory_on_its_modifier(self):
-        factory = self.manifest["universalFactory"].lower()
+    def test_each_write_uses_a_role_of_the_treasury_factory_on_its_modifier(self):
+        factory = self.manifest["treasuryFactory"].lower()
         names = ["caps", "insurance-funding", "insurance", "first-loss-burn", "approvals", "orders-governance", "exit-governance", "insurance-governance", "restart"]
         used = set()
         for name in names:

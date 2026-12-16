@@ -324,12 +324,12 @@ export function checkProtected(modifiers: Artifact["modifiers"], manifest: Recor
 }
 
 /**
- * Who may hold a role (ADR 005, decision 35): the committee's Safe, the emergency Safe and the universal factory,
+ * Who may hold a role (ADR 005, decision 35): the committee's Safe, the emergency Safe and the treasury factory,
  * which the manifest names. A key that one person holds is never a role member, so no single key acts for a vault
  * account.
  */
 export function checkMembers(modifiers: Artifact["modifiers"], manifest: Record<string, any>) {
-  const holders = ["operatorSafe", "emergencySafe", "universalFactory"]
+  const holders = ["operatorSafe", "emergencySafe", "treasuryFactory"]
     .filter((field) => typeof manifest[field] === "string")
     .map((field) => getAddress(manifest[field]));
   if (holders.length === 0) throw new Error("the manifest names no account that may hold a role (ADR 005, decision 35)");
@@ -338,7 +338,7 @@ export function checkMembers(modifiers: Artifact["modifiers"], manifest: Record<
       for (const member of role.members) {
         if (!holders.includes(getAddress(member.address))) {
           throw new Error(
-            `${m.ref}.${role.name}: ${member.name ?? member.address} may not hold a role; only the committee's Safe, the emergency Safe and the universal factory may (ADR 005, decision 35)`,
+            `${m.ref}.${role.name}: ${member.name ?? member.address} may not hold a role; only the committee's Safe, the emergency Safe and the treasury factory may (ADR 005, decision 35)`,
           );
         }
       }
@@ -420,10 +420,10 @@ export function freeRouteParameters(signature: string, conditions: Flat[], wildc
  * No free route in a role that a Safe holds (ADR 005, decision 36). Such a role calls no whole target, and each
  * of its functions pins every address, bytes, string, tuple and array parameter, or has the parameter in
  * `FREE_BY_DESIGN`. A swap router with a free executor, or a call with free calldata, does not compile. The roles
- * that the universal factory alone holds write policy, and the checks above bound them.
+ * that the treasury factory alone holds write policy, and the checks above bound them.
  */
 export function checkFreeParameters(modifiers: Artifact["modifiers"], manifest: Record<string, any>) {
-  const factory = typeof manifest.universalFactory === "string" ? getAddress(manifest.universalFactory) : null;
+  const factory = typeof manifest.treasuryFactory === "string" ? getAddress(manifest.treasuryFactory) : null;
   const zero = `0x${"0".repeat(64)}`;
   for (const m of modifiers) {
     for (const role of m.roles) {

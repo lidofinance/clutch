@@ -43,12 +43,12 @@
     "INV-021", "INV-038", "ADR-013#d11", "doc:docs/specs/threat-model.md#failure-modes"]
 
 - id: motions-reviewed
-  assumption: "Someone reads every motion of the universal factory within its 72 hours, compares its [[raw write|raw writes]] with the policy's source, and objects to a write that widens beyond it. The policy of each motion role never lets a write reach an administrative function, a membership, or a delegatecall other than the order signer's."
+  assumption: "Someone reads every motion of the treasury factory within its 72 hours, compares its [[raw write|raw writes]] with the policy's source, and objects to a write that widens beyond it. The policy of each motion role never lets a write reach an administrative function, a membership, or a delegatecall other than the order signer's."
   kind: trust
   why: "Motions change the vault without a DAO vote. The factory checks no write's content, so the [[objection window]] is the bound on where funds go."
   breaks: "A motion that nobody objects to can give the operator a transfer to any address or set any budget, and the vault's funds can then leave. A motion can also point the operator at an unaudited contract."
   watched_by: ["test:test_uf_motion_can_widen_without_a_receiver_or_a_budget", "test:test_uf_motion_fails_as_a_whole_on_a_write_that_a_modifier_refuses", "test:test_replay_the_example_motion", "test:test_watch_events_with_a_widening_motion_open"]
-  watch_note: "The factory passes INV-032 to INV-035 on a fork against the live Easy Track, and the first test shows the widening that it does not stop. The motion roles' limits are the layer that holds on chain (INV-004, INV-025, INV-040). The `motion` command builds a motion from a merged policy change, and its check fails a motion that writes anything else; a fork test enacts one such motion. The motion detector passes an open motion only if it is the repository's pending motion and the chain holds its base policy; fork tests run it on the live Easy Track's logs. Lido's monitoring does not run it yet, and the other alerts are not built. An external audit is due in phase 3."
+  watch_note: "Easy Track's own tests and Clutch's fork tests against the live Easy Track check INV-032 to INV-035. The first test shows the widening that the factory does not stop. The motion roles' limits are the layer that holds on chain (INV-004, INV-025, INV-040). The `motion` command builds a motion from a merged policy change, and its check fails a motion that writes anything else; a fork test enacts one such motion. The motion detector passes an open motion only if it is the repository's pending motion and the chain holds its base policy; fork tests run it on the live Easy Track's logs. Lido's monitoring does not run it yet, and the other alerts are not built. An external audit is due in phase 3."
   sources: ["ADR-013#d8", "ADR-013#d10", "ADR-013#d11", "ADR-013#consequences",
     "ADR-013#confirmation", "ADR-013#proposed-direction", "INV-004", "INV-032", "INV-033", "INV-034", "INV-035", "OD-49",
     "lip:part-4", "OD-134", "OD-135", "ADR-013#d19", "INV-025", "INV-040", "OD-118",
@@ -79,7 +79,7 @@
 - id: artifact-is-policy
   assumption: "The committed artifact, compiled from the constellation, is the only statement of the policy."
   kind: design
-  why: "Reviewers approve the artifact. The enabling vote, the motions of the universal factory and the drift detector consume it. Nothing is signed that the compiler did not produce from the same commit."
+  why: "Reviewers approve the artifact. The enabling vote, the motions of the treasury factory and the drift detector consume it. Nothing is signed that the compiler did not produce from the same commit."
   breaks: "A transaction built in the hosted Zodiac app, or a change made in its UI, becomes unreviewed drift. The tests, the vote and the detector can then disagree."
   watched_by: ["doc:.github/workflows/policy.yml", "test:test_roundtrip_events_after_the_enabling_vote"]
   watch_note: "CI fails when the artifact differs from a fresh compile. The round-trip check rebuilds the modifiers' state from their events and compares it with the artifact (INV-016); it runs on the rehearsal's vault, and a fork test shows that it reports an emergency revoke. The drift detector runs it against the policy that the repository says the chain holds; Lido's monitoring does not run it yet."
@@ -280,11 +280,11 @@
 - id: harness-faithful
   assumption: "The test harness behaves like the real system for what the tests claim."
   kind: design
-  why: "The LIP's Implemented parts rest on fork tests. Nothing is deployed, and no audit is done."
+  why: "The LIP's Implemented parts rest on fork tests and test stands. Nothing is deployed on mainnet, and no audit is done."
   breaks: "Green tests can miss real behaviour: the real Aragon Voting path, the real Easy Track and the screening guard."
   watched_by: ["test:test_02_enabling_vote_end_to_end"]
-  watch_note: "The kit's harness mocks Aragon Voting, the Aragon Agent, Easy Track and its executor, and uses stand-in addresses for the committee's Safe, the emergency Safe, the first-loss Safe and the orders account. The enabling-vote rehearsal, the universal factory's tests and the orders account's tests run the real Aragon Voting, Finance and Easy Track, and the orders account's tests settle through CoW's settlement contract."
-  sources: ["doc:test/README.md#what-is-real-and-what-is-mocked", "lip:part-1"]
+  watch_note: "The kit's harness mocks Aragon Voting, the Aragon Agent, Easy Track and its executor, and uses stand-in addresses for the committee's Safe, the emergency Safe, the first-loss Safe and the orders account. The enabling-vote rehearsal, the tests of the treasury factory's motions and the orders account's tests run the real Aragon Voting, Finance and Easy Track, and the orders account's tests settle through CoW's settlement contract."
+  sources: ["doc:test/README.md#what-is-real-and-what-is-mocked", "lip:part-1", "doc:README.md#status"]
 
 - id: branch-rule
   assumption: "CODEOWNERS and the branch rule on `main` are active, so someone other than the author reviews every merge."

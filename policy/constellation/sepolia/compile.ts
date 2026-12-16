@@ -52,7 +52,7 @@ export function buildNodes(manifest: Record<string, any>) {
     call(m.operatorModifier, "scopeFunction(bytes32,address,bytes4,(uint8,uint8,uint8,bytes)[],uint8)", key(assetOperator), notAdmin, undefined, undefined, c.lt(2)),
     call(m.operatorModifier, "setAllowance(bytes32,uint128,uint128,uint128,uint64,uint64)", anyOf([key("orders_weth"), key("orders_usdc"), derivedKey]), undefined, undefined, undefined, c.gte(PERIOD)),
   ];
-  // The motion roles of main, with the stand's tokens and keys. The universal factory holds each one.
+  // The motion roles of main, with the stand's tokens and keys. The treasury factory holds each one.
   const usdc = tokens[1];
   const exitGovernance = [
     call(m.safetyModifier, SCOPE_TARGET, key(assetEmergency), notAdmin),
@@ -88,8 +88,8 @@ export function buildNodes(manifest: Record<string, any>) {
   const nodes = {
     operator_modifier: node(m.operatorModifier, m.assetSafe, {
       [assetOperator]: role(m.operatorSafe, tokens.map((token, i) => call(token, "transfer(address,uint256)", m.ordersSafe, c.withinAllowance(i ? "orders_usdc" : "orders_weth")))),
-      governance: role(m.universalFactory, governance),
-      "insurance-funding": role(m.universalFactory, tokens.map((token) => call(token, "transfer(address,uint256)", m.firstLossSafe, c.withinAllowance(derivedKeyOf(token, m.firstLossSafe))))),
+      governance: role(m.treasuryFactory, governance),
+      "insurance-funding": role(m.treasuryFactory, tokens.map((token) => call(token, "transfer(address,uint256)", m.firstLossSafe, c.withinAllowance(derivedKeyOf(token, m.firstLossSafe))))),
     }, { orders_weth: allowance(1n * 10n ** 18n), orders_usdc: allowance(1000n * 10n ** 6n) }),
     safety_modifier: node(m.safetyModifier, m.assetSafe, {
       [assetEmergency]: role(m.emergencySafe, [
@@ -97,8 +97,8 @@ export function buildNodes(manifest: Record<string, any>) {
         ...revoke(m.operatorModifier, assetOperator),
         call(m.assetSafe, "disableModule(address,address)", undefined, m.operatorModifier),
       ]),
-      restart: role(m.universalFactory, [call(m.assetSafe, "enableModule(address)", m.operatorModifier)]),
-      "exit-governance": role(m.universalFactory, exitGovernance),
+      restart: role(m.treasuryFactory, [call(m.assetSafe, "enableModule(address)", m.operatorModifier)]),
+      "exit-governance": role(m.treasuryFactory, exitGovernance),
     }),
     orders_modifier: node(m.ordersModifier, m.ordersSafe, {
       [ordersOperator]: role(m.operatorSafe, [
@@ -119,19 +119,19 @@ export function buildNodes(manifest: Record<string, any>) {
         ...revoke(m.ordersModifier, ordersOperator),
       ]),
       // Zodiac keeps one policy per role key, so the orders governance role has its own key.
-      "orders-governance": role(m.universalFactory, ordersGovernance),
-      approvals: role(m.universalFactory, tokens.map((token) => call(token, "approve(address,uint256)", d("vaultRelayer")))),
+      "orders-governance": role(m.treasuryFactory, ordersGovernance),
+      approvals: role(m.treasuryFactory, tokens.map((token) => call(token, "approve(address,uint256)", d("vaultRelayer")))),
     }),
     first_loss_modifier: node(m.firstLossModifier, m.firstLossSafe, {
       "first-loss": role(m.operatorSafe, [m.usdQueue, m.ethQueue].flatMap((queue) => [
         call(queue, "redeem(uint256)"), call(queue, "claim(address,uint32[])", m.agent),
       ])),
-      "first-loss-burn": role(m.universalFactory, [m.usdShare, m.ethShare].map((token) => call(token, "burn(uint256)"))),
-      insurance: role(m.universalFactory, deposits.flatMap(([token, queue]) => [
+      "first-loss-burn": role(m.treasuryFactory, [m.usdShare, m.ethShare].map((token) => call(token, "burn(uint256)"))),
+      insurance: role(m.treasuryFactory, deposits.flatMap(([token, queue]) => [
         call(token, "approve(address,uint256)", queue),
         call(queue, "deposit(uint224,address,bytes32[])", undefined, ZeroAddress),
       ])),
-      "insurance-governance": role(m.universalFactory, insuranceGovernance),
+      "insurance-governance": role(m.treasuryFactory, insuranceGovernance),
     }),
   };
   return nodes;

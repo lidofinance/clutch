@@ -101,7 +101,7 @@
   sources: ["ADR-005#d24", "ADR-005#d25", "ADR-005#d26"]
 
 - term: Enabling vote
-  plain: "The DAO vote that turns the system on. It registers the [[universal factory]] and the two top-up factories, pays the vault's initial funding from the treasury to the Asset Safe, and approves the hash of each Safe batch. Anyone sends the batches after the vote: they apply the policy compiled for mainnet, grant the roles, and set up the orders account and the first-loss Safe."
+  plain: "The DAO vote that turns the system on. It registers the [[treasury factory]] and the two top-up factories, pays the vault's initial funding from the treasury to the Asset Safe, and approves the hash of each Safe batch. Anyone sends the batches after the vote: they apply the policy compiled for mainnet, grant the roles, and set up the orders account and the first-loss Safe."
   sources: ["ADR-004#d14", "ADR-010#d22", "ADR-010#proposed-direction", "ADR-008#d19", "ADR-013#d6",
     "ADR-014#d14", "doc:docs/specs/enabling-vote.md#the-vote", "ADR-005#d32"]
 
@@ -119,7 +119,7 @@
     "ADR-014#d10"]
 
 - term: First-loss Safe
-  plain: "A Safe that Aragon Voting owns, which holds the [[first-loss shares]] and the insurance funds. Its one modifier carries the universal factory's roles, which burn, fund and pay out only by enacted motion, and a role of the committee's Safe, which redeems to the Asset Safe."
+  plain: "A Safe that Aragon Voting owns, which holds the [[first-loss shares]] and the insurance funds. Its one modifier carries the treasury factory's roles, which burn, fund and pay out only by enacted motion, and a role of the committee's Safe, which redeems to the Asset Safe."
   sources: ["ADR-008#d19", "ADR-008#d21", "ADR-008#d23", "ADR-014#d4", "ADR-014#d10", "INV-021"]
 
 - term: Fortnightly snapshot
@@ -164,11 +164,11 @@
   sources: ["ADR-005#d6"]
 
 - term: Motion
-  plain: "One Easy Track proposal. Its factory's [[trusted caller]] creates it, and it enacts after the [[objection window]]. Easy Track rebuilds and hash-checks its script at enactment. A Clutch motion comes from the [[universal factory]], or, for a top-up, from a top-up factory."
+  plain: "One Easy Track proposal. Its factory's [[trusted caller]] creates it, and it enacts after the [[objection window]]. Easy Track rebuilds and hash-checks its script at enactment. A Clutch motion comes from the [[treasury factory]], or, for a top-up, from a top-up factory."
   sources: ["ADR-005#d31", "ADR-010#d24", "ADR-006#context", "ADR-013#d5", "INV-005"]
 
 - term: Motion counter
-  plain: "A number that the universal factory keeps. Each motion names the counter that it saw at creation. When the emergency Safe or Aragon Voting raises it, every open motion fails at enactment, and its creator or Aragon Voting cancels it. The emergency Safe raises it at every stop."
+  plain: "A number that the treasury factory keeps. Each motion names the counter that it saw at creation. When the emergency Safe or Aragon Voting raises it, every open motion fails at enactment, and its creator or Aragon Voting cancels it. The emergency Safe raises it at every stop."
   sources: ["ADR-013#d10", "ADR-013#proposed-direction", INV-033, "runbook:Raise the motion counter"]
 
 - term: Objection window
@@ -223,7 +223,7 @@
 
 
 - term: Raw write
-  plain: "One call in a [[motion]]: it names one of the vault's four modifiers, a role, a target and the call's data. The universal factory makes it as that role and checks nothing in it. The policy of that role on its modifier decides whether the call passes. A raw write can widen a permission, so the [[objection window]] is the bound on where funds go."
+  plain: "One call in a [[motion]]: it names one of the vault's four modifiers, a role, a target and the call's data. The treasury factory makes it as that role and checks nothing in it. The policy of that role on its modifier decides whether the call passes. A raw write can widen a permission, so the [[objection window]] is the bound on where funds go."
   sources: ["ADR-013#d11", "ADR-013#d18", "ADR-013#consequences", INV-034]
 
 - term: Snapshot vote
@@ -250,12 +250,17 @@
   plain: "An Easy Track motion that pays the Asset Safe from the DAO treasury, through Aragon Finance. The committee's Safe creates it through one of two top-up factories: one for stETH, and one for DAI, USDC, USDT and sUSDS. A [[funding registry]] holds each factory's limit for three months, and LDO holders can object for 72 hours. The [[enabling vote]] pays the initial funding; after it, top-up motions are the only funding path."
   sources: ["ADR-014#d13", "ADR-014#d14", "ADR-014#d15", "ADR-014#d16", "ADR-014#d18", "runbook:Top up the vault"]
 
+- term: Treasury factory
+  plain: "Easy Track's `ExecuteTreasuryRoleTransactions` factory. It lives in the Easy Track repository, which holds its code, its tests, its deploy script and its deployment records. Clutch keeps no copy. It builds every Clutch [[motion]] but a [[top-up motion]], and holds the roles that motions use. Its registration allows one call, its own `applyMotion`, in which it checks a motion again and makes the motion's writes. A motion is a list of [[raw write|raw writes]]. The factory keeps a [[policy version]] and a [[motion counter]], and it cannot be upgraded."
+  sources: ["ADR-006#d1", "ADR-013#d5", "ADR-013#d6", "ADR-013#d8", "ADR-013#d10", "ADR-013#d11", "ADR-013#d18", "INV-032",
+    "doc:docs/specs/invariants.md#invariants", "doc:docs/specs/hoodi-stand.md#flow"]
+
 - term: Treasury share
   plain: "The largest part of the DAO's non-LDO treasury that the vault may hold. It is Clutch's own rule: the mandate's text holds no such share, and the acceptor sets the figure."
   sources: ["ADR-008#d33", "ADR-008#proposed-direction"]
 
 - term: Trusted caller
-  plain: "The only address that may create motions on an Easy Track factory, fixed when the factory is deployed. For the universal factory it is the committee's Safe. A new committee Safe therefore needs a new factory, which is a vote."
+  plain: "The only address that may create motions on an Easy Track factory, fixed when the factory is deployed. For the treasury factory it is the committee's Safe. A new committee Safe therefore needs a new factory, which is a vote."
   sources: ["ADR-005#d31", "ADR-010#d24", "ADR-013#d4", "ADR-013#proposed-direction"]
 
 - term: TWAP
@@ -263,12 +268,8 @@
   sources: ["ADR-007#d18", "ADR-007#d24",
     "doc:docs/research/cow-orders-account-2026-10-06.md#conditional-orders-twap-and-stop-loss"]
 
-- term: Universal factory
-  plain: "The one Easy Track factory of Clutch's own code. It builds every Clutch [[motion]] but a [[top-up motion]], and holds the roles that motions use. Its registration allows one call, its own `applyMotion`, in which it checks a motion again and makes the motion's writes. A motion is a list of [[raw write|raw writes]]. The factory keeps a [[policy version]] and a [[motion counter]], and it cannot be upgraded."
-  sources: ["ADR-013#d5", "ADR-013#d6", "ADR-013#d8", "ADR-013#d10", "ADR-013#d11", "ADR-013#d18", "INV-032"]
-
 - term: Policy version
-  plain: "A number that the universal factory keeps. A motion that writes on one of the vault's four modifiers names the policy version that it saw at creation, and its enactment raises the number. If another such motion enacted first, the motion fails at enactment, so two motions cannot undo each other. A motion that only acts, such as a burn, a payout or a restart, does not name it."
+  plain: "A number that the treasury factory keeps. A motion that writes on one of the vault's four modifiers names the policy version that it saw at creation, and its enactment raises the number. If another such motion enacted first, the motion fails at enactment, so two motions cannot undo each other. A motion that only acts, such as a burn, a payout or a restart, does not name it."
   sources: ["ADR-013#d2", "ADR-013#d10", "ADR-013#proposed-direction", "INV-033"]
 
 - term: Watch-tower

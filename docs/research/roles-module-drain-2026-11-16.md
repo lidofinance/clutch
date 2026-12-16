@@ -9,7 +9,7 @@ valid_as_of: 2026-11-17
 stale_after: 2027-02-28T00:00:00Z
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-11-17T20:16:01Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -39,6 +39,8 @@ sources:
 ---
 
 # A Safe drained through its Roles module on 2026-11-16, and the Clutch design
+
+Note, 2026-12-03: this record names Clutch's former universal factory as a role holder. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)); see [ADR 013](/adr/013-one-easy-track-factory.md).
 
 EM asked the agent how the drain relates to the Clutch design, what Clutch should do, and how to harden it [s8]. The agent read the transaction and simulated calls on mainnet, read two press reports, and checked the committed policy of `main`. It did not read the modifier's whole event history, and it did not identify the wallet's owner.
 

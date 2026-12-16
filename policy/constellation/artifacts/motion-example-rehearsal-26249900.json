@@ -5,14 +5,14 @@
   "base": {
     "ref": "artifacts/rehearsal-26249900.json",
     "commit": null,
-    "sha256": "e168ab8232560f397d834c3d7632e4a402f594454d560d283552001384cfae4e"
+    "sha256": "533c311e22346b75678bf0aa05ca23328cdd49201f2a0d7d0d9e30fe4c800ae0"
   },
   "head": {
     "ref": "compiler/motion.example.ts",
     "commit": null,
-    "sha256": "089e8a519d3ea46e35cf10868d716ebc1891a4f419db812aa1dc16f230997647"
+    "sha256": "9213ac01d2e27ecbb4a1e8ae0537eaa12bfeee43d73bf923610e507e9f71028c"
   },
-  "epoch": "0",
+  "counter": "0",
   "policyVersion": "0",
   "writes": [
     {

@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/opus-5.5
-  at: 2026-11-16T17:54:56Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -76,7 +76,7 @@ Do not mark a parent row as complete until its required variants pass [s1][s3][s
 
 | Axis | Required variants |
 |---|---|
-| Caller | Committee Safe, Emergency Safe, universal factory, Voting owner path, owner EOA directly, unrelated EOA |
+| Caller | Committee Safe, Emergency Safe, the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, Voting owner path, owner EOA directly, unrelated EOA |
 | Role and account | Correct key; old key; another account's key; missing role; wrong modifier; wrong avatar |
 | Input | Valid; zero; minimum; exact limit; one raw unit outside the limit; malformed data; wrong token, spender, handler or receiver |
 | State | Before use; after partial use; exhausted; expired; revoked; module disabled; approval zeroed; restored |
@@ -201,7 +201,7 @@ They do not test Earn economics [s4][s9].
 
 ## G. Burn motions and Easy Track
 
-The universal factory creates all motions.
+The treasury factory creates all motions.
 The Easy Track executor holds no role and is not a module of any modifier.
 The burn factory is retired.
 The rows below record the evidence for the burn factory.
@@ -240,7 +240,7 @@ Basis: the 14-role graph, `orders-governance` on the orders modifier, scoped gra
 | GOV-03 | The None and Send options follow the specification. DelegateCall and Both fail for each grant selector. An existing delegatecall grant cannot be widened | F: `test_GOV_existing_delegatecall_can_only_be_downgraded` |
 | GOV-04 | Governance cannot change membership, the default role, owner, avatar, target, adapters, Safe modules, guard, fallback handler or singleton | F: `test_GOV_fallback_and_singleton_routes_fail_at_policy_boundary` |
 | GOV-05 | Both known allowance keys permit the intended period and balance changes. Foreign keys, a period below the floor and wrong timestamp behavior fail or have a specified result | F: `test_GOV_allowance_timestamp_classes_and_overflow_recovery` |
-| GOV-06 | Only the universal factory holds `orders-governance` and `approvals` on Orders. The executor holds no role and cannot get owner authority through another call route | F: `test_MOT_executor_holds_no_motion_role`, `test_MOT_orders_governance_motion_restores_a_revoked_cancel`, `test_MOT_approvals_motion_sets_the_relayer_approval`, `test_GOV_executor_cannot_use_direct_owner_or_module_routes` |
+| GOV-06 | Only the treasury factory holds `orders-governance` and `approvals` on Orders. The executor holds no role and cannot get owner authority through another call route | F: `test_MOT_executor_holds_no_motion_role`, `test_MOT_orders_governance_motion_restores_a_revoked_cancel`, `test_MOT_approvals_motion_sets_the_relayer_approval`, `test_GOV_executor_cannot_use_direct_owner_or_module_routes` |
 | GOV-07 | Governance operates only while its Asset modifier is enabled. After the modifier is disabled, only Voting performs the reviewed owner restoration | F: `test_GOV_*` |
 | GOV-08 | The full path, governance motion → factory → executor, validates the script and enactment. Impersonation of the executor alone is not sufficient | D: this stand has no suitable governance factory |
 | GOV-09 | The direct Voting owner path succeeds. A non-owner cannot drive Voting. A failed owner batch is atomic. Owner restoration must not restore a permission that was revoked later | P: `test_GOV_stale_owner_restore_rearms_later_revocation_selective_restart_preserves_it`; no check before signature [s12] |

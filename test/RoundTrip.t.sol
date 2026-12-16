@@ -5,7 +5,7 @@ import {Vm} from "forge-std/Vm.sol";
 import {console2} from "forge-std/Test.sol";
 import {IRoles} from "../src/interfaces/IRoles.sol";
 import {IERC20} from "../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {Recorded} from "./rehearsal/Recorded.sol";
@@ -47,7 +47,7 @@ contract RoundTrip is Recorded {
     }
 
     /// @dev After the enabling vote: every role member is the committee's Safe, the emergency Safe or the
-    ///      universal factory, and no modifier has a transaction unwrapper. The events are the whole history of
+    ///      treasury factory, and no modifier has a transaction unwrapper. The events are the whole history of
     ///      the four modifiers; the modifiers' own getter answers for the usual MultiSend contracts.
     function test_role_holders_and_no_unwrapper_after_the_enabling_vote() public {
         _deployAndEnable();
@@ -64,7 +64,7 @@ contract RoundTrip is Recorded {
                 held++;
                 assertTrue(
                     member == Mainnet.COMMITTEE_SAFE || member == address(emergency) || member == address(uf),
-                    "only the committee's Safe, the emergency Safe and the universal factory hold a role"
+                    "only the committee's Safe, the emergency Safe and the treasury factory hold a role"
                 );
             }
         }
@@ -138,7 +138,7 @@ contract RoundTrip is Recorded {
         payout[0] = IRoles.ConditionFlat(0, 5, 5, "");
         payout[1] = IRoles.ConditionFlat(0, 1, 16, abi.encode(FUND_PAYOUT));
         payout[2] = IRoles.ConditionFlat(0, 1, 28, abi.encode(key));
-        UniversalFactory.Write[] memory ws = new UniversalFactory.Write[](3);
+        IExecuteTreasuryRoleTransactions.Write[] memory ws = new IExecuteTreasuryRoleTransactions.Write[](3);
         address mod = address(firstLossMod);
         ws[0] = _w(firstLossMod, insuranceGovernance, mod, abi.encodeCall(IRoles.scopeTarget, (insurance, Mainnet.USDT)));
         ws[1] = _w(firstLossMod, insuranceGovernance, mod, abi.encodeCall(IRoles.scopeFunction, (insurance, Mainnet.USDT, IERC20.transfer.selector, payout, 0)));
@@ -190,8 +190,8 @@ contract RoundTrip is Recorded {
     ///      not enact: the detector must not settle it, and must report the enacted motion.
     function test_watch_events_after_another_motion_enacts_the_pending_writes() public {
         _deployAndEnable();
-        (,, UniversalFactory.Write[] memory writes) = uf.decodeEVMScriptCallData(vm.parseJsonBytes(vm.readFile(EXAMPLE), ".calldata"));
-        UniversalFactory.Write[] memory more = new UniversalFactory.Write[](writes.length + 1);
+        (,, IExecuteTreasuryRoleTransactions.Write[] memory writes) = uf.decodeEVMScriptCallData(vm.parseJsonBytes(vm.readFile(EXAMPLE), ".calldata"));
+        IExecuteTreasuryRoleTransactions.Write[] memory more = new IExecuteTreasuryRoleTransactions.Write[](writes.length + 1);
         for (uint256 i = 0; i < writes.length; i++) more[i] = writes[i];
         more[writes.length] =
             _w(ordersMod, APPROVALS, Mainnet.USDC, abi.encodeCall(IERC20.approve, (Mainnet.COW_VAULT_RELAYER, type(uint256).max)));
@@ -205,7 +205,7 @@ contract RoundTrip is Recorded {
 
     /// @dev What the deployed modifiers say to writes of the motion roles, one by one: the ground truth for the
     ///      motion check's evaluation of a role's conditions. Each case is a call of a modifier on itself, made
-    ///      as the universal factory, on the state after the enabling vote. The file holds each write with
+    ///      as the treasury factory, on the state after the enabling vote. The file holds each write with
     ///      whether the modifier accepted it.
     function test_guard_cases_for_the_motion_check() public {
         _deployAndEnable();
@@ -318,7 +318,7 @@ contract RoundTrip is Recorded {
         console2.log("ROUNDTRIP guard cases: accepted, refused", accepted, refused);
     }
 
-    /// @dev One guard case: the write as the universal factory, with the modifier's answer, on a state that the
+    /// @dev One guard case: the write as the treasury factory, with the modifier's answer, on a state that the
     ///      case does not keep.
     function _case(IRoles modifier_, bytes32 role, bytes memory data) internal {
         uint256 snap = vm.snapshotState();
@@ -337,7 +337,7 @@ contract RoundTrip is Recorded {
     }
 
     /// @dev A write that no policy change holds: a transfer of WETH for the operator, with no condition.
-    function _widening() internal view returns (UniversalFactory.Write memory) {
+    function _widening() internal view returns (IExecuteTreasuryRoleTransactions.Write memory) {
         return _govern(abi.encodeCall(IRoles.allowFunction, (OPERATOR, Mainnet.WETH, IERC20.transfer.selector, 0)));
     }
 }

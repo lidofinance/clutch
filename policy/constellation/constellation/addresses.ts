@@ -13,6 +13,8 @@
 // Changed for Clutch on 2026-11-08: the universal factory holds the motion
 // roles in place of Easy Track's script executor (ADR 013, decision 18).
 // Changed for Clutch on 2026-11-11: the first-loss modifier (ADR 008).
+// Changed for Clutch on 2026-12-03: Easy Track's ExecuteTreasuryRoleTransactions
+// factory replaces the universal factory; the manifest names it treasuryFactory.
 import { readFileSync } from "node:fs";
 
 /**
@@ -48,11 +50,11 @@ export type Manifest = {
    */
   emergencySafe: string;
   /**
-   * The universal factory, which holds the motion roles: governance, restart, insurance funding, exit governance,
+   * Easy Track's ExecuteTreasuryRoleTransactions factory, which holds the motion roles: governance, restart, insurance funding, exit governance,
    * and the orders modifier's governance and approvals. An enacted motion's one call makes its writes as these
-   * roles (ADR 013, decision 18). The kit, which has no universal factory, names its mock script executor.
+   * roles (ADR 013, decision 18). The kit, which has no treasury factory, names its mock script executor.
    */
-  universalFactory: string;
+  treasuryFactory: string;
   /** The first-loss Safe: the only receiver of insurance money (ADR 014, decision 7). */
   firstLossSafe: string;
   /**
@@ -81,7 +83,7 @@ const PINNED = [
   "safetyModifier",
   "operatorSafe",
   "emergencySafe",
-  "universalFactory",
+  "treasuryFactory",
   "firstLossSafe",
   "ordersAccount",
 ] as const;
@@ -168,7 +170,7 @@ export const NAMES: Record<string, string> = {
   [manifest.safetyModifier]: "safety modifier",
   [manifest.operatorSafe]: "committee's Safe",
   [manifest.emergencySafe]: "emergency Safe",
-  [manifest.universalFactory]: "universal factory",
+  [manifest.treasuryFactory]: "treasury factory",
   [manifest.firstLossSafe]: "first-loss Safe",
   [manifest.ordersAccount]: "orders account",
   ...(manifest.ordersModifier ? { [manifest.ordersModifier]: "orders modifier" } : {}),

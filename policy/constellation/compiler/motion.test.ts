@@ -63,7 +63,7 @@ test("the calldata is the factory's: the counter, the policy version, and the wr
   );
   expect(calldata).toBe(expected);
   const decoded = decodeMotion(calldata);
-  expect(decoded.epoch).toBe(3n);
+  expect(decoded.counter).toBe(3n);
   expect(decoded.policyVersion).toBe(7n);
   expect(decoded.writes.map((w) => ({ ...w, modifier: lower(w.modifier), to: lower(w.to) }))).toEqual(writes.map((w) => ({ ...w, modifier: lower(w.modifier), to: lower(w.to) })));
 });
@@ -138,7 +138,7 @@ test("the committed example motion equals a fresh build", () => {
   expect(readFileSync(EXAMPLE_MOTION, "utf8")).toBe(exampleMotion());
   const file = JSON.parse(exampleMotion());
   expect(decodeMotion(file.calldata).writes.length).toBe(11);
-  expect(file.epoch).toBe("0");
+  expect(file.counter).toBe("0");
   expect(file.policyVersion).toBe("0");
 });
 
@@ -208,7 +208,7 @@ test("a change that no motion role can write needs a vote", () => {
     }).every((r) => r.includes("no motion role can call revoke")),
   ).toBe(true);
   expect(reasons((p) => modifierOf(p, "orders_modifier").roles.pop())[0]).toContain("goes");
-  expect(reasons((p) => (p.manifest.universalFactory = STRANGER))[0]).toContain("the manifest changes");
+  expect(reasons((p) => (p.manifest.treasuryFactory = STRANGER))[0]).toContain("the manifest changes");
 });
 
 test("the keys that a motion role writes under are read from its policy", () => {

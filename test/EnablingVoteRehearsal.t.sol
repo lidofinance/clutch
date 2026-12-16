@@ -8,13 +8,13 @@ import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {VoteBuilder} from "./rehearsal/VoteBuilder.sol";
 import {ITokenManager, IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {EnabledVault} from "./rehearsal/EnabledVault.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 
 /// @title EnablingVoteRehearsal — the enabling vote and the first weeks of
 ///        operation, rehearsed end to end on a mainnet fork.
 /// @dev The live Aragon Voting, token manager, Easy Track, script executor,
 ///      Aragon Finance and treasury take part. Only the Clutch accounts and
-///      the universal factory are new; the two top-up factories are new
+///      the treasury factory are new; the two top-up factories are new
 ///      instances of Lido's own code. The vote registers the three factories and
 ///      pays the initial funding from the treasury (enabling-vote spec). Lines that start with "REHEARSAL" are the
 ///      measurements that the research notes report.
@@ -85,7 +85,7 @@ contract EnablingVoteRehearsal is EnabledVault {
     // 2. The vote that fits: the three factories, the initial funding, then hash approvals
     // ---------------------------------------------------------------------
 
-    /// @dev The vote registers the universal factory with its address book and
+    /// @dev The vote registers the treasury factory with its address book and
     ///      the two top-up factories, and pays the initial funding to the
     ///      Asset Safe before the batches run (checked in `_enable`).
     function test_02_enabling_vote_end_to_end() public {
@@ -123,7 +123,7 @@ contract EnablingVoteRehearsal is EnabledVault {
         _operator(Mainnet.USDC, abi.encodeCall(IERC20.approve, (Mainnet.EARN_USD_DEPOSIT_QUEUE, earnBudget)), true);
         _operator(Mainnet.USDC, abi.encodeCall(IERC20.approve, (Mainnet.EARN_USD_DEPOSIT_QUEUE, 1e6)), false);
 
-        // 3e. A budget motion of the universal factory: one write of the governance role sets the key.
+        // 3e. A budget motion of the treasury factory: one write of the governance role sets the key.
         _motion(_one(_budgetKey(bytes32("earn_usd_deposit"), 400_000e6)));
         (uint128 refill, uint128 maxRefill, uint64 period, uint128 balance,) = opMod.allowances(bytes32("earn_usd_deposit"));
         console2.log("REHEARSAL budget motion: balance after enactment", uint256(balance));
@@ -142,7 +142,7 @@ contract EnablingVoteRehearsal is EnabledVault {
         opMod.execTransactionWithRole(Mainnet.USDC, 0, abi.encodeCall(IERC20.approve, (Mainnet.EARN_USD_DEPOSIT_QUEUE, 0)), 0, OPERATOR, true);
 
         _afterWindow();
-        vm.expectRevert(abi.encodeWithSelector(UniversalFactory.StaleCounter.selector, 0, 1));
+        vm.expectRevert(bytes("STALE_COUNTER"));
         et.enactMotion(openId, open);
         console2.log("REHEARSAL the counter: a motion that was open at the switch fails at enactment");
 
@@ -223,7 +223,7 @@ contract EnablingVoteRehearsal is EnabledVault {
             Mainnet.EARN_ETH_SHARE, 0, abi.encodeWithSignature("burn(uint256)", 10e18), 0, FIRST_LOSS_BURN, true
         );
         assertEq(IERC20(Mainnet.EARN_ETH_SHARE).balanceOf(address(firstLoss)), before - 10e18, "the burn by the factory's role");
-        console2.log("REHEARSAL first-loss burn of 10 earnETH shares by the universal factory's role: done");
+        console2.log("REHEARSAL first-loss burn of 10 earnETH shares by the treasury factory's role: done");
 
         // The committee's role asks for a redemption; the queue takes the shares.
         uint256 usdBefore = IERC20(Mainnet.EARN_USD_SHARE).balanceOf(address(firstLoss));

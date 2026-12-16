@@ -9,7 +9,7 @@ stale_after: 2026-12-16T00:00:00Z
 review_status: slop
 generated:
   by: claude-code/opus-5.5
-  at: 2026-11-16T17:53:48Z
+  at: 2026-12-03T12:00:00Z
 verified: []
 sources:
   - id: s1
@@ -180,6 +180,8 @@ sources:
 ---
 
 # Sepolia test results
+
+Note, 2026-12-03: the recorded runs used Clutch's former `UniversalFactory` at `0x07F2B0ede13A13c808D4ae0Aa0977748630c564F`. The factory now lives in the Easy Track repository as `ExecuteTreasuryRoleTransactions` ([source](https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol)). The [stand guide](../specs/sepolia-stand.md) describes the switch to Easy Track's factory; see [ADR 013](../adr/013-one-easy-track-factory.md).
 
 This page holds the stand's evidence: runs, public transactions and findings.
 The [stand guide](../specs/sepolia-stand.md) has the flow and the test cases. The [checklist](../specs/sepolia-setup-checklist.md) owns the coverage IDs [s7][s8].

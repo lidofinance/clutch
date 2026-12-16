@@ -18,6 +18,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0 # the stale list and the pin report read earlier commits
+          submodules: true # the invariant check reads Easy Track's tests in lib/easy-track
       - name: install validator dependency
         run: |
           python3 -m venv .venv

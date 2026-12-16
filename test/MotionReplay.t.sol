@@ -4,7 +4,7 @@ pragma solidity >=0.8.24 <0.9.0;
 import {console2} from "forge-std/Test.sol";
 import {IRoles} from "../src/interfaces/IRoles.sol";
 import {IERC20} from "../src/interfaces/Tokens.sol";
-import {UniversalFactory} from "../src/factory/UniversalFactory.sol";
+import {IExecuteTreasuryRoleTransactions} from "../src/interfaces/IExecuteTreasuryRoleTransactions.sol";
 import {Mainnet} from "./rehearsal/Mainnet.sol";
 import {IEasyTrack} from "./rehearsal/RehearsalBase.sol";
 import {EnabledVault} from "./rehearsal/EnabledVault.sol";
@@ -118,8 +118,8 @@ contract MotionReplay is EnabledVault {
     ///      budget of the head policy is on chain. Returns the number of the motion's writes.
     function _replay(string memory file) internal returns (uint256 writes) {
         bytes memory cd = vm.parseJsonBytes(file, ".calldata");
-        (uint256 motionEpoch, uint256 motionVersion, UniversalFactory.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
-        assertEq(motionEpoch, uf.epoch(), "the motion names the factory's counter");
+        (uint256 motionCounter, uint256 motionVersion, IExecuteTreasuryRoleTransactions.Write[] memory ws) = uf.decodeEVMScriptCallData(cd);
+        assertEq(motionCounter, uf.counter(), "the motion names the factory's counter");
         assertEq(motionVersion, uf.policyVersion(), "the motion names the factory's policy version");
         writes = ws.length;
 
