@@ -6,16 +6,21 @@ tags: [sepolia, testing, zodiac, deployment, process]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-15T23:42:02Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:04Z
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--the-handover-to-yt-and-the-defi-tech-team-adr-005-to-adr-015-accepted
     sha256: ddda32af97941dde144172d0527984a1d1fa543b5d50ff8d48e6ea149644f01a
+  - by: human:yt
+    at: 2026-12-15T23:45:48Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-015-with-decision-8
+    sha256: 4bb8a3586655f9a12cc8661bb22f77c47a5edf8424e100243b5ba9d2561487d4
 sources:
   - id: s1
     resource: /adr/004-specifications-and-policy-as-data.md
@@ -55,7 +60,7 @@ sources:
     title: ADR 002 — EM accepts ADRs in the interim; an accepted ADR authorises nothing on chain
   - id: s13
     resource: /registers/decision-log.md
-    title: Decision log — YT registration, EM's decisions on OD-147 to OD-153, and the stand owner's choices
+    title: Decision log — YT registration, EM's decisions on OD-147 to OD-153, the stand owner's choices, and YT's decision on OD-171
   - id: s14
     resource: "https://github.com/lidofinance/clutch/pull/44"
     title: Pull request #44 — the Sepolia stand and deployment workflow, open
@@ -98,6 +103,9 @@ sources:
   - id: s27
     resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
     title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+  - id: s28
+    resource: /specs/hoodi-stand.md
+    title: Hoodi stand — the real Easy Track, the accounts, the deployed treasury factory and what the stand does not test
 ---
 
 # ADR 015: Tests on Sepolia
@@ -133,6 +141,10 @@ EM decided on 2026-11-16, closing OD-147, OD-148, OD-151 and OD-153, and confirm
 5. The existing-state payload reaches the Sepolia workspace through a committed script behind the Sepolia guard. The script checks the payload hash and a fresh RPC comparison, calls resolve, compares the resolved specification with the payload, calls apply once and saves each status and body (OD-148 B).
 6. The stand owner may make these records by hand in the Zodiac app: the vault imports of the three existing Safes, the checked address-book entries, and the removal of the earlier workspace's draft aliases and cancelled proposals. The stand owner edits no role and no permission in the app (OD-151 B).
 7. On mainnet the orders modifier's governance role takes the key `orders-governance`, as on the stand, in the same change that brings the four keys of decision 1 (OD-153 A).
+
+YT decided on 2026-12-15, closing OD-171 [s13]:
+
+8. The stand owner may run a second stand, on Hoodi, to test motions only. The stand owner sends its public transactions only through `hoodi.just` and its guards, under the rules of the Sepolia stand. The Sepolia stand takes the treasury factory. It keeps the integration with the Zodiac app, whose Sepolia workspace shows the stand's setup, and the stand owner tests that integration again after the switch (OD-171 A).
 
 ## Proposed direction
 
@@ -198,6 +210,7 @@ Sepolia fixtures and a single controller do not prove the mainnet governance, si
 - **Keep the shared keys.** Not chosen in OD-152. The policy model blocks the two pairs of different grants from appearing as separate policies [s17].
 - **Use four account-specific keys on both networks.** Chosen in OD-152 B. Migrate the existing Sepolia roles and update the mainnet design before its initial deployment.
 - **Change Sepolia alone.** Not chosen in OD-152. This separates the test and production key schemes and leaves the mainnet policy conflict unresolved.
+- **No second stand; the Sepolia stand alone tests the treasury factory.** Not chosen in OD-171. The Sepolia stand has a mock Easy Track [s4], and Hoodi has the real Easy Track [s28].
 - **Keep `governance` on both modifiers on mainnet, or give both governance roles an account key.** Not chosen in OD-153. The first leaves a role that the hosted app does not show. The second renames a role that no conflict needs.
 
 ## Consequences
@@ -210,6 +223,7 @@ Sepolia fixtures and a single controller do not prove the mainnet governance, si
 - Code runs from a branch that is not merged. Reviewers can see it in pull request #44. Nobody has approved it [s14].
 - A key that reaches every workspace of the account also reaches the production workspace. The key condition of OD-147 controls this risk.
 - The stand keeps one controller. It does not test signer independence [s4].
+- The Hoodi stand has no CoW contracts, deposit queues or tokens. The treasury factory is not registered on Hoodi's Easy Track, and only a Hoodi DAO vote can add it [s28].
 - A role-key migration changes on-chain role identity and execution arguments. It needs permission migration and tests even when the permitted actions stay the same [s17].
 
 ## Confirmation

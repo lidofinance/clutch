@@ -6,7 +6,7 @@ tags: [governance, easy-track, factory, raw-writes]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -16,6 +16,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--the-handover-to-yt-and-the-defi-tech-team-adr-005-to-adr-015-accepted
     sha256: 9a86f443b5b3f1fbad1bfcf3c50dd00fe8de222ec0c6bff4b4ee64760bb2758a
+  - by: human:yt
+    at: 2026-12-15T23:33:07Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-013-after-the-move-of-the-treasury-factory
+    sha256: 7236a539878f266fdfce7cca0fecb61a21ea3a95a7a8db01190f33c9f619331a
 sources:
   - id: s1
     resource: /registers/decision-log.md

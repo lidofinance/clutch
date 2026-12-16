@@ -6,7 +6,7 @@ tags: [architecture, roles, safe, zodiac, emergency]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: 4a924171897610747b2307ae81078ba10c814be39a3bafa542cd0530a151db44
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: eb79b1d7553743cb13044e99cc86eda9d8a1f5b8672039596270db6e381ec94d
 sources:
   - id: s1
     resource: /registers/decision-log.md

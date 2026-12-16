@@ -6,7 +6,7 @@ tags: [funding, finance, insurance, governance]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: 41b8ca76f5f4a9da8c132a576bfce7652b7659a759f577e2e03b09190f0e0efa
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: 914469926e57be55630d40a223c890456d64071e659372a878e532d0b7b22711
 sources:
   - id: s1
     resource: /registers/decision-log.md

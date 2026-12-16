@@ -6,7 +6,7 @@ tags: [budgets, caps, reporting, monitoring, mandate]
 status: draft
 review_status: human-reviewed
 decision: accepted
-accepted_by: human:em
+accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
   at: 2026-12-03T12:00:00Z
@@ -21,6 +21,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-11-19--nine-adrs-verified-again-od-169-em-or-yt-decides-the-open-decisions
     sha256: 025b4acb0fb56c8f800f17aff154acd933d2edabbdde52d91ef5e59ffb464360
+  - by: human:yt
+    at: 2026-12-15T23:27:31Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
+    sha256: 94057e53e7380965d423fc79b3a22ef3e9609b5397492ba0f710393a50df98f7
 sources:
   - id: s1
     resource: /registers/decision-log.md
