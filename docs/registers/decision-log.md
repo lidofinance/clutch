@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-15T23:45:48Z
+  at: 2026-12-16T12:15:51Z
 verified: []
 sources:
   - id: s1
@@ -220,6 +220,9 @@ sources:
   - id: s70
     resource: "urn:clutch:review:2026-12-10-pull-request-80"
     title: EM's review of pull request 80, 2026-12-10; the text is not in the repository
+  - id: s71
+    resource: "urn:clutch:forum:mandate-proposal-2026-12"
+    title: The mandate's proposal for the research forum, as the owner gave its text to the agent on 2026-12-10; the link is not recorded
   - id: s73
     resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-001"
     title: YT's instruction to record YT's acceptance of ADR 001, 2026-12-15; the transcript is not in the repository
@@ -310,6 +313,23 @@ Recorded as:
 - YT accepts [ADR 001](/adr/001-repository-scope-visibility-licence-name.md) with the text that records OD-170 ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). The page now names YT in `accepted_by`. At this instruction, the agent recorded YT's `verified` entry under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
 - The agent reads "ADR 1" as ADR 001. The source is s73, because pull requests 81 and 82 add s71 and s72.
 - ADR 005, 006, 007, 008, 009, 010, 011, 013, 014 and 015 still wait for YT's acceptance.
+
+## 2026-12-10 — OD-172 and OD-173 opened: the forum post against OD-161 and OD-162
+
+In the review of pull request 80, EM also wrote [s70]:
+
+> not this PR, but main still says the enabling vote pays the initial funding and that Twyne is out of scope, and the forum post says the opposite on both. better to fix that before [YT] signs ADR 014 again
+
+The agent compared the two points with the text of the mandate's forum post [s71]:
+
+- Funding. The post says that the enabling vote installs the policy and registers the Easy Track channels, and that the initial top-up goes through Easy Track after go-live. [ADR 014](/adr/014-funding-by-top-up-motions.md) decision 14 says that the vote pays the initial funding (OD-161). The post describes what OD-142 chose before OD-161 replaced it.
+- Twyne. The post lists Twyne among what the vault can use at launch. [ADR 011](/adr/011-launch-scope.md) decision 16 says that Twyne is not in the launch scope (OD-162). The same list holds Lido Lend, which the post adds by Easy Track motion after launch.
+
+Recorded as:
+
+- OD-172 opened: does the enabling vote pay the vault's initial funding?
+- OD-173 opened: is Twyne in the launch scope?
+- The agent changed no ADR and no specification. It did not compare the rest of the post with the design.
 
 ## 2026-12-10 — OD-170: the treasury factory moves to Easy Track; OD-171 opened
 
