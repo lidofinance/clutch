@@ -7,7 +7,7 @@ status: draft
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-16T10:24:25Z
 verified: []
 sources:
   - id: s1
@@ -67,7 +67,7 @@ A row holds a value that someone can set or read. A decision without a value liv
 | Top-up registries' period | three calendar months | EM (OD-143) [s1] | ADR 014 |
 | Top-up registries' limit for a period | EM's indicative figure, restricted until the mandate is published, for both registries together; the stETH registry's limit in stETH and the production figures come from the attested computation | EM (OD-143) [s1]; the split between the registries is the agent's reading | ADR 014 |
 | The Easy Track executor's ceiling on one payment | 1,000 stETH; 2,000,000 of DAI, USDC, USDT or sUSDS; one motion carries several payments | Read on chain, unchanged by Clutch | ADR 014 |
-| Initial funding | not in this repository; the enabling vote pays it from the treasury to the Asset Safe | EM (OD-161) [s1]; the tokens and amounts come from the attested computation | ADR 014 |
+| Initial funding | not in this repository; top-up motions pay it from the treasury to the Asset Safe after the enabling vote | YT (OD-172) [s1]; the tokens and amounts come from the attested computation | ADR 014 |
 | Band between the two readings | not set; the committee's valuation policy sets it | EM (OD-84, OD-122) [s1] | ADR 009 |
 | Late-report flag | day 8 after month-end | EM (OD-14, OD-122) [s1] | ADR 009 |
 | Wait for the screening vendor's approval before an alert | not set; the detector specification sets it | EM (OD-88) [s1] | ADR 010 |

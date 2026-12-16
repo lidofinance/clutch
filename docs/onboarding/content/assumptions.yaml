@@ -181,10 +181,10 @@
     "doc:docs/research/cow-orders-account-2026-10-06.md#conditional-orders-twap-and-stop-loss"]
 
 - id: top-ups
-  assumption: "After the enabling vote pays the initial funding, funding is regular, so top-up motions carry all of it, within each registry's limit."
+  assumption: "Funding is regular, so top-up motions carry all of it, the initial funding included, within each registry's limit."
   kind: operational
   why: "The committee expects a top-up about every three to four months. A top-up motion takes 72 hours and uses Lido's existing top-up factories in new instances."
-  breaks: "A captured committee can pull a registry's limit in each period if nobody objects. Nothing on chain holds the mandate size, the treasury share or the runway floor: the committee's rule, an alert and the objection do. The enabling vote's payments pass no registry limit and no objection window."
+  breaks: "A captured committee can pull a registry's limit in each period if nobody objects. Nothing on chain holds the mandate size, the treasury share or the runway floor: the committee's rule, an alert and the objection do."
   watched_by: []
   watch_note: "Fork tests cover the two factories, their registries and the enabling vote's payments. The chain check of the registries' roles before the enabling vote, and the alerts on a top-up motion, are owed."
   sources: ["ADR-014#d13", "ADR-014#d14", "ADR-014#d16", "ADR-014#d18", "ADR-009#d48", "ADR-014#consequences",

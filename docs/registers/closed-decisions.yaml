@@ -1313,3 +1313,21 @@
   log:
     - "2026-12-15 — OD-171: the Hoodi stand tests motions only, and the Sepolia stand takes the treasury factory"
   adr: [ADR-015#d8]
+
+- id: OD-172
+  question: "Does the enabling vote pay the vault's initial funding?"
+  closed: 2026-12-16
+  log:
+    - "2026-12-16 — OD-172: the enabling vote pays nothing, and the initial funding comes by top-up motions"
+  adr: [ADR-014#d14, ADR-014#d18]
+  replaces:
+    - {od: OD-161}
+  refines: [OD-142, OD-146]
+
+- id: OD-173
+  question: "Is Twyne in the launch scope?"
+  closed: 2026-12-16
+  log:
+    - "2026-12-16 — OD-173: the mandate authorizes Twyne, and a motion adds it after launch"
+  adr: [ADR-011#d16]
+  refines: [OD-162]

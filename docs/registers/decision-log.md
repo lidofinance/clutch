@@ -7,7 +7,7 @@ status: stable
 review_status: slop
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-16T12:15:51Z
+  at: 2026-12-16T12:23:56Z
 verified: []
 sources:
   - id: s1
@@ -238,6 +238,18 @@ sources:
   - id: s77
     resource: "urn:clutch:interview:2026-12-15-acceptance-of-adr-015"
     title: YT's instruction to record YT's acceptance of ADR 015, 2026-12-15; the transcript is not in the repository
+  - id: s78
+    resource: "urn:clutch:interview:2026-12-16-od-172"
+    title: YT's decision of OD-172, 2026-12-16; the transcript is not in the repository
+  - id: s79
+    resource: "https://research.lido.fi/t/active-treasury-management-mandate/12238"
+    title: Active Treasury Management Mandate — the mandate's forum post of 2026-11-30, as the agent read it on 2026-12-16
+  - id: s80
+    resource: "urn:clutch:interview:2026-12-16-od-173"
+    title: YT's decision of OD-173, 2026-12-16; the transcript is not in the repository
+  - id: s81
+    resource: "urn:clutch:interview:2026-12-16-acceptance-of-adr-011-013-014"
+    title: YT's instruction to record YT's acceptance of the ADRs that OD-172 and OD-173 changed, 2026-12-16; the transcript is not in the repository
 ---
 
 # Decision log
@@ -247,6 +259,45 @@ Entries quote EM exactly, including typos. An agent copied them from the intervi
 Square brackets mark a redaction. Redactions keep the screening vendor's identity, the addresses that reveal it, the unapproved mandate size, two indicative tranche figures, a price level that EM gave as an example, a local file path, a person's name, and the name and link of another, private repository out of the repository ([ADR 001](/adr/001-repository-scope-visibility-licence-name.md)).
 
 Most answers are numbered. The numbers refer to the questions that the agent asked in the interview, and each "Recorded as" line names the question.
+
+## 2026-12-16 — YT accepts ADR 011, ADR 013 and ADR 014 after OD-172 and OD-173
+
+After the two entries below, the agent told YT that the bodies of ADR 011, ADR 013 and ADR 014 changed after YT's acceptance of 2026-12-15, and that the three pages wait for YT's acceptance again. It showed YT the new text of ADR 011 decision 16, and it said that ADR 013 holds ten gas figures that the agent measured again and no changed decision. YT wrote in Russian. In the agent's translation, YT wrote [s81]:
+
+> Let us accept the ADRs right away
+
+Recorded as:
+
+- YT accepts [ADR 011](/adr/011-launch-scope.md) with decision 16 as OD-173 words it, [ADR 013](/adr/013-one-easy-track-factory.md) with the gas figures of 2026-12-16, and [ADR 014](/adr/014-funding-by-top-up-motions.md) with decisions 14 and 18 as OD-172 words them ([ADR 002](/adr/002-decision-and-review-process.md) decision 1). At this instruction, the agent recorded YT's `verified` entry on each page under the OD-31 rule: it names the agent in `recorded_by`, links this heading in `ref`, and carries the hash of the page's body. The acceptance is YT's.
+- The agent reads "the ADRs" as these three pages, which are the pages that it named to YT as waiting.
+
+## 2026-12-16 — OD-173: the mandate authorizes Twyne, and a motion adds it after launch
+
+The agent compared OD-173 with the mandate's forum post [s79]. The post's list "At launch, the vault can use" names Twyne with no condition. In the same list, Lido Lend carries a condition: an Easy Track motion adds it when its market is live and its permissions, monitoring and exit paths are validated. So the post does not treat Twyne as it treats Lido Lend, and the row of OD-173 said that it does. The agent showed YT the three options and recommended A. It said that nobody has checked Twyne against the mandate's ban on borrowing. YT wrote [s80]:
+
+> OD-173: A
+
+Recorded as:
+
+- OD-173 A: the rule of [ADR 011](/adr/011-launch-scope.md) decision 16 stays, and its words change. The mandate authorizes Twyne. The launch policy holds no permission for it. An onboarding motion adds it after launch, with its permissions, monitoring and exits, and after a check against the mandate's ban on borrowing. The decision refines OD-162.
+- The mandate's text owes no change for Twyne ([enabling-vote specification](/specs/enabling-vote.md)).
+- The agent changed no code, no policy and no test.
+- The decision changes the body of ADR 011, which waits for YT's acceptance.
+
+## 2026-12-16 — OD-172: the enabling vote pays nothing, and the initial funding comes by top-up motions
+
+YT asked the agent to find the mandate's forum post and to compare OD-172 and OD-173 with it. The agent found the post [s79]. Its section 5 says: "A single on-chain vote then approves the installation of the permission policy and registers the Easy Track channels". The same section says that the initial treasury top-up goes through Easy Track. The post's sentence that no funds move is about the Snapshot vote, not about the on-chain vote; the row of OD-172 applied it to the on-chain vote. The agent also said that the mandate's Snapshot runs until 2026-12-21. YT answered in Russian. In the agent's translation, YT wrote [s78]:
+
+> OD-172 – there will be an enabling vote that connects the factories, and the top-up will be a separate motion from Easy Track
+
+Recorded as:
+
+- OD-172: the enabling vote registers the top-up factories and pays nothing. The vault's initial funding comes by top-up motions after the vote is enacted and the Safe batches ran ([ADR 014](/adr/014-funding-by-top-up-motions.md) decisions 14 and 18). The decision replaces OD-161.
+- YT did not name an option. The agent reads YT's words as option A.
+- The design returns to what OD-142 chose, without the launch cap, which OD-160 removed. A motion of the initial funding spends its registry's limit, and passes the objection window and the gates of a top-up.
+- The fork rehearsal's vote loses its two payments. The initial funding comes by two top-up motions (`test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions`, `test_02_enabling_vote_end_to_end`). INV-037, the [enabling-vote specification](/specs/enabling-vote.md), the parameters, the roadmap, the LIP draft and the guide follow.
+- The fork suite passes on the changed rehearsal. Each motion's gas in [ADR 013](/adr/013-one-easy-track-factory.md) moved by about 11,000, because the Asset Safe and the registries start in another state; the agent measured the figures again on 2026-12-16 and changed no decision of ADR 013.
+- The decision changes the body of ADR 014, and the new figures change the body of ADR 013. Both wait for YT's acceptance.
 
 ## 2026-12-15 — YT accepts ADR 015 with decision 8
 

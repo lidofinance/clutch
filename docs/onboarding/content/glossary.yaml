@@ -13,7 +13,7 @@
   sources: ["ADR-009#d13", "ADR-009#d14", INV-008]
 
 - term: Aragon Agent
-  plain: "The DAO's treasury contract, which pays the initial funding and each [[top-up motion|top-up]]. Funds come back to it as a routine, and in an emergency or a recovery. Aragon Voting, not the Agent, owns the vault's Safes."
+  plain: "The DAO's treasury contract, which pays each [[top-up motion|top-up]], the initial funding included. Funds come back to it as a routine, and in an emergency or a recovery. Aragon Voting, not the Agent, owns the vault's Safes."
   sources: ["ADR-008#d19", "ADR-007#d17", "ADR-007#d20", "ADR-005#d28", "ADR-005#proposed-direction",
     "ADR-014#d13", "ADR-014#d14", "ADR-014#d8"]
 
@@ -101,7 +101,7 @@
   sources: ["ADR-005#d24", "ADR-005#d25", "ADR-005#d26"]
 
 - term: Enabling vote
-  plain: "The DAO vote that turns the system on. It registers the [[treasury factory]] and the two top-up factories, pays the vault's initial funding from the treasury to the Asset Safe, and approves the hash of each Safe batch. Anyone sends the batches after the vote: they apply the policy compiled for mainnet, grant the roles, and set up the orders account and the first-loss Safe."
+  plain: "The DAO vote that turns the system on. It registers the [[treasury factory]] and the two top-up factories, and approves the hash of each Safe batch. It pays nothing: top-up motions pay the vault's initial funding after it. Anyone sends the batches after the vote: they apply the policy compiled for mainnet, grant the roles, and set up the orders account and the first-loss Safe."
   sources: ["ADR-004#d14", "ADR-010#d22", "ADR-010#proposed-direction", "ADR-008#d19", "ADR-013#d6",
     "ADR-014#d14", "doc:docs/specs/enabling-vote.md#the-vote", "ADR-005#d32"]
 
@@ -247,7 +247,7 @@
     "doc:docs/research/easy-track-first-2026-11-05.md#treasury-rules-that-the-committees-items-touch"]
 
 - term: Top-up motion
-  plain: "An Easy Track motion that pays the Asset Safe from the DAO treasury, through Aragon Finance. The committee's Safe creates it through one of two top-up factories: one for stETH, and one for DAI, USDC, USDT and sUSDS. A [[funding registry]] holds each factory's limit for three months, and LDO holders can object for 72 hours. The [[enabling vote]] pays the initial funding; after it, top-up motions are the only funding path."
+  plain: "An Easy Track motion that pays the Asset Safe from the DAO treasury, through Aragon Finance. The committee's Safe creates it through one of two top-up factories: one for stETH, and one for DAI, USDC, USDT and sUSDS. A [[funding registry]] holds each factory's limit for three months, and LDO holders can object for 72 hours. Top-up motions are the only funding path, the initial funding included. The [[enabling vote]] pays nothing."
   sources: ["ADR-014#d13", "ADR-014#d14", "ADR-014#d15", "ADR-014#d16", "ADR-014#d18", "runbook:Top up the vault"]
 
 - term: Treasury factory

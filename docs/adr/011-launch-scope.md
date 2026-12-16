@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-16T12:16:56Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:03Z
@@ -26,6 +26,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
     sha256: a7cf7cd22d60f26ca9b36130944d6b667ca4b7ead9df5371c0e05fffaad300f4
+  - by: human:yt
+    at: 2026-12-16T12:23:56Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-16--yt-accepts-adr-011-adr-013-and-adr-014-after-od-172-and-od-173
+    sha256: 048ba2dd35f766a4944a21026d176225d0d9036d4481ee32111faf8137f23901
 sources:
   - id: s1
     resource: /registers/decision-log.md
@@ -39,6 +44,9 @@ sources:
   - id: s7
     resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
     title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+  - id: s8
+    resource: "https://research.lido.fi/t/active-treasury-management-mandate/12238"
+    title: Active Treasury Management Mandate — the mandate's forum post of 2026-11-30, section 2, the list of what the vault can use at launch
 ---
 
 # ADR 011: Launch scope
@@ -67,7 +75,7 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 13. Lido Lend is a separate deployment that is compatible with Morpho Blue, not markets on Morpho Blue's own contract. The vault lends through Lido Lend's lender vault, an ERC-4626 token, with the receiver and the owner pinned to the Asset Safe. It uses neither the lender vault's fallback exit nor its settlement, so no collateral enters the Asset Safe, and USDY cannot enter. A position returns only the asset that it lent: WETH and USDC, and USDT if a market lends it. The lender vault's address enters with the onboarding motion of the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions` [s7], and that motion also adds its emergency exit ([ADR 006](/adr/006-governance-through-easy-track-factories.md) decision 13) (OD-49, OD-102, OD-132, OD-133).
 14. Stated by [ADR 007](/adr/007-swapping-through-an-orders-account.md) decisions 13, 22 and 27.
 15. LDO is off the launch list. It is on neither the operator's order lists nor the recovery sell list (OD-91).
-16. Twyne is not in the launch scope. It can come after launch by an onboarding motion ([ADR 006](/adr/006-governance-through-easy-track-factories.md)), with its permissions, monitoring and exits, and after a check against the mandate's ban on borrowing (OD-162).
+16. The mandate authorizes Twyne: its forum post lists Twyne among what the vault can use at launch [s8]. The launch policy holds no permission for Twyne. An onboarding motion ([ADR 006](/adr/006-governance-through-easy-track-factories.md)) adds it after launch, with its permissions, monitoring and exits, and after a check against the mandate's ban on borrowing (OD-162, OD-173).
 
 ## Proposed direction
 

@@ -1,7 +1,7 @@
 ---
 type: Decision
 title: "ADR 014: Funding by top-up motions"
-description: The enabling vote pays the initial funding, and two top-up factories fund the vault after it by Easy Track motion within a limit for three months; insurance for earnETH, earnUSD and Lido Lend is built and waits for a Snapshot; emergency, recovery and the operator's pinned return pay the Aragon Agent.
+description: Two top-up factories fund the vault by Easy Track motion within a limit for three months, the initial funding included; the enabling vote pays nothing; insurance for earnETH, earnUSD and Lido Lend is built and waits for a Snapshot; emergency, recovery and the operator's pinned return pay the Aragon Agent.
 tags: [funding, finance, insurance, governance]
 status: draft
 review_status: human-reviewed
@@ -9,7 +9,7 @@ decision: accepted
 accepted_by: human:yt
 generated:
   by: claude-code/mythos-5.2
-  at: 2026-12-03T12:00:00Z
+  at: 2026-12-16T10:24:25Z
 verified:
   - by: human:em
     at: 2026-11-19T14:06:04Z
@@ -26,6 +26,11 @@ verified:
     recorded_by: claude-code/mythos-5.2
     ref: /registers/decision-log.md#2026-12-15--yt-accepts-adr-005-to-adr-011-and-adr-014-after-the-move-of-the-treasury-factory
     sha256: 914469926e57be55630d40a223c890456d64071e659372a878e532d0b7b22711
+  - by: human:yt
+    at: 2026-12-16T12:23:56Z
+    recorded_by: claude-code/mythos-5.2
+    ref: /registers/decision-log.md#2026-12-16--yt-accepts-adr-011-adr-013-and-adr-014-after-od-172-and-od-173
+    sha256: 0f7337edbc0c8e0b7a486208326872f97cdebcda58ee103cb0739c45c971bca8
 sources:
   - id: s1
     resource: /registers/decision-log.md
@@ -42,6 +47,9 @@ sources:
   - id: s5
     resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
     title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+  - id: s6
+    resource: "https://research.lido.fi/t/active-treasury-management-mandate/12238"
+    title: Active Treasury Management Mandate — the mandate's forum post of 2026-11-30, section 5, where the on-chain vote registers the Easy Track channels and the initial top-up goes through Easy Track
 ---
 
 # ADR 014: Funding by top-up motions
@@ -71,11 +79,11 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 11. The transfer of insurance money from the Asset Safe to the first-loss Safe spends a budget key (OD-129).
 12. One motion of the treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, deposits insurance money from the first-loss Safe into Lido Earn [s5] (OD-130).
 13. Funding can be regular. Top-up factories of Lido's existing kind, in new instances, pay the Asset Safe from the treasury by Easy Track motion (OD-140).
-14. The enabling vote registers the top-up factories and pays the vault's initial funding: Aragon Voting pays stETH and stablecoins from the treasury to the Asset Safe through Finance, in the amounts that the mandate sets. The payments pass no top-up registry and no objection window. The funds reach the Asset Safe before the Safe batches run; until then the Safe has no module, and only Aragon Voting can move them. The vote does not move the Earn positions ([ADR 008](/adr/008-funding-through-existing-payments.md) decision 13) (OD-161).
+14. The enabling vote registers the top-up factories and pays nothing. The vault's initial funding comes by top-up motions after the vote is enacted and the Safe batches ran, in the amounts that the mandate sets [s6]. Each motion spends its registry's limit, and passes the objection window and the gates of decision 17. The vote does not move the Earn positions ([ADR 008](/adr/008-funding-through-existing-payments.md) decision 13) (OD-142, OD-172).
 15. There are two top-up factories: one for stETH, and one for the DAO's stablecoin list, which holds DAI, USDC, USDT and sUSDS (OD-141).
 16. A registry's period is three months. Its limit for a period is the figure that EM gave as indicative; the figure is restricted until the mandate is published [s4] (OD-143).
 17. The gates of the reports and the readings hold a top-up motion ([ADR 009](/adr/009-budgets-caps-reporting-and-monitoring.md) decisions 21, 36, 41 and 48) (OD-144).
-18. After the enabling vote, top-up motions are the only funding path of the design. Aragon Voting holds Finance's payment permission, so nothing prevents the DAO from paying the vault by another vote, out of order (OD-146, OD-161).
+18. Top-up motions are the only funding path of the design. Aragon Voting holds Finance's payment permission, so nothing prevents the DAO from paying the vault by a vote, out of order (OD-146, OD-172).
 19. After an objection stops a top-up motion, further funding needs a Snapshot. Until it passes, the committee's Safe creates no top-up motion, and monitoring alerts on one that starts ([ADR 009](/adr/009-budgets-caps-reporting-and-monitoring.md) decision 48) (OD-167).
 
 ## Proposed direction
@@ -83,7 +91,7 @@ EM decided each decision below; its ODs lead to EM's words in the [decision log]
 The rest of this section is agent-drafted. EM accepted it with this record (decision log, 2026-11-19).
 
 - **Above a limit.** Top-up motions are the only funding path (decision 18). A funding above a registry's limit for a period needs an Aragon vote that changes the limit, which Aragon Voting does as the registry's admin. USDS is on no top-up list: the vault gets it as DAI, which the operator converts through Sky's converter ([ADR 011](/adr/011-launch-scope.md) decision 7).
-- **The initial funding (decision 14).** The enabling vote calls Finance's `newImmediatePayment` once for each token, with the Asset Safe as the receiver. An attested computation sets the amounts. After the vote is enacted, anyone sends the Safe batches ([ADR 005](/adr/005-account-graph-and-roles.md) decision 32).
+- **The initial funding (decision 14).** The enabling vote pays nothing. After it is enacted, anyone sends the Safe batches ([ADR 005](/adr/005-account-graph-and-roles.md) decision 32). Then the committee's Safe creates the motions of the initial funding, one for each top-up factory that it uses, and anyone enacts them after the objection window. An attested computation sets the amounts.
 - **Top-up motions (decisions 13 to 17).** Two registries list the Asset Safe as their only recipient: one for stETH, and one for the tokens of the DAO's stablecoin list. Each holds a limit for a period of three months. A top-up factory, with the committee's Safe as its trusted caller, creates a motion of one or more payments from Finance to the Asset Safe; after the objection window, anyone enacts it, and the registry counts the amount. The Easy Track executor's payment permission caps one payment at 1,000 stETH or 2,000,000 units of a listed stablecoin [s2], and one motion carries several payments. A registry counts each token in 18 decimals, so the stablecoin registry counts a stablecoin at par, and the stETH registry counts stETH: its limit in stETH comes from the attested computation, at a pinned price. EM's indicative figure is for both registries together: each registry's limit is at most that figure, and monitoring alerts when a period's top-ups together pass it (agent's reading). Aragon Voting is each registry's admin, so a change of a limit, a period or a recipient is a vote without Dual Governance; Lido's standard builders name the Aragon Agent, so the deployment calls Lido's registry factories directly. The deployer adds the Asset Safe and sets each limit, then gives up its roles, and a check before the vote proves every role.
 - **Insurance by motion** ([ADR 013](/adr/013-one-easy-track-factory.md)):
   - Lido Earn (decision 12): the factory's `insurance` role on the first-loss modifier approves a deposit queue for the exact amount and deposits it with no referral: USDC into earnUSD, or wstETH into earnETH. The queue credits the depositor, which is the first-loss Safe, and anyone can call the queue's claim for it. The new shares follow the first-loss rules: the burn and the redemption of [ADR 008](/adr/008-funding-through-existing-payments.md) decisions 23 and 21. The role holds no transfer, no call of a share token and no cancel of a request.
@@ -97,7 +105,7 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
 ## Options considered
 
 - **A vote for each funding:** chosen first as the only funding (OD-106), then kept beside the top-ups (OD-140), then removed (decision 18). The committee expects regular top-ups, each would cost an Aragon vote, and a second funding path adds parts.
-- **The first funding by top-up motions under a launch cap, with a vote that pays nothing:** chosen first (OD-142), then replaced (decision 14). The mandate's text funds the vault at the vote.
+- **The initial funding by payments of the enabling vote:** chosen (OD-161), then replaced (decision 14). The mandate's forum post says that the on-chain vote registers the Easy Track channels and that the initial top-up goes through Easy Track [s6]. A payment of the vote passes no registry's limit and no objection window.
 - **A third registry for sUSDS, or USDS on the list:** not needed (decision 15). The DAO's stablecoin list holds sUSDS, and USDS needs a vote that changes the list and the executor's payment permission.
 - **Top-up registries from Lido's standard builders:** not chosen. A builder names the Aragon Agent as the registry's admin, so each change of a limit would pass Dual Governance.
 - **Funding tokens fixed at launch, with a vote for a new one:** not chosen (decision 3). Voting pays any token.
@@ -133,7 +141,7 @@ The rest of this section is agent-drafted. EM accepted it with this record (deci
 - INV-037 to INV-039 in the [invariants](/specs/invariants.md).
 - The Finance checks of the research note at block 26350608 [s2].
 - A later top-up in another token arrives by its own motion, and DAI becomes USDS through Sky's converter (`test_03_ramp_up`).
-- The enabling vote registers both top-up factories, each with its registry's `updateSpentAmount` and Finance's `newImmediatePayment` as its only calls, and pays the initial funding to the Asset Safe without spending a registry's limit (`test_topup_the_enabling_vote_registers_the_factories_and_its_payments_spend_no_limit`, `test_02_enabling_vote_end_to_end`).
+- The enabling vote registers both top-up factories, each with its registry's `updateSpentAmount` and Finance's `newImmediatePayment` as its only calls, and pays nothing; the initial funding then comes by two top-up motions, and each registry counts its part (`test_topup_the_enabling_vote_registers_the_factories_and_the_first_top_up_is_two_motions`, `test_02_enabling_vote_end_to_end`).
 - Top-up motions (decisions 13 to 16), on a fork against the live Easy Track and Finance (`test/TopUps.t.sol`); both limits are stand-ins: one motion pays stETH to the Asset Safe (`test_topup_steth_motion_pays_the_asset_safe`); only the committee's Safe creates one, and only the Asset Safe receives (`test_topup_only_the_committee_creates_and_only_the_asset_safe_receives`); the registry's limit holds for a period, and the next period has it again (`test_topup_registry_limit_holds_for_a_period`); a payment above the executor's ceiling fails at enactment, and one motion carries three payments (`test_topup_one_motion_carries_several_payments`); the stablecoin factory pays DAI, USDC, USDT and sUSDS, counts each at par in one limit, and refuses USDS and stETH (`test_topup_stablecoins_from_the_dao_list`); only Aragon Voting changes a limit or a recipient (`test_topup_only_voting_changes_a_limit_or_a_recipient`). Owed: the alerts on a top-up motion that breaks a gate, the headroom or the runway floor, which Lido's monitoring runs; the production limits.
 - The operator's return (decision 9): on the Asset Safe, each order token goes to the Aragon Agent in any amount, spends no budget and reaches no other receiver (`test_operator_returns_each_order_token_to_the_agent`, `test_operator_return_spends_no_budget`). A token outside the order lists has no return (`test_operator_return_only_for_order_tokens`). On the orders account, the operator returns a token to the Asset Safe or the Agent (`test_orders_operator_returns_tokens_to_the_asset_safe_or_the_agent`). A token that a motion adds gets its return in the same motion (`test_factory_orders_token_motion`).
 - A first-loss redemption's claim pays only the Asset Safe (decision 10; `test_first_loss_claim_pays_only_the_asset_safe`). The claim of a settled request is not tested: a fork cannot settle a request.
