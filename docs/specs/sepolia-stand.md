@@ -6,8 +6,8 @@ tags: [sepolia, deployment, testing, cow, first-loss]
 status: draft
 review_status: slop
 generated:
-  by: claude-code/mythos-5.2
-  at: 2026-12-15T23:42:02Z
+  by: claude-code/opus-5.6
+  at: 2026-12-25T17:37:40Z
 verified: []
 sources:
   - id: s1
@@ -50,11 +50,17 @@ sources:
     resource: urn:clutch:evidence:2026-11-10:sepolia-coverage-review
     title: Coverage review of 2026-11-10 — no Sepolia recipe in CI; fork inputs in the git-ignored cache
   - id: s14
-    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
-    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the treasury factory
+    resource: https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 33c0173, the treasury factory
   - id: s15
     resource: urn:clutch:evidence:2026-12-03:sepolia-factory-switch-rehearsal
     title: Switch to the treasury factory rehearsed on a local Anvil fork of Sepolia; eight motions and the emergency stop and restart passed
+  - id: s16
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the version that is deployed on Sepolia
+  - id: s17
+    resource: https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/script/helpers/Lido.sol
+    title: Easy Track — script/helpers/Lido.sol at 33c0173, the chains that the deploy script knows
 ---
 
 # Sepolia stand
@@ -98,7 +104,7 @@ The orders modifier's governance role has the key `orders-governance`. The [deci
 
 ## Addresses
 
-The manifest fixture holds the addresses after the switch to the treasury factory [s11]. The stand's own `cache/sepolia/manifest.json` names the former factory until the switch.
+The manifest fixture holds the addresses after the switch to the treasury factory, with the factory of commit `408ce09` until a new one is deployed [s11]. The stand's own `cache/sepolia/manifest.json` names the former factory until the switch.
 
 | Name | Address |
 |---|---|
@@ -117,7 +123,7 @@ The manifest fixture holds the addresses after the switch to the treasury factor
 | Mock Easy Track | `0x0b72857f6Ee18185d709a14479C8d0a02957c619` |
 | Easy Track executor | `0x61e0EdCDd74035C36AA218D964899CC74c201f25` |
 | Former factory (`UniversalFactory`), registered until the switch | `0x07F2B0ede13A13c808D4ae0Aa0977748630c564F` |
-| Treasury factory (Easy Track's `ExecuteTreasuryRoleTransactions`), not registered yet | `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` |
+| Treasury factory (Easy Track's `ExecuteTreasuryRoleTransactions`) of commit `408ce09`, never registered, to be replaced | `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` |
 | Burn factory (retired) | `0xf1C2Ccd3c37f86A3a0742543d325d5a4Ed78175a` |
 | Objection token | `0xf5f05f6BAE35E6471e29b44913F2f4bDCc181b44` |
 | USD share, redemption queue, claim asset | `0xF8956fe3a1AFA82Cca47Bf4bC18Cf0c947f14DE3`, `0xab0C036cC97Bb6139431c4559Ff3139DFA90560B`, `0x68532fC13E23EfC5205d223ba022f18bA3C93e9e` |
@@ -127,15 +133,17 @@ The manifest fixture holds the addresses after the switch to the treasury factor
 
 ## Switch to the treasury factory
 
-The stand still runs Clutch's former `UniversalFactory`. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, is deployed at `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` with the stand's inputs, and its code equals Easy Track's build at the pinned commit [s14]. It is not registered on the mock Easy Track and holds no role.
+The stand still runs Clutch's former `UniversalFactory`. The treasury factory, Easy Track's `ExecuteTreasuryRoleTransactions`, is deployed at `0x939829A7661a7caEAcBFC393B58FE92872DB95e4` with the stand's inputs, and its code equals Easy Track's build at commit `408ce09` [s16]. It is not registered on the mock Easy Track and holds no role.
+That build takes the EVMScript executor as a constructor input. The build at the pinned commit takes Easy Track and reads the executor from it at each enactment [s14]. `switch-factory` therefore refuses the deployed factory. The switch needs a new treasury factory from the pinned commit, with the mock Easy Track as its `easyTrack` input. The steps below call its address `<factory>`.
 Only the stand controller can switch the stand, because it owns the mock Easy Track and test Voting, and test Voting owns the Safes. After the switch, the stand owner tests the integration with the Zodiac app again. The app's Sepolia workspace shows the stand's setup ([ADR 015](/adr/015-tests-on-sepolia.md) decision 8, OD-171) [s5].
 
-1. Rehearse on a local Anvil fork of Sepolia: start Anvil with `--auto-impersonate`, set `SEPOLIA_RPC=http://127.0.0.1:<port>` and `SEPOLIA_SIGNER=--unlocked`, and run steps 2 to 4 there.
-2. Run `CLUTCH_SEPOLIA=1 just --justfile sepolia.just switch-factory 0x07F2B0ede13A13c808D4ae0Aa0977748630c564F 0x939829A7661a7caEAcBFC393B58FE92872DB95e4`. The script refuses a new factory whose inputs differ from the manifest. It assigns the nine motion roles to the new factory and removes them from the old one, then calls `addEVMScriptFactory` for the new factory and `removeEVMScriptFactory` for the old one.
-3. In `cache/sepolia/manifest.json`, remove the key `universalFactory` and add `"treasuryFactory": "0x939829A7661a7caEAcBFC393B58FE92872DB95e4"`. The recipes and the tests read `treasuryFactory`.
-4. Create and enact a motion with `motion <name>` and `enact <id>`, then run `test-current`. Until the switch, `test-current` fails: the suites call `counter()` and expect Easy Track's revert strings, which the former factory does not have.
+1. Rehearse on a local Anvil fork of Sepolia: start Anvil with `--auto-impersonate`, set `SEPOLIA_RPC=http://127.0.0.1:<port>` and `SEPOLIA_SIGNER=--unlocked`, and run steps 2 to 5 there.
+2. Run `CLUTCH_SEPOLIA=1 just --justfile sepolia.just deploy-factory`. The recipe builds the factory with `just factory` and deploys it with `cast send --create`. The constructor takes one tuple of eight addresses from the manifest, in this order: `operatorSafe` as the trusted caller, `easyTrack`, `emergencySafe`, `voting`, `operatorModifier`, `safetyModifier`, `ordersModifier` and `firstLossModifier` [s14]. Easy Track's deploy script cannot deploy it, because the script knows only Hoodi and mainnet [s17]. The `contractAddress` that the recipe prints is `<factory>`.
+3. Run `CLUTCH_SEPOLIA=1 just --justfile sepolia.just switch-factory 0x07F2B0ede13A13c808D4ae0Aa0977748630c564F <factory>`. The script refuses a new factory whose inputs differ from the manifest. It assigns the nine motion roles to the new factory and removes them from the old one, then calls `addEVMScriptFactory` for the new factory and `removeEVMScriptFactory` for the old one.
+4. In `cache/sepolia/manifest.json`, remove the key `universalFactory` and add `"treasuryFactory": "<factory>"`. The recipes and the tests read `treasuryFactory`.
+5. Create and enact a motion with `motion <name>` and `enact <id>`, then run `test-current`. Until the switch, `test-current` fails: the suites call `counter()` and expect Easy Track's revert strings, which the former factory does not have.
 
-On 2026-12-03, an agent rehearsed steps 2 and 4 on a local fork: the switch, eight motions, the emergency stop and the restart motion passed through the new factory. Nothing was sent to Sepolia [s15].
+On 2026-12-03, an agent rehearsed steps 3 and 5 on a local fork: the switch, eight motions, the emergency stop and the restart motion passed through the factory of commit `408ce09`. Nothing was sent to Sepolia [s15].
 
 ## Flow
 
@@ -156,6 +164,7 @@ Foundry asks for the keystore password [s5].
 | `fund` | Wraps Sepolia ETH and sends the WETH to the Asset Safe. Sends test shares to the First-loss Safe | Yes |
 | `motion <name>`, `enact <id>` | `motion` creates one motion from the Committee Safe and saves its input under the motion id. `enact` enacts the motion after the motion duration | Yes |
 | `emergency-stop` | The Emergency Safe disables the operator modifier on the Asset Safe | Yes |
+| `deploy-factory` | Builds the treasury factory from `lib/easy-track` (`just factory`) and deploys it alone, with the manifest's eight inputs | Yes |
 | `switch-factory <old> <new>` | Moves the nine motion roles and the mock Easy Track registration from the old factory to the new one, after it checks the new factory's inputs against the manifest | Yes |
 | `constellation <workspace>` | Compares the chain with the artifact, then writes the local SDK payload | No |
 | `test-current` | Runs the stand suites on a pinned fork of the current stand | No |

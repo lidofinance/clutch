@@ -26,8 +26,8 @@ sources:
     resource: /research/dai-usds-conversion-2026-10-05.md
     title: DAI and the DAI–USDS converter, 2026-10-05
   - id: s7
-    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
-    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+    resource: "https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 33c0173
 ---
 
 # Parameters

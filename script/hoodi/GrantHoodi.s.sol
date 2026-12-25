@@ -8,7 +8,7 @@ import {HoodiStand} from "./HoodiStand.sol";
 
 interface ITreasuryFactory {
     function trustedCaller() external view returns (address);
-    function evmScriptExecutor() external view returns (address);
+    function easyTrack() external view returns (address);
     function emergencySafe() external view returns (address);
     function voting() external view returns (address);
     function operatorModifier() external view returns (address);
@@ -61,7 +61,17 @@ contract GrantHoodi is HoodiStand {
         );
     }
 
-    function run() external {
+    function _revoke(string memory modifierName, string memory safeName, bytes32 role, address oldFactory) internal {
+        bytes32[] memory keys = new bytes32[](1);
+        keys[0] = role;
+        _exec(
+            ISafe(payable(_address(safeName))),
+            _address(modifierName),
+            abi.encodeCall(IRoles.assignRoles, (oldFactory, keys, new bool[](1)))
+        );
+    }
+
+    function _load() internal {
         _start();
         m = vm.readFile(vm.envOr("HOODI_MANIFEST", string("cache/hoodi/manifest.json")));
         require(vm.parseJsonUint(m, ".chainId") == block.chainid, "Manifest network");
@@ -70,12 +80,16 @@ contract GrantHoodi is HoodiStand {
         ITreasuryFactory f = ITreasuryFactory(factory);
         require(
             f.trustedCaller() == _address("committeeSafe") && f.emergencySafe() == _address("emergencySafe")
-                && f.evmScriptExecutor() == _address("evmScriptExecutor") && f.voting() == _address("voting")
+                && f.easyTrack() == _address("easyTrack") && f.voting() == _address("voting")
                 && f.operatorModifier() == _address("operatorModifier")
                 && f.safetyModifier() == _address("safetyModifier") && f.ordersModifier() == _address("ordersModifier")
                 && f.firstLossModifier() == _address("firstLossModifier"),
             "Factory inputs differ from the manifest"
         );
+    }
+
+    function run() external {
+        _load();
         bytes4 setAllowance = IRoles.setAllowance.selector;
         vm.startBroadcast(sender);
         _grant("operatorModifier", "assetSafe", "governance", _address("operatorModifier"), setAllowance, PROBE);
@@ -98,5 +112,22 @@ contract GrantHoodi is HoodiStand {
         );
         vm.stopBroadcast();
         console2.log("Granted the factory four roles:", factory);
+    }
+
+    /// Removes `oldFactory` from the four roles. The roles' permissions and the recorded factory's membership stay.
+    function revoke(address oldFactory) external {
+        _load();
+        require(oldFactory != factory, "The recorded factory keeps its roles");
+        require(
+            ITreasuryFactory(oldFactory).operatorModifier() == _address("operatorModifier"),
+            "Not a factory of this stand"
+        );
+        vm.startBroadcast(sender);
+        _revoke("operatorModifier", "assetSafe", "governance", oldFactory);
+        _revoke("ordersModifier", "ordersSafe", "orders-governance", oldFactory);
+        _revoke("firstLossModifier", "firstLossSafe", "insurance-governance", oldFactory);
+        _revoke("safetyModifier", "assetSafe", "restart", oldFactory);
+        vm.stopBroadcast();
+        console2.log("Revoked the four roles of the old factory:", oldFactory);
     }
 }

@@ -38,6 +38,18 @@ deploy: _guard
     just factory
     {{forge}} script/sepolia/DeploySepolia.s.sol --verify
 
+# Easy Track's treasury factory alone, from its build in lib/easy-track (just factory), with the manifest's eight
+# inputs. cast prints the new contract's address as contractAddress.
+deploy-factory: _guard
+    #!/usr/bin/env bash
+    set -euo pipefail
+    test "$(cast chain-id --rpc-url "$SEPOLIA_RPC")" = 11155111 || { echo 'Sepolia only' >&2; exit 1; }
+    just factory
+    code=$(jq -er .bytecode.object lib/easy-track/out/ExecuteTreasuryRoleTransactions.sol/ExecuteTreasuryRoleTransactions.json)
+    inputs=$(jq -er '[.operatorSafe, .easyTrack, .emergencySafe, .voting, .operatorModifier, .safetyModifier, .ordersModifier, .firstLossModifier] | "(" + join(",") + ")"' {{manifest}})
+    cast send --rpc-url "$SEPOLIA_RPC" {{signer}} --from "$SEPOLIA_SENDER" \
+        --create $code 'constructor((address,address,address,address,address,address,address,address))' "$inputs"
+
 # Move the motion roles and the mock Easy Track registration from the stand's old factory to a deployed Easy Track
 # treasury factory with the stand's inputs. Then set the manifest's treasuryFactory to the new address.
 switch-factory old new: _guard

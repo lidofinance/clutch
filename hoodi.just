@@ -23,3 +23,7 @@ deploy: _guard
 # After Easy Track's deploy script records the factory: one role and one scoped permission on each modifier.
 grant: _guard
     HOODI_FACTORY=$(jq -er .ExecuteTreasuryRoleTransactions.address {{deployed}}) {{forge}} script/hoodi/GrantHoodi.s.sol
+
+# After `grant` gave the roles to a new factory: remove the old factory from the four roles. It refuses the recorded factory.
+revoke old: _guard
+    HOODI_FACTORY=$(jq -er .ExecuteTreasuryRoleTransactions.address {{deployed}}) {{forge}} script/hoodi/GrantHoodi.s.sol --sig 'revoke(address)' {{old}}

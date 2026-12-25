@@ -219,7 +219,7 @@ abstract contract RehearsalBase is Test {
     function _deployFactory() internal {
         IExecuteTreasuryRoleTransactions.Config memory c = IExecuteTreasuryRoleTransactions.Config({
             trustedCaller: Mainnet.COMMITTEE_SAFE,
-            evmScriptExecutor: Mainnet.ET_EXECUTOR,
+            easyTrack: Mainnet.EASY_TRACK,
             emergencySafe: address(emergency),
             voting: Mainnet.VOTING,
             operatorModifier: address(opMod),

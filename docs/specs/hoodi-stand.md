@@ -6,8 +6,8 @@ tags: [hoodi, deployment, testing, easy-track]
 status: draft
 review_status: slop
 generated:
-  by: claude-code/opus-5.5
-  at: 2026-12-15T23:42:02Z
+  by: claude-code/opus-5.6
+  at: 2026-12-25T21:39:30Z
 verified: []
 sources:
   - id: s1
@@ -26,11 +26,11 @@ sources:
     resource: https://docs.lido.fi/deployed-contracts/hoodi/
     title: Lido — Hoodi deployment
   - id: s6
-    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
-    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the treasury factory
+    resource: https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 33c0173, the treasury factory
   - id: s7
-    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/script/DeployExecuteTreasuryRoleTransactions.s.sol
-    title: Easy Track — the treasury factory's deploy script at 408ce09
+    resource: https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/script/DeployExecuteTreasuryRoleTransactions.s.sol
+    title: Easy Track — the treasury factory's deploy script at 33c0173
   - id: s8
     resource: https://hoodi.etherscan.io/tx/0xd151b428b93dc7ab00fded11f80ac466c118f020def3573474090db53ea35856
     title: Hoodi transaction that deployed the treasury factory
@@ -38,11 +38,14 @@ sources:
     resource: urn:clutch:evidence:2026-12-03:hoodi-stand-rehearsal
     title: Hoodi stand rehearsed on a local Anvil fork with Easy Track's build of the factory; the deployed factory's roles and registration read on the fork
   - id: s10
-    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/deployed-hoodi.json
-    title: Easy Track — deployed-hoodi.json at 408ce09, the record of the treasury factory on Hoodi
+    resource: https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/deployed-hoodi.json
+    title: Easy Track — deployed-hoodi.json at 33c0173, the record of the treasury factory on Hoodi
   - id: s11
     resource: /adr/015-tests-on-sepolia.md
     title: ADR 015 — decision 8, the second stand on Hoodi, which tests motions only
+  - id: s12
+    resource: https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09, the version that is deployed on Hoodi
 ---
 
 # Hoodi stand
@@ -56,7 +59,10 @@ Only the stand owner sends public Hoodi transactions, through `hoodi.just` and i
 
 ## Deployment
 
-The stand is deployed. The treasury factory is deployed at `0x56B441A7f5dB710B70cb82D8AC74D45620cb208B` [s8]. Its runtime code equals Easy Track's build at the pinned commit, with Easy Track's own compiler settings [s6].
+The stand is deployed. The treasury factory is deployed at `0x56B441A7f5dB710B70cb82D8AC74D45620cb208B` [s8]. Its runtime code equals Easy Track's build at commit `408ce09`, with Easy Track's own compiler settings [s12].
+That build takes the EVMScript executor as a constructor input. The build at the pinned commit takes Easy Track and reads the executor from it at each enactment. Its runtime code is 7,682 bytes [s6].
+`grant` therefore refuses the deployed factory. The stand needs a new factory from the pinned commit.
+`grant` only assigns roles. The deployed factory therefore keeps its four roles after `grant` gives them to a new factory. `revoke` then removes them from the deployed factory [s3].
 The factory holds its role on each of the four modifiers.
 It is not registered on Hoodi's Easy Track. Only a Hoodi DAO vote can add it, with the permissions of its `addressBook()`.
 On 2026-12-03, an agent read on a fork of Hoodi that the factory holds the four roles and that Easy Track does not list it [s9].
@@ -99,8 +105,9 @@ Keep the keystore password and any private key out of `.env`.
 A public recipe runs only with `CLUTCH_HOODI=1`. It refuses to run in CI or when `PRIVATE_KEY` or `EXECUTOR_KEY` is set [s3].
 
 1. In this repository, run `CLUTCH_HOODI=1 just --justfile hoodi.just deploy`. It checks the chain ID and each dependency's code hash, then writes `cache/hoodi/manifest.json`. It refuses to run when that file exists.
-2. In the Easy Track repository, deploy the factory with six of the eight values of `factoryInputs` in the manifest as environment variables: `TRUSTED_CALLER`, `EMERGENCY_SAFE` and the four modifiers. The script takes the EVM script executor and Voting from Easy Track's own Hoodi configuration. Run `CHAIN=hoodi just script DeployExecuteTreasuryRoleTransactions --broadcast --account <keystore> --sender <address>`. The script records the factory in `deployed-hoodi.json`.
+2. In the Easy Track repository, deploy the factory with six of the eight values of `factoryInputs` in the manifest as environment variables: `TRUSTED_CALLER`, `EMERGENCY_SAFE` and the four modifiers. The script takes Easy Track and Voting from Easy Track's own Hoodi configuration. Run `CHAIN=hoodi just script DeployExecuteTreasuryRoleTransactions --broadcast --account <keystore> --sender <address>`. The script records the factory in `deployed-hoodi.json`.
 3. In this repository, run `CLUTCH_HOODI=1 just --justfile hoodi.just grant`. It reads the factory's address from `lib/easy-track/deployed-hoodi.json`, or from the JSON file that `EASY_TRACK_DEPLOYED` names. It refuses a factory whose inputs differ from the manifest.
+4. When `grant` gave the roles to a new factory, run `CLUTCH_HOODI=1 just --justfile hoodi.just revoke <old factory>`. It removes the old factory from the four roles and leaves each role's permission in place. It refuses the factory that `deployed-hoodi.json` records, and it refuses when that factory's inputs differ from the manifest. It also refuses an address that is not a factory of this stand: the address must be a contract whose `operatorModifier()` returns the operator modifier of the manifest.
 
 The factory can create motions only after a Hoodi vote adds it to Easy Track with the permissions of its `addressBook()`.
 
@@ -112,4 +119,5 @@ The guard accepts `--unlocked` on a loopback RPC only.
 Run the three steps. Then impersonate Voting, add the factory to Easy Track, create a motion from the Committee Safe, move time past the motion duration and enact it.
 Restore `deployed-hoodi.json` in the Easy Track repository after the rehearsal.
 A rehearsal can also deploy the factory from the submodule's build (`just factory`) with `cast send --create` and the manifest's factory inputs, write that address as `.ExecuteTreasuryRoleTransactions.address` in a JSON file, and give `grant` the file's path through `EASY_TRACK_DEPLOYED`.
+The deployed stand's manifest has no `EASY_TRACK` value in `factoryInputs`. Take the factory's `easyTrack` input from the manifest's top-level key `easyTrack` [s3].
 On 2026-12-03, an agent ran this rehearsal: `deploy`, the factory from the build, `grant`, Voting's registration, and a motion that set the probe allowance and raised the policy version to 1 all passed [s9].

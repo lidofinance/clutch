@@ -95,7 +95,7 @@ contract DeployHoodi is HoodiStand {
     function _manifest() internal {
         string memory f = "factoryInputs";
         vm.serializeAddress(f, "TRUSTED_CALLER", address(committee));
-        vm.serializeAddress(f, "EVM_SCRIPT_EXECUTOR", dependency("evmScriptExecutor"));
+        vm.serializeAddress(f, "EASY_TRACK", dependency("easyTrack"));
         vm.serializeAddress(f, "EMERGENCY_SAFE", address(emergency));
         vm.serializeAddress(f, "VOTING", dependency("voting"));
         vm.serializeAddress(f, "OPERATOR_MODIFIER", address(operator));

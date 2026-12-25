@@ -70,7 +70,7 @@ sections:
       - asked: "Easy Track manages the operator allowlist: it adds or removes an asset, a protocol target or a function selector, and changes a parameter constraint inside an allowed function."
         verdict: changed
         clutch: "Motions add and remove through one [[treasury factory]], fixed at audit time. A motion is a list of [[raw write|raw writes]]: permissions with their condition trees, budgets, and actions such as a burn. The factory checks no write's content. The policy of each motion role refuses administration, membership and delegatecall, and the [[objection window]] bounds the rest. A motion also adds a token to the orders account."
-        why: "A factory that built each permission from typed entries took 32,645 bytes of code against 7,079 for the raw factory, and each new kind of protocol needed a changed factory and a vote. EM chose raw writes."
+        why: "A factory that built each permission from typed entries took 32,645 bytes of code against 7,682 for the raw factory, and each new kind of protocol needed a changed factory and a vote. EM chose raw writes."
         sources: ["ADR-006#context", "ADR-013#d2", "ADR-013#d5", "ADR-013#d10", "ADR-013#d11",
           "ADR-013#proposed-direction", "ADR-013#options-considered", "ADR-007#d41", "OD-09", "OD-70", "OD-134", "INV-004", "INV-034", "INV-027", "ADR-006#options-considered",
           "ADR-013#confirmation"]

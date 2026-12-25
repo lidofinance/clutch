@@ -150,7 +150,7 @@ contract DeploySepolia is Script {
         s.ethDepositQueue = new SepoliaDepositQueue(IERC20(weth));
         IExecuteTreasuryRoleTransactions.Config memory config = IExecuteTreasuryRoleTransactions.Config({
             trustedCaller: address(s.committee),
-            evmScriptExecutor: address(s.executor),
+            easyTrack: address(s.et),
             emergencySafe: address(s.emergency),
             voting: address(voting),
             operatorModifier: address(s.operator),

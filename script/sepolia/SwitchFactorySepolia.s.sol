@@ -52,7 +52,7 @@ contract SwitchFactorySepolia is Script {
 
         IExecuteTreasuryRoleTransactions f = IExecuteTreasuryRoleTransactions(newFactory);
         require(
-            f.trustedCaller() == a("operatorSafe") && f.evmScriptExecutor() == a("easyTrackExecutor")
+            f.trustedCaller() == a("operatorSafe") && f.easyTrack() == a("easyTrack")
                 && f.emergencySafe() == a("emergencySafe") && f.voting() == address(voting)
                 && f.operatorModifier() == a("operatorModifier") && f.safetyModifier() == a("safetyModifier")
                 && f.ordersModifier() == a("ordersModifier") && f.firstLossModifier() == a("firstLossModifier"),

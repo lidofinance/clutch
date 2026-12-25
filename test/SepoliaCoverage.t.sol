@@ -155,7 +155,7 @@ contract SepoliaConfigurationCoverageTest is SepoliaCoverageFixture {
             assertEq(share.controller(),controller);assertEq(queue.asset().controller(),address(queue));
         }
         IExecuteTreasuryRoleTransactions factory=IExecuteTreasuryRoleTransactions(a("treasuryFactory"));
-        assertEq(factory.trustedCaller(),committee);assertEq(factory.evmScriptExecutor(),a("easyTrackExecutor"));
+        assertEq(factory.trustedCaller(),committee);assertEq(factory.easyTrack(),a("easyTrack"));
         assertEq(factory.emergencySafe(),emergency);assertEq(factory.voting(),a("voting"));
         assertEq(factory.operatorModifier(),address(operator));assertEq(factory.safetyModifier(),address(safety));
         assertEq(factory.ordersModifier(),address(ordersRoles));assertEq(factory.firstLossModifier(),address(firstLossRoles));

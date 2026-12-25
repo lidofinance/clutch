@@ -18,7 +18,7 @@ interface IExecuteTreasuryRoleTransactions {
 
     struct Config {
         address trustedCaller;
-        address evmScriptExecutor;
+        address easyTrack;
         address emergencySafe;
         address voting;
         address operatorModifier;
@@ -27,12 +27,12 @@ interface IExecuteTreasuryRoleTransactions {
         address firstLossModifier;
     }
 
-    event CounterRaised(uint256 counter, address by);
-    event PolicyVersionSet(uint256 version);
+    event CounterRaised(uint256 counter, address indexed caller);
+    event PolicyVersionRaised(uint256 policyVersion);
 
     function MAX_WRITES() external view returns (uint256);
     function trustedCaller() external view returns (address);
-    function evmScriptExecutor() external view returns (address);
+    function easyTrack() external view returns (address);
     function emergencySafe() external view returns (address);
     function voting() external view returns (address);
     function operatorModifier() external view returns (address);

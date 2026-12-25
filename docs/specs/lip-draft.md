@@ -20,11 +20,11 @@ sources:
     resource: /research/cow-orders-account-2026-10-06.md
     title: CoW orders from a dedicated orders account, 2026-10-06 — the order signer, ComposableCoW, the fallback-handler requirement, the watch-tower and router swaps
   - id: s12
-    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
-    title: Easy Track — ExecuteTreasuryRoleTransactions at 408ce09
+    resource: "https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/contracts/EVMScriptFactories/ExecuteTreasuryRoleTransactions.sol"
+    title: Easy Track — ExecuteTreasuryRoleTransactions at 33c0173
   - id: s13
-    resource: "https://github.com/lidofinance/easy-track/blob/408ce09bebf3c47e71dc9cdb39dce39417f57627/test/foundry/unit/factories/ExecuteTreasuryRoleTransactions.t.sol"
-    title: Easy Track — the unit tests of ExecuteTreasuryRoleTransactions at 408ce09
+    resource: "https://github.com/lidofinance/easy-track/blob/33c01732fe6c28bee476c88c4e5b3e500f305c03/test/foundry/unit/factories/ExecuteTreasuryRoleTransactions.t.sol"
+    title: Easy Track — the unit tests of ExecuteTreasuryRoleTransactions at 33c0173
 ---
 
 # LIP-XX: Active Treasury Management Vault
